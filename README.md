@@ -3,7 +3,7 @@
 **Клиент:** завод ШЗПИ
 **Что делаем:** АРМ технолога — рабочее место по технологии изготовления шариков (ГОСТ 3722-2014): выбор диаметра и степени точности, маршрут, размеры по операциям, наладка, контроль, печатные формы. Начинали с ChatGPT, с 28.11.2026 доделываем здесь.
 **Статус:** демонстрация
-**Ссылки:** программа — https://plot-studio.github.io/18-shzpi-shariki-podshipniki/ · репозиторий — https://github.com/plot-studio/18-shzpi-shariki-podshipniki
+**Ссылки:** программа — https://plot-studio.github.io/shzpi-tehnologiya/ · репозиторий — https://github.com/plot-studio/shzpi-tehnologiya
 
 ## Как устроено
 - `pilot\web` — исходный код программы (React, Vite). Метка git `chatgpt-original` — версия ChatGPT до переделки.
