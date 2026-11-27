@@ -1,0 +1,29 @@
+# Секреты
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.jks
+*.keystore
+*.pem
+*.key
+secrets/
+
+# Большие файлы и сборки
+materials/_large/
+release/*
+!release/CHANGES.md
+*.zip
+*.apk
+*.aab
+*.iso
+
+# Зависимости и временное
+node_modules/
+dist/
+build/
+.next/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
