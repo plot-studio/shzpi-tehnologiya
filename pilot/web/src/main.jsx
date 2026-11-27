@@ -7,11 +7,15 @@ import { OperationWorkspace } from './operation-workspace';
 import { CadFrame, CadMenu, ProductCard, VariantDocuments, CadRouteTable, CommonOperation, cadRows } from './cad-workbench';
 import { EngineeringView } from './engineering-view';
 import { CatalogPreview } from './catalog-preview';
-import { DrawingReference, formatNominal, requestJson, variantTitle } from './workbench-data';
+import { DrawingReference, formatNominal, isStatic, requestJson, variantTitle } from './workbench-data';
+import { installStaticApi } from './static-api';
 import { readWorkbenchLocation, workbenchHash } from './workbench-location';
 import './screen.css';
 import './engineering.css';
 import './cad-screen.css';
+import './shzpi-theme.css';
+
+if (isStatic) installStaticApi();
 
 const DocumentArchive = lazy(() => import('./document-archive').then(m => ({ default: m.DocumentArchive })));
 const ExcelSource = lazy(() => import('./excel-source').then(m => ({ default: m.ExcelSource })));
@@ -35,6 +39,8 @@ function VariantPicker({ variants, selected, defaultVariant, onSelect }) {
   const [nominalError, setNominalError] = useState('');
   const diameters = [...new Set(variants.map(({ diameterUm }) => diameterUm))].sort((a, b) => a - b);
   const grades = [...new Set(variants.map(({ grade }) => grade))].sort(gradeOrder.compare);
+  const ready = new Set(variants.filter(({ available }) => available !== false).map(({ diameterUm }) => diameterUm));
+  const pending = diameters.filter(diameter => !ready.has(diameter));
   const atDiameter = new Map(variants.filter(({ diameterUm }) => diameterUm === selected.diameterUm)
     .map(variant => [variant.grade, variant]));
   function selectDiameter(nextDiameter) {
@@ -51,6 +57,10 @@ function VariantPicker({ variants, selected, defaultVariant, onSelect }) {
     const diameterUm = parts ? Number(parts[1]) * 1000 + Number((parts[2] ?? '').padEnd(3, '0')) : null;
     if (!diameters.includes(diameterUm)) {
       setNominalError('Такого номинала в каталоге нет. Проверьте значение в миллиметрах.');
+      return;
+    }
+    if (!ready.has(diameterUm)) {
+      setNominalError('Для этого номинала комплект технологии ещё не загружен.');
       return;
     }
     setSearching(false);
@@ -74,7 +84,12 @@ function VariantPicker({ variants, selected, defaultVariant, onSelect }) {
               </form>
             ) : (
               <select id={diameterId} value={selected.diameterUm} onChange={(event) => selectDiameter(Number(event.target.value))}>
-                {diameters.map((diameter) => <option key={diameter} value={diameter}>{formatNominal(diameter)}</option>)}
+                <optgroup label="Комплект технологии загружен">
+                  {diameters.filter(diameter => ready.has(diameter)).map((diameter) => <option key={diameter} value={diameter}>{formatNominal(diameter)}</option>)}
+                </optgroup>
+                {pending.length > 0 && <optgroup label="Комплект ещё не загружен">
+                  {pending.map((diameter) => <option key={diameter} value={diameter} disabled>{formatNominal(diameter)}</option>)}
+                </optgroup>}
               </select>
             )}
             <button className="nominal-toggle" type="button"
@@ -92,19 +107,14 @@ function VariantPicker({ variants, selected, defaultVariant, onSelect }) {
             {grades.map(grade => {
               const pair = atDiameter.get(grade);
               const needsReview = pair && (pair.groups.length !== 1 || /расхождение/iu.test(pair.status));
-              return <option key={grade} disabled={!pair} value={pair?.id ?? grade}>
-                {grade}{!pair ? ' · отсутствует в каталоге' : needsReview ? ' · сверить применимость' : ''}
+              const loaded = pair && pair.available !== false;
+              return <option key={grade} disabled={!loaded} value={pair?.id ?? grade}>
+                {grade}{!pair ? ' · нет в каталоге' : !loaded ? ' · комплект не загружен' : needsReview ? ' · сверить применимость' : ''}
               </option>;
             })}
           </select>
         </label>
       </div>
-        {defaultVariant && selected.id !== defaultVariant.id && <button className="text-button" type="button" onClick={() => {
-          setNominalQuery('');
-          setNominalError('');
-          setSearching(false);
-          onSelect(defaultVariant.id);
-        }}>Сбросить</button>}
     </div>
   );
 }
@@ -206,12 +216,17 @@ function VariantWorkbench({ selected, defaultVariant, catalog, view, onViewChang
     const variant = catalog.variants.find((item) => item.id === id);
     if (!variant || (variant.id === selected.id && !view.variantKey)) return;
     setJumpOrigin(null);
-    onViewChange({ variantKey: variant.key, section: section === 'package' ? 'package' : 'product', step: null, row: null });
+    onViewChange({ variantKey: variant.key, section: 'package', step: null, row: null });
   }
 
   function changeSection(sectionId) {
     setJumpOrigin(null);
     if (['product', 'package'].includes(sectionId)) onViewChange({ section: sectionId, row: null, step: null });
+    else if (['setup', 'control'].includes(sectionId) && !row?.op) {
+      // Наладка и контроль относятся к операции: без выбора открываем первую операцию с параметрами.
+      const first = rows.find(item => item.op);
+      onViewChange({ section: sectionId, row: null, step: first?.op.step ?? null });
+    }
     else onViewChange({ section: sectionId });
   }
 
@@ -286,26 +301,22 @@ function VariantWorkbench({ selected, defaultVariant, catalog, view, onViewChang
   const showProduct = section === 'product' || section === 'package';
 
   return (
-    <CadFrame variant={selected} route={route} rows={rows} row={row} section={section}
-      picker={picker}
+    <CadFrame variant={selected} variants={catalog.variants} route={route} rows={rows} row={row} section={section}
+      picker={picker} documents={catalog.documents} onSelect={changeVariant}
       properties={<VariantProperties activeVariant={route?.variant ?? selected} route={route}/>}
       onSection={changeSection} onRow={changeRow}
-      status={<footer className="workbench-status"><span>Рабочая редакция</span><span>{variantTitle(selected)}</span>
-        <span>{row?.name}</span><ShareWorkbench hash={workbenchHash({ ...view, variantKey: selected.key })}/></footer>}>
-      {showProduct && <ProductCard variant={selected} route={route} picker={picker} onOpen={() => changeSection('route')}/>}
+      status={<footer className="workbench-status"><span>{isStatic ? 'Демонстрационная версия · черновики хранятся в этом браузере' : 'Рабочая редакция'}</span><span>Шарик {variantTitle(selected)}</span>
+        {row && <span>{row.code} · {row.name}</span>}<ShareWorkbench hash={workbenchHash({ ...view, variantKey: selected.key })}/></footer>}>
+      {showProduct && <ProductCard variant={selected} route={route} onOpen={() => changeSection('route')}/>}
       {!route && <WorkbenchStatus message={routeError || `Открываем маршрут ${variantTitle(selected)}…`}
         error={Boolean(routeError)} onRetry={routeError ? () => setRouteRetry(n => n + 1) : undefined}/>}
       {route && <>
         {step && current?.step !== step && <p role="alert">Этап {step} отсутствует у выбранного типоразмера.</p>}
         {view.row && !rows.some(r => r.code === view.row) && <p role="alert">Операция {view.row} отсутствует в маршруте.</p>}
         {showProduct && <VariantDocuments key={selected.id} route={route} workbook={catalog.documents.xlsx}/>}
-        {section === 'product' && <details className="cad-common"><summary>Объёмный вид и размерная схема</summary>
+        {showProduct && <details className="cad-common"><summary>Объёмный вид и размерная схема</summary>
           <EngineeringView variant={selected} route={route}/></details>}
         {['sizes', 'route'].includes(section) && <CadRouteTable route={route} variant={selected} rows={rows} row={row} onRow={changeRow} sizes={section === 'sizes'}/>}
-        {row && ['route','setup','control'].includes(section) && <nav className="cad-operation-tabs" aria-label="Карточка выбранной операции">
-          {[['route','Карты и параметры'], ['setup','Наладка'], ['control','Контроль']].map(([id,label]) =>
-            <button key={id} type="button" aria-pressed={id === section} onClick={() => changeSection(id)}>{label}</button>)}
-        </nav>}
         {row && !row.op && ['route','setup','control'].includes(section) && <CommonOperation row={row} variant={route.variant} section={section}/>}
         {!row && rows.length > 0 && ['route','setup','control'].includes(section) &&
           <p className="cad-common">Выберите операцию в дереве маршрута.</p>}
@@ -391,7 +402,7 @@ function App() {
     requestJson('/api/catalog', { signal: abort.signal }, 'Не удалось открыть каталог.')
       .then((result) => {
         if (abort.signal.aborted) return;
-        const pilot = result.variants.find(({ diameterUm, grade }) => diameterUm === 3500 && grade === 'G5')
+        const pilot = result.variants.find(({ diameterUm, grade, available }) => diameterUm === 3500 && grade === 'G5' && available !== false)
           ?? result.variants.find(({ available }) => available !== false) ?? result.variants[0];
         setCatalog(result);
         setDefaultVariant(pilot);
@@ -426,10 +437,11 @@ function App() {
       <div className="shell engineering-shell" onClick={openCardPage}>
         <CadMenu workplace={workbenchHash(view)} active={showImport ? 'import' : archiveQuery !== null ? 'archive' : excelQuery !== null ? 'excel' : pdfPage ? 'pdf' : 'work'}
           grist={catalog?.gristUrl} documents={catalog?.documents} pages={[
-            {id:'archive', href:archiveQuery !== null ? '#archive' + archiveQuery : '#archive', label:'Архив', icon:Archive},
-            {id:'import', href:showImport ? '#import' + importQuery : '#import', label:'Сверка импорта', icon:FileSearch},
-            ...(pdfPage ? [{id:'pdf', href:'#pdf?page=' + pdfPage, label:'Карта · с. ' + pdfPage, icon:FileText}] : []),
-            ...(excelQuery !== null ? [{id:'excel', href:'#excel?' + excelQuery, label:'Исходная ячейка', icon:FileSpreadsheet}] : []),
+            ...(isStatic ? [] : [
+              {id:'archive', menu:true, href:archiveQuery !== null ? '#archive' + archiveQuery : '#archive', label:'Архив', icon:Archive},
+              {id:'import', menu:true, href:showImport ? '#import' + importQuery : '#import', label:'Сверка импорта', icon:FileSearch}]),
+            ...(pdfPage ? [{id:'pdf', href:'#pdf?page=' + pdfPage, label:'Комплект технологии · с. ' + pdfPage, icon:FileText}] : []),
+            ...(excelQuery !== null ? [{id:'excel', href:'#excel?' + excelQuery, label:'Расчётная книга · ячейка', icon:FileSpreadsheet}] : []),
           ]}/>
         <main className={otherPage ? 'cad-secondary' : ''}>
           {excelQuery !== null && excelBack && <a className="button" href={excelBack}>К архивным формам</a>}
@@ -449,7 +461,7 @@ function App() {
               </div>
             )}
           </div>
-          {pdfPage && <section className="cad-pdf"><header className="cad-title"><h1>Заводской комплект · страница {pdfPage}</h1>
+          {pdfPage && <section className="cad-pdf"><header className="cad-title"><h1>Комплект технологической документации · страница {pdfPage}</h1>
             <a href={catalog?.documents.pdf + '#page=' + pdfPage} onClick={e => e.stopPropagation()} target="_blank" rel="noreferrer">Открыть PDF отдельно</a></header>
             {catalog && <iframe key={pdfPage} title={'Заводской комплект, страница ' + pdfPage} src={catalog.documents.pdf + '#page=' + pdfPage}/>}</section>}
           <Suspense fallback={<WorkbenchStatus message="Открываем документ…"/>}>

@@ -2,7 +2,7 @@ import React, { useId, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Archive, ArrowRight, ChevronDown, ClipboardCheck, FileText, Printer } from 'lucide-react';
 import { applicabilityFieldKey, conditionFields, controlFields, setupFields } from './draft-fields';
-import { DraftValue, DrawingReference, formatValue, QualityGroups, requestJson, RouteMap, RouteWarnings, SourceLinks, SourceReference, SourceTable, variantTitle } from './workbench-data';
+import { DraftValue, DrawingReference, formatValue, isStatic, QualityGroups, requestJson, RouteMap, RouteWarnings, SourceLinks, SourceReference, SourceTable, variantTitle } from './workbench-data';
 import { archiveHash } from './workbench-location';
 import { draftFormRevision } from './form-revision';
 import { operationParameters, workingDiameter } from './operation-parameters';
@@ -209,8 +209,8 @@ export function DocumentWorkspace({ variant, route, operations, documents, hasDi
         <SourceLinks links={fileLinks} empty="Файлы исходников пока недоступны." />
       </section>
       <ReleaseReview issues={route.releaseReview} onReviewJump={onReviewJump} />
-      <ReviewDecisions key={variant.key} variant={variant} />
-      <SaveDraftForms variant={variant} available={canPreview} hasDirtyDrafts={hasDirtyDrafts} />
+      {!isStatic && <ReviewDecisions key={variant.key} variant={variant} />}
+      {!isStatic && <SaveDraftForms variant={variant} available={canPreview} hasDirtyDrafts={hasDirtyDrafts} />}
       {!canPreview ? (
         <p className="notice"><strong>Печатные формы</strong><span>Предпросмотр появится после загрузки операций.</span></p>
       ) : (

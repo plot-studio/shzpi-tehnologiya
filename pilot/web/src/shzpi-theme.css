@@ -1,0 +1,91 @@
+/* Цвета ОАО «ШЗПИ» (по сайту завода shzpi.ru): глубокий синий на тёмно-синем, холодная сталь.
+   Файл подключается последним и переопределяет серую стоковую гамму. */
+@media screen {
+  :root {
+    --shzpi-navy: #0a2b55; --shzpi-blue: #073a78; --shzpi-bright: #0759a6;
+    --shzpi-tint: #e1ebf7; --shzpi-tint-strong: #c7daf0;
+    --shzpi-steel-1: #f3f5f8; --shzpi-steel-2: #e4e8ee; --shzpi-steel-3: #cdd4dd; --shzpi-steel-4: #9aa5b3;
+    --primary: var(--shzpi-blue); --focus-line: var(--shzpi-bright); --accent: var(--shzpi-tint);
+    --background: var(--shzpi-steel-3); --secondary: var(--shzpi-steel-1); --border: #c2cad4;
+  }
+  .engineering-shell { background: var(--shzpi-steel-3); }
+  .engineering-shell :is(button, input, select, summary, a):focus-visible { outline-color: var(--shzpi-bright); }
+
+  /* Шапка: фирменная синяя полоса с названием завода */
+  .cad-menu { height: 34px; padding: 0 10px; gap: 4px; background: var(--shzpi-navy); border-bottom: 0; color: #fff; }
+  .cad-mark { width: 24px; height: 24px; background: #fff; color: var(--shzpi-blue); border-radius: 3px; margin-right: 8px; }
+  .cad-menu summary { color: #e7eef8; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+  .cad-menu summary:hover, .cad-menu details[open] summary { background: var(--shzpi-bright); color: #fff; }
+  .cad-pop { width: 250px; color: #1c2733; border-color: var(--shzpi-steel-4); }
+  .cad-pop a:hover { background: var(--shzpi-tint); }
+  .cad-appname { margin: 0 auto 0 14px; font-size: 13px; color: #c9d8ec; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cad-appname strong { color: #fff; font-weight: 600; letter-spacing: .1px; }
+  .cad-doc-tabs { height: 30px; background: var(--shzpi-blue); }
+  .cad-doc-tabs a { color: #d5e2f3; border-right-color: #ffffff2e; font-size: 12.5px; }
+  .cad-doc-tabs a[aria-current="page"] { background: var(--shzpi-steel-1); color: var(--shzpi-navy); font-weight: 600; }
+  .cad-open-tab button { color: #d5e2f3; }
+  .cad-open-tab button:hover { background: var(--shzpi-bright); color: #fff; }
+  .cad-frame, .engineering-shell main.cad-secondary { height: calc(100dvh - 64px); }
+
+  /* Лента */
+  .cad-ribbon { min-height: 100px; background: var(--shzpi-steel-1); border-bottom-color: var(--shzpi-steel-4); }
+  .cad-group { border-right-color: var(--shzpi-steel-3); min-width: 150px; }
+  .cad-group > div { padding: 2px 8px; }
+  .cad-group > div.cad-columns { display: grid; grid-template-columns: auto auto; align-content: start; gap: 0 6px; }
+  .cad-group > small { background: var(--shzpi-steel-2); color: #46515e; border-top-color: var(--shzpi-steel-3); padding: 1px 8px;
+    max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cad-frame :is(.cad-ribbon, .cad-tree, .cad-quick) button, .cad-group a { min-height: 24px; padding: 3px 7px; font-size: 12.5px; cursor: pointer; }
+  .cad-frame :is(.cad-ribbon, .cad-tree, .cad-quick) button:hover:not(:disabled), .cad-group a[href]:hover { background: var(--shzpi-tint); }
+  .cad-frame .cad-ribbon button[aria-pressed=true] { background: var(--shzpi-blue); color: #fff; }
+  .cad-frame button:disabled, .cad-group a[aria-disabled=true] { cursor: default; }
+  .cad-ribbon .cad-picker { grid-template-columns: auto; }
+  .cad-picker .field { grid-template-columns: 124px minmax(120px, 150px); font-size: 12px; }
+  .cad-picker select option:disabled { color: #9aa2ad; }
+
+  /* Дерево документа */
+  .cad-main { grid-template-columns: clamp(250px, 23vw, 340px) minmax(0,1fr); }
+  .cad-main.cad-collapsed { grid-template-columns: minmax(0,1fr); }
+  .cad-side { background: var(--shzpi-steel-1); border-right: 1px solid var(--shzpi-steel-4); }
+  .cad-side-title { background: var(--shzpi-steel-2); border-block-color: var(--shzpi-steel-3); font-weight: 600; color: #26323f; }
+  .cad-tree { background: #fff; }
+  .cad-ball-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--shzpi-steel-2); }
+  .cad-frame .cad-tree .cad-ball-row > button:first-child { flex: 1; min-width: 0; padding: 5px 9px; font-weight: 500; }
+  .cad-ball-row[data-active=true] { background: var(--shzpi-tint); }
+  .cad-frame .cad-tree .cad-ball-row[data-active=true] > button:first-child { font-weight: 700; color: var(--shzpi-navy); }
+  .cad-frame .cad-tree button.cad-ball-close { flex: none; width: 26px; justify-content: center; color: #5b6673; font-size: 15px; }
+  .cad-frame .cad-tree button[aria-current=true] { background: var(--shzpi-tint-strong); box-shadow: inset 3px 0 var(--shzpi-blue); }
+  .cad-add-ball { display: flex; align-items: center; gap: 6px; margin: 8px; padding: 0 8px; border: 1px dashed var(--shzpi-steel-4); color: var(--shzpi-blue); }
+  .cad-add-ball select { flex: 1; min-width: 0; height: 28px; border: 0; background: transparent; color: var(--shzpi-blue); font: inherit; font-weight: 600; cursor: pointer; }
+  .cad-add-ball:hover { background: var(--shzpi-tint); border-style: solid; }
+
+  /* Рабочая область */
+  .cad-work { background: var(--shzpi-steel-3); }
+  .cad-quick { background: var(--shzpi-steel-2); border-bottom-color: var(--shzpi-steel-4); gap: 8px; color: #26323f; }
+  .cad-space { background: linear-gradient(135deg, #cfd6df, #b4bdc9); }
+  .cad-sheet { border-color: var(--shzpi-steel-4); }
+  .cad-title { border-bottom-color: var(--shzpi-steel-3); }
+  .cad-title h1, .cad-product-card h1 { color: var(--shzpi-navy); }
+  .cad-sheet :is(.cad-routebox,.cad-ref) th { background: var(--shzpi-steel-2); }
+  .cad-routebox tr[data-selected=true] { background: var(--shzpi-tint); }
+  .cad-routebox tr[data-selected=true] td:first-child { box-shadow: inset 3px 0 var(--shzpi-blue); }
+  .cad-routebox td button { color: var(--shzpi-blue); cursor: pointer; }
+  .cad-product-card > header { background: var(--shzpi-steel-1); border-bottom-color: var(--shzpi-steel-3); }
+  .cad-product-card > header .button { margin-left: auto; }
+  .cad-product-card h1 { font-size: 21px; font-weight: 600; }
+  .cad-product-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 0; border-bottom: 1px solid var(--shzpi-steel-3); }
+  .cad-product-facts div { padding: 9px 15px; border-right: 1px solid var(--shzpi-steel-2); }
+  .cad-product-facts dt { font-size: 11.5px; color: #5b6673; }
+  .cad-product-facts dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: #1c2733; }
+  .engineering-shell .button { background: var(--shzpi-blue); border-color: var(--shzpi-blue); color: #fff; cursor: pointer; }
+  .engineering-shell .button:hover:not(:disabled) { background: var(--shzpi-bright); }
+  .engineering-shell .button.button-secondary { background: #fff; color: var(--shzpi-blue); }
+  .engineering-shell :is(.cad-sheet, .cad-secondary) a { color: var(--shzpi-bright); }
+  .cad-frame .workbench-status { background: var(--shzpi-steel-2); border-top-color: var(--shzpi-steel-4); }
+  .engineering-shell main.cad-secondary { background: var(--shzpi-steel-3); }
+  .cad-secondary .page-title { background: var(--shzpi-steel-2); }
+
+  @media (max-width: 780px) {
+    .cad-main { grid-template-columns: clamp(170px,26vw,220px) minmax(0,1fr); }
+    .cad-appname { display: block; }
+  }
+}

@@ -3,6 +3,9 @@ import { ArrowUpRight, FileSpreadsheet } from 'lucide-react';
 import { applicabilityFieldKey } from './draft-fields';
 import { operationParameters, parameterKey } from './operation-parameters';
 
+export const isStatic = Boolean(import.meta.env.VITE_STATIC);
+const pdfDocument = (isStatic ? './' : '/') + 'source/technology.pdf';
+
 const nominalFormatter = new Intl.NumberFormat('ru-RU', {
   minimumFractionDigits: 3,
   maximumFractionDigits: 3,
@@ -41,7 +44,7 @@ export function SourceReference({ cell, archivedSources = [] }) {
     </a>;
   }
   if (page) {
-    const pdf = archivedSources.find(({ type, role }) => type === 'pdf' && role !== 'drawing')?.url ?? '/source/technology.pdf';
+    const pdf = archivedSources.find(({ type, role }) => type === 'pdf' && role !== 'drawing')?.url ?? pdfDocument;
     return <a href={`${pdf}#page=${page}`} target="_blank" rel="noreferrer" title="Открыть страницу PDF">{cell}</a>;
   }
   return cell;

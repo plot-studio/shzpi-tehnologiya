@@ -4,7 +4,7 @@ import { DocumentWorkspace } from './workbench-documents';
 import { operationParameters, parameterKey } from './operation-parameters';
 import { applicabilityFieldKey, conditionFields, controlFields, normFields, setupFields } from './draft-fields';
 import {
-  ApplicabilityNote, DraftValue, formatValue, OperationSourceChain, QualityGroups, requestJson, RouteMap, SourceLinks, SourceReference, SourceTable,
+  ApplicabilityNote, DraftValue, formatValue, isStatic, OperationSourceChain, QualityGroups, requestJson, RouteMap, SourceLinks, SourceReference, SourceTable,
 } from './workbench-data';
 
 const sections = [
@@ -352,8 +352,8 @@ function ParameterSheet({ operation, revision, draft, onChange, onSave, isDirty,
   }
   return <section className="content-block" id="operation-diameter" tabIndex={-1}>
     <h4>Режимы, операционный размер и контроль</h4>
-    <button className="text-button" type="button" aria-pressed={editing} disabled={!revision}
-      onClick={() => setEditing(!editing)}>{editing ? 'Закрыть ввод' : 'Изменить рабочие значения'}</button>
+    {!isStatic && <button className="text-button" type="button" aria-pressed={editing} disabled={!revision}
+      onClick={() => setEditing(!editing)}>{editing ? 'Закрыть ввод' : 'Изменить рабочие значения'}</button>}
     <form onSubmit={onSave}><fieldset disabled={feedback?.pending} className="parameter-fields">
       <div className="table-wrap"><table className="data-table">
         <thead><tr><th>Параметр</th><th>В источнике</th><th>Рабочее значение</th><th>Ед.</th><th>Источник</th></tr></thead>
@@ -387,11 +387,6 @@ function RouteSection({ route, variant, operation, operations, batchMass, onBatc
           {operation.sketchIssue && <p className="small">Сверить с картой эскизов · {operation.sketchIssue.card} мм (<SourceReference cell={`PDF, с. ${operation.sketchIssue.page}`} />)</p>}
         </div>
       ) : <p className="empty-state">Маршрут этого типоразмера требует сверки с заводскими картами.</p>}
-      <section className="content-block" aria-labelledby="route-docs-title">
-        <h4 id="route-docs-title">Документы маршрута</h4>
-        <SourceLinks links={route.routeLinks} empty="Привязка документов маршрута требует сверки." />
-      </section>
-      {route.route?.length > 0 && <FactoryRoute key={variant.id} rows={route.route} operations={operations} variant={variant} />}
       {operations.length > 0 && <BatchEstimate key={variant.id} variantId={variant.id} operations={operations}
         mass={batchMass} onMassChange={onBatchMassChange} onJump={onJump} />}
     </>

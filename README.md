@@ -1,16 +1,19 @@
 # Шарики-подшипники (ШЗПИ)
 
 **Клиент:** завод ШЗПИ
-**Что делаем:** программа для завода ШЗПИ (подробности — после рассказа Максима). Раньше делали с ChatGPT, опубликовать на GitHub не вышло — начинаем заново и по порядку.
+**Что делаем:** АРМ технолога — рабочее место по технологии изготовления шариков (ГОСТ 3722-2014): выбор диаметра и степени точности, маршрут, размеры по операциям, наладка, контроль, печатные формы. Начинали с ChatGPT, с 28.11.2026 доделываем здесь.
 **Статус:** демонстрация
 **Ссылки:** программа — https://plot-studio.github.io/18-shzpi-shariki-podshipniki/ · репозиторий — https://github.com/plot-studio/18-shzpi-shariki-podshipniki
 
-## Как пересобрать site\
+## Как устроено
+- `pilot\web` — исходный код программы (React, Vite). Метка git `chatgpt-original` — версия ChatGPT до переделки.
+- `site` — готовая версия без сервера, она и публикуется на GitHub Pages (ветка `gh-pages`).
+- `tools` — сборка и выгрузка данных.
 
-1. `node tools/fake-grist.mjs "<Проект по шарикам>\pilot\catalog-data.json"` — локальная замена Grist с полным каталогом.
-2. В `<Проект по шарикам>\pilot\web`: `npx vite preview` — оригинальный сервер программы.
-3. `.\tools\build-site.ps1` — собирает папку `site` (847 исполнений).
-4. Публикация: `git subtree push --prefix site origin gh-pages`.
+## Как пересобрать и опубликовать
+1. Только интерфейс: `powershell -File toolsuild-site.ps1`.
+2. С перевыгрузкой данных: запустить `node tools/fake-grist.mjs pilot/catalog-data.json` и `npx vite preview` в `pilot\web` (нужен `pilot\.env` и исходные PDF и Excel рядом), затем `node tools/export-static.mjs`.
+3. Публикация: коммит, `git push`, затем `git subtree push --prefix site origin gh-pages`.
 
 ## Где что лежит
 | Папка | Что |

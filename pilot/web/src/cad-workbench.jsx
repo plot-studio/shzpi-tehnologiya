@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, BookOpen, ClipboardCheck, FileSpreadsheet, Files,
-  Home, Layers, ListTree, PanelLeft, PencilRuler, Ruler, Settings2, SlidersHorizontal,
+  Home, Layers, ListTree, PanelLeft, PencilRuler, Plus, Ruler, Settings2, SlidersHorizontal,
 } from 'lucide-react';
-import { DrawingReference, formatValue, SourceLinks, SourceReference, variantTitle } from './workbench-data';
+import { DrawingReference, formatNominal, formatValue, SourceLinks, SourceReference, variantTitle } from './workbench-data';
 import { workingDiameter } from './operation-parameters';
 
 import steelBall from './steel-ball.png';
@@ -12,14 +12,14 @@ function BallIcon({ size = 15 }) {
   return <img className="cad-ball-icon" src={steelBall} alt="" width={size} height={size}/>;
 }
 
-const packageView = ['package', 'Комплект документов', BookOpen];
 const views = [
-  ['route', 'Маршрут', ListTree], ['sizes', 'Размеры', Ruler], ['product', 'Карточка изделия', BallIcon],
-  ['setup', 'Наладка', SlidersHorizontal], ['control', 'Контроль', ClipboardCheck], ['documents', 'Печатные формы', Files],
+  ['package', 'Карточка изделия', BallIcon], ['route', 'Маршрут', ListTree], ['sizes', 'Размеры по операциям', Ruler],
+  ['documents', 'Печатные формы', Files],
 ];
+const operationViews = [['setup', 'Наладка', SlidersHorizontal], ['control', 'Контроль', ClipboardCheck]];
+const openBallsKey = 'shzpi-open-balls';
 
 export function CadMenu({ pages, active, workplace, grist, documents }) {
-  const [query, setQuery] = useState('');
   const [tabs, setTabs] = useState([]);
   const current = pages.find(page => page.id === active);
   const href = current?.href;
@@ -34,38 +34,24 @@ export function CadMenu({ pages, active, workplace, grist, documents }) {
     if (target === href) window.location.hash = remaining.at(-1)?.href ?? workplace;
     setTabs(remaining);
   }
-  const links = [['Рабочее место', workplace], ...pages.map(p => [p.label, p.href])];
-  if (grist) links.push(['База Grist', grist]);
-  if (documents) links.push(['Комплект PDF', documents.pdf], ['Скачать расчётную книгу', documents.xlsx]);
-  const file = links;
+  const file = pages.filter(page => page.menu).map(page => [page.label, page.href]);
+  if (grist) file.push(['База Grist', grist]);
+  if (documents) file.push(['Комплект технологии (PDF)', '#pdf?page=1'], ['Скачать расчётную книгу (Excel)', documents.xlsx]);
   function jump(event) {
     event.currentTarget.closest('details')?.removeAttribute('open');
-    setQuery('');
   }
-  function items(entries) {
-    return entries.map(([label, href]) => <a key={label} href={href} onClick={jump}
-      download={href === documents?.xlsx || undefined} target={href === grist || href === documents?.pdf ? '_blank' : undefined} rel="noreferrer">{label}</a>);
-  }
-  const commands = [...[packageView, ...views].map(([key, label]) => [label, workSection(workplace, key)]), ...links]
-    .filter(([label]) => label.toLowerCase().includes(query.trim().toLowerCase()));
   return <header className="cad-header">
     <div className="cad-menu">
       <span className="cad-mark"><PencilRuler size={15}/></span>
-      {[['Файл', file], ['Технология', [['Рабочее место', workplace], ...[packageView, ...views].map(([section, label]) =>
-        [label, workSection(workplace, section)])]]].map(([title, entries]) =>
-        <details key={title} name="cad-menu" onBlur={e => {
-          if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
-        }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary').focus(); } }}>
-          <summary>{title}</summary><div className="cad-pop">{items(entries)}</div>
-        </details>)}
-      <span className="cad-appname">АРМ технолога · Подшипниковые шарики</span>
-      <div className="cad-command-search" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setQuery(''); }}>
-        <input type="search" aria-label="Поиск команд" placeholder="Поиск команд" value={query}
-          onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQuery(''); }} />
-        {query.trim() && <div className="cad-pop">{commands.length ? items(commands) : 'Команда не найдена'}</div>}
-      </div>
+      <details name="cad-menu" onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+      }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary').focus(); } }}>
+        <summary>Файл</summary><div className="cad-pop">{file.map(([label, href]) => <a key={label} href={href} onClick={jump}
+          download={href === documents?.xlsx || undefined} target={href === grist ? '_blank' : undefined} rel="noreferrer">{label}</a>)}</div>
+      </details>
+      <span className="cad-appname"><strong>ОАО «Шумихинский завод подшипниковых иглороликов»</strong> · АРМ технолога</span>
     </div>
-    <nav className="cad-doc-tabs" aria-label="Рабочие вкладки"><a href={workplace} aria-current={active === 'work' ? 'page' : undefined}><Home size={14}/>Техпроцесс</a>
+    <nav className="cad-doc-tabs" aria-label="Рабочие вкладки"><a href={workplace} aria-current={active === 'work' ? 'page' : undefined}><Home size={14}/>Технология изготовления шариков</a>
       {tabs.map(tab => <span className="cad-open-tab" key={tab.href}>
         <a href={tab.href} aria-current={href === tab.href ? 'page' : undefined}><tab.icon size={13}/>{tab.label}</a>
         <button type="button" onClick={() => closeTab(tab.href)} aria-label={'Закрыть вкладку «' + tab.label + '»'} title="Закрыть вкладку">×</button>
@@ -88,8 +74,8 @@ function Cmd({ icon: Icon, children, ...props }) {
   return <button type="button" {...props}><Icon size={15} aria-hidden="true"/>{children}</button>;
 }
 
-function Group({ title, children }) {
-  return <div className="cad-group"><div>{children}</div><small>{title}</small></div>;
+function Group({ title, columns, children }) {
+  return <div className="cad-group"><div className={columns ? 'cad-columns' : undefined}>{children}</div><small>{title}</small></div>;
 }
 
 export function cadRows(route) {
@@ -99,55 +85,99 @@ export function cadRows(route) {
     equipment: op.catalogMachine?.name, machineCell: op.catalogMachine?.cell }));
 }
 
-export function CadFrame({ variant, route, rows, row, section, picker, properties, children, onSection, onRow, status }) {
+export function CadFrame({ variant, variants, route, rows, row, section, picker, properties, documents, children, onSection, onRow, onSelect, status }) {
   const [collapsed, setCollapsed] = useState(false);
   const [filter, setFilter] = useState('');
   const [filterVariant, setFilterVariant] = useState(variant.key);
   if (filterVariant !== variant.key) { setFilterVariant(variant.key); setFilter(''); }
+  // Дерево документа хранит несколько открытых шариков. Подбор в ленте меняет активный шарик,
+  // «Добавить шарик» открывает ещё один рядом.
+  const [openKeys, setOpenKeys] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(openBallsKey) || '[]'); } catch { return []; }
+  });
+  const previousKey = useRef(variant.key);
+  useEffect(() => {
+    const before = previousKey.current;
+    previousKey.current = variant.key;
+    setOpenKeys(old => old.includes(variant.key) ? old
+      : old.includes(before) ? old.map(key => key === before ? variant.key : key) : [...old, variant.key]);
+  }, [variant.key]);
+  useEffect(() => {
+    try { localStorage.setItem(openBallsKey, JSON.stringify(openKeys)); } catch { /* Список открытых шариков живёт до закрытия вкладки. */ }
+  }, [openKeys]);
+  const balls = (openKeys.includes(variant.key) ? openKeys : [...openKeys, variant.key])
+    .map(key => variants.find(item => item.key === key)).filter(item => item && item.available !== false || item?.key === variant.key);
+  const addable = variants.filter(item => item.available !== false && !balls.includes(item));
+  function addBall(id) {
+    const next = variants.find(item => item.id === id);
+    if (!next) return;
+    setOpenKeys([...balls.map(item => item.key), next.key]);
+    onSelect(next.id);
+  }
+  function closeBall(target) {
+    const rest = balls.filter(item => item !== target);
+    setOpenKeys(rest.map(item => item.key));
+    if (target.key === variant.key) onSelect(rest[0].id);
+  }
   const index = rows.indexOf(row);
   const matched = rows.filter(r => (r.code + ' ' + r.name).toLocaleLowerCase('ru').replaceAll('ё','е')
     .includes(filter.trim().toLocaleLowerCase('ru').replaceAll('ё','е')));
   const isFactory = Boolean(route?.route.length);
+  const shown = section === 'product' ? 'package' : section;
   function sectionCommand([id, label, icon]) {
-    return <Cmd key={id} icon={icon} aria-pressed={section === id} onClick={() => onSection(id)}>{label}</Cmd>;
+    return <Cmd key={id} icon={icon} aria-pressed={shown === id} onClick={() => onSection(id)}>{label}</Cmd>;
   }
   return <div className="cad-frame">
     <div className="cad-ribbon">
-      <div className="cad-toolset">{views.slice(0,3).map(sectionCommand)}</div>
-      <Group title="Подбор изделия">{picker}</Group>
-      <Group title="Выбранная операция">{views.slice(3).map(sectionCommand)}</Group>
-      <Group title="Первоисточники">
-        {sectionCommand(packageView)}
-
-        <a href={route?.sketchUrl || undefined} aria-disabled={!route?.sketchUrl} target="_blank" rel="noreferrer"><Layers size={15}/>Карта эскизов</a>
-        <a href={row?.op?.sourceCell ? '#excel?cell=' + row.op.sourceCell : undefined} aria-disabled={!row?.op?.sourceCell}><FileSpreadsheet size={15}/>Расчётная книга</a>
-      </Group>
-      <Group title="Переход">
+      <Group title="Изделие">{picker}</Group>
+      <Group title="Разделы">{views.map(sectionCommand)}</Group>
+      <Group title={row ? 'Операция ' + row.code + ' · ' + row.name : 'Операция'} columns>
+        {operationViews.map(sectionCommand)}
         <Cmd icon={ArrowLeft} disabled={index < 1} onClick={() => onRow(rows[index-1])}>Предыдущая</Cmd>
         <Cmd icon={ArrowRight} disabled={index + 1 >= rows.length} onClick={() => onRow(rows[index+1])}>Следующая</Cmd>
       </Group>
+      <Group title="Первоисточники">
+        <a href={documents?.pdf ? '#pdf?page=1' : undefined} aria-disabled={!documents?.pdf}><BookOpen size={15}/>Комплект технологии</a>
+        <a href={route?.sketchUrl || undefined} aria-disabled={!route?.sketchUrl} target="_blank" rel="noreferrer"><Layers size={15}/>Карта эскизов</a>
+        {row?.op?.sourceCell
+          ? <a href={'#excel?cell=' + row.op.sourceCell}><FileSpreadsheet size={15}/>Расчётная книга</a>
+          : <a href={documents?.xlsx} download><FileSpreadsheet size={15}/>Расчётная книга</a>}
+      </Group>
     </div>
     <div className={'cad-main' + (collapsed ? ' cad-collapsed' : '')}>
-      <div className="cad-rail"><Cmd icon={PanelLeft} aria-label="Дерево документа" title="Дерево документа" aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}/>
-        {views.slice(0,3).map(([id,label,icon]) => <Cmd key={id} icon={icon} title={label} aria-label={label} onClick={() => onSection(id)}/>)}</div>
       <aside className="cad-side" hidden={collapsed}>
         <div className="cad-side-title"><ListTree size={15}/> Дерево документа</div>
         <label className="cad-filter"><input aria-label="Поиск операции в дереве" placeholder="Поиск по коду или операции" type="search" value={filter} onChange={e => setFilter(e.target.value)}/></label>
-        <div className="cad-tree"><Cmd icon={BallIcon} onClick={() => onSection('product')}>Шарик {variantTitle(variant)}</Cmd>
-          <details open key={variant.key}><summary>{isFactory ? 'Маршрутная карта' : 'Расчётные этапы'} ({rows.length})</summary>
-            {matched.map(r => <button type="button" key={r.code} aria-current={r.code === row?.code} onClick={() => onRow(r)}>
-              <Settings2 size={13}/><code>{r.code}</code>{r.name}</button>)}
-            {!matched.length && <p>{filter ? 'Операции не найдены' : 'Нет операций'}</p>}
-          </details>
+        <div className="cad-tree">
+          {balls.map(ball => <React.Fragment key={ball.key}>
+            <div className="cad-ball-row" data-active={ball.key === variant.key}>
+              <Cmd icon={BallIcon} onClick={() => ball.key === variant.key ? onSection('package') : onSelect(ball.id)}>Шарик {variantTitle(ball)}</Cmd>
+              {balls.length > 1 && <button type="button" className="cad-ball-close" title="Убрать из дерева"
+                aria-label={'Убрать из дерева шарик ' + variantTitle(ball)} onClick={() => closeBall(ball)}>×</button>}
+            </div>
+            {ball.key === variant.key && <details open><summary>{isFactory ? 'Маршрутная карта' : 'Расчётные этапы'} ({rows.length})</summary>
+              {matched.map(r => <button type="button" key={r.code} aria-current={r.code === row?.code} onClick={() => onRow(r)}>
+                <Settings2 size={13}/><code>{r.code}</code>{r.name}</button>)}
+              {!matched.length && <p>{filter ? 'Операции не найдены' : 'Нет операций'}</p>}
+            </details>}
+          </React.Fragment>)}
+          {addable.length > 0 && <label className="cad-add-ball"><Plus size={14} aria-hidden="true"/>
+            <select aria-label="Добавить шарик в дерево" value="" onChange={e => addBall(Number(e.target.value))}>
+              <option value="">Добавить шарик…</option>
+              {[...new Set(addable.map(item => item.diameterUm))].map(diameter =>
+                <optgroup key={diameter} label={formatNominal(diameter)}>
+                  {addable.filter(item => item.diameterUm === diameter).map(item => <option key={item.id} value={item.id}>{variantTitle(item)}</option>)}
+                </optgroup>)}
+            </select></label>}
         </div>
         <div className="cad-side-title">Параметры выделенного объекта</div>
-        <dl className="cad-properties">{[['Операция', row?.name], ['Оборудование', row?.equipment], ['Группа', variant.groups?.join(', ')]].map(([k,v]) =>
+        <dl className="cad-properties">{[['Операция', row ? row.code + ' · ' + row.name : 'Не выбрана'], ['Оборудование', row ? row.equipment : '—'], ['Группа', variant.groups?.join(', ')]].map(([k,v]) =>
           <div key={k}><dt>{k}</dt><dd>{v || 'Нет данных'}</dd></div>)}</dl>
         {properties}
       </aside>
       <section className="cad-work">
-        <div className="cad-quick"><Cmd icon={PanelLeft} title="Панель дерева" aria-label="Панель дерева" onClick={() => setCollapsed(!collapsed)}/>
-          <ListTree size={14}/><span>{variantTitle(variant)}</span><span className="cad-caption">Рабочее место технолога</span></div>
+        <div className="cad-quick"><Cmd icon={PanelLeft} title="Показать или скрыть дерево" aria-label="Показать или скрыть дерево" aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}/>
+          <BallIcon size={14}/><span>Шарик {variantTitle(variant)}</span>{row && <span>› {row.code} · {row.name}</span>}</div>
         <div className="cad-space"><article className="cad-sheet">{children}</article></div>
       </section>
     </div>{status}
@@ -187,17 +217,16 @@ export function CadRouteTable({ route, rows, row, variant, onRow, sizes }) {
   </>;
 }
 
-export function ProductCard({ variant, route, picker, onOpen }) {
+export function ProductCard({ variant, route, onOpen }) {
+  const facts = [['Номинальный диаметр', formatNominal(variant.diameterUm)], ['Степень точности', variant.grade],
+    ['Группа по расчётной книге', variant.groups?.join(', ') || 'Требует сверки'],
+    ['Техпроцесс', route?.routeName?.split(' · ')[0] || '—'],
+    ['Операций в маршруте', route ? (route.route.length || route.operations.length) : '—']];
   return <section className="cad-product-card" aria-label="Карточка изделия">
-    <header><img src={steelBall} width="92" height="92" alt="Стальной шарик"/>
-      <div><h1>Шарик ГОСТ 3722-2014</h1><p>Шарики стальные</p></div></header>
-    <div className="cad-product-fields">
-      <section><h2>Конструкция и размеры</h2>{picker}<p>Группа · {variant.groups?.join(', ') || 'Требует сверки'}</p></section>
-      <section><h2>Выбранный типоразмер</h2><p><strong>Шарик {variantTitle(variant)}</strong></p>
-        {route && <p>{route.route.length ? `${route.route.length} операций по заводской карте` : `Расчётных этапов по книге: ${route.operations.length}`}</p>}
-        <button type="button" className="button" onClick={onOpen} disabled={!route}>Открыть маршрут</button>
-      </section>
-    </div>
+    <header><img src={steelBall} width="92" height="92" alt=""/>
+      <div><h1>Шарик {variantTitle(variant)}</h1><p>ГОСТ 3722-2014 · шарики для подшипников качения</p></div>
+      <button type="button" className="button" onClick={onOpen} disabled={!route}>Открыть маршрут</button></header>
+    <dl className="cad-product-facts">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
   </section>;
 }
 
