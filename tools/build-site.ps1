@@ -12,6 +12,11 @@ New-Item -ItemType File (Join-Path $site '.nojekyll') | Out-Null
 $html = [IO.File]::ReadAllText((Join-Path $site 'index.html'))
 $html = $html.Replace('<head>', "<head>`n    <script src=`"./pages.js`"></script>").Replace('"/assets/', '"./assets/')
 [IO.File]::WriteAllText((Join-Path $site 'index.html'), $html)
+# Внутри сборки пути к картинкам абсолютные (/assets/...), на GitHub Pages сайт лежит в подпапке.
+Get-ChildItem (Join-Path $site 'assets') -Filter *.js | ForEach-Object {
+  $js = [IO.File]::ReadAllText($_.FullName)
+  if ($js.Contains('`/assets/')) { [IO.File]::WriteAllText($_.FullName, $js.Replace('`/assets/', '`./assets/')) }
+}
 Copy-Item (Join-Path $Project 'Весь копмлект в пдф.pdf') (Join-Path $site 'source\technology.pdf')
 Copy-Item (Join-Path $Project 'Таблица расчетная с одной операцией шлифования.xlsx') (Join-Path $site 'source\calculation.xlsx')
 Copy-Item (Join-Path $Project 'Техническое задание.md') (Join-Path $site 'source\specification.txt')
