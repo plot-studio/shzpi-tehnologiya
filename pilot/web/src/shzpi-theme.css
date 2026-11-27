@@ -13,7 +13,8 @@
 
   /* Шапка: фирменная синяя полоса с названием завода */
   .cad-menu { height: 48px; padding: 0 12px; gap: 4px; background: var(--shzpi-navy); border-bottom: 0; color: #fff; }
-  .cad-logo { flex: none; width: 36px; height: 36px; margin-right: 4px; background-repeat: no-repeat; background-size: 140px 60px; background-position: -4px -12px; }
+  /* Из логотипа завода показываем эмблему: в файле 270×116 она занимает x 0–67, y 24–90 */
+  .cad-logo { flex: none; width: 37px; height: 36px; margin-right: 6px; background-repeat: no-repeat; background-size: 147.3px 63.3px; background-position: 0 -13.1px; }
   .cad-menu summary { color: #e7eef8; font-size: 13px; padding: 6px 10px; cursor: pointer; }
   .cad-menu summary:hover, .cad-menu details[open] summary { background: var(--shzpi-bright); color: #fff; }
   .cad-pop { width: 250px; color: #1c2733; border-color: var(--shzpi-steel-4); }

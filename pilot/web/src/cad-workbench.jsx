@@ -13,7 +13,6 @@ function BallIcon({ size = 15 }) {
   return <img className="cad-ball-icon" src={steelBall} alt="" width={size} height={size}/>;
 }
 
-const productView = ['package', 'Карточка изделия', BallIcon];
 const views = [
   ['route', 'Маршрут', ListTree], ['sizes', 'Размеры по операциям', Ruler],
   ['documents', 'Печатные формы', Files],
@@ -51,8 +50,7 @@ export function CadMenu({ pages, active, workplace, grist, documents }) {
         <summary>Файл</summary><div className="cad-pop">{file.map(([label, href]) => <a key={label} href={href} onClick={jump}
           download={href === documents?.xlsx || undefined} target={href === grist ? '_blank' : undefined} rel="noreferrer">{label}</a>)}</div>
       </details>}
-      <span className="cad-appname"><strong>Технология изготовления шариков</strong></span>
-      <span className="cad-plant">ОАО «Шумихинский завод подшипниковых иглороликов»</span>
+      <span className="cad-appname"><strong>ОАО «Шумихинский завод подшипниковых иглороликов»</strong></span>
     </div>
     <nav className="cad-doc-tabs" aria-label="Рабочие вкладки"><a href={workplace} aria-current={active === 'work' ? 'page' : undefined}><Home size={14}/>Техпроцесс</a>
       {tabs.map(tab => <span className="cad-open-tab" key={tab.href}>
@@ -188,7 +186,6 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
     <div className="cad-ribbon">
       <Group title="Изделие">
         <button type="button" className="cad-add-ball" onClick={() => setAdding(true)}><Plus size={15} aria-hidden="true"/>Добавить шарик</button>
-        {sectionCommand(productView)}
       </Group>
       <Group title="Разделы">{views.map(sectionCommand)}</Group>
       <Group title={row ? 'Операция ' + row.code + ' · ' + row.name : 'Операция'} columns>
