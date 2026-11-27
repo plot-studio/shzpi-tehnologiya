@@ -1,0 +1,187 @@
+<title>Сверка ТЗ АРМ технолога</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Лист сверки: техническая карта — шапка, сводка, три группы пунктов по статусу */
+:root{
+  --bg:#f3f5f7; --paper:#ffffff; --ink:#1b2530; --muted:#5c6976; --line:#d6dde4;
+  --steel:#2f5f8a; --ok:#2e7d4f; --ok-bg:#e5f3ea; --part:#a86a10; --part-bg:#fbf0dc; --no:#b23a3a; --no-bg:#f8e4e4;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",Segoe UI,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --paper:#1a2129; --ink:#e3e9ef; --muted:#97a4b1; --line:#2c3640;
+  --steel:#7fb0db; --ok:#6cc792; --ok-bg:#183326; --part:#e3a94c; --part-bg:#352914; --no:#ec8080; --no-bg:#3a1d1f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --paper:#1a2129; --ink:#e3e9ef; --muted:#97a4b1; --line:#2c3640;
+  --steel:#7fb0db; --ok:#6cc792; --ok-bg:#183326; --part:#e3a94c; --part-bg:#352914; --no:#ec8080; --no-bg:#3a1d1f; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:28px}
+header{display:grid;gap:8px;border-bottom:2px solid var(--steel);padding-bottom:18px}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+h1{font:700 30px/1.15 var(--f-head);margin:0;text-wrap:balance}
+h2{font:700 20px/1.2 var(--f-head);margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+p{margin:0;max-width:68ch}
+.lead{color:var(--muted)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:2px}
+.tile b{font:700 28px/1 var(--f-head);font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--muted)}
+.tile.ok b{color:var(--ok)} .tile.part b{color:var(--part)} .tile.no b{color:var(--no)}
+.note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--part);border-radius:6px;padding:14px 16px;display:grid;gap:6px}
+.note strong{font-family:var(--f-head);font-size:16px}
+section{display:grid;gap:12px}
+.count{font:500 13px/1 var(--f-mono);color:var(--muted)}
+ul{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.mark{width:24px;height:24px;border-radius:4px;display:grid;place-items:center;font:700 14px/1 var(--f-body);margin-top:1px}
+.ok .mark{background:var(--ok-bg);color:var(--ok)}
+.part .mark{background:var(--part-bg);color:var(--part)}
+.no .mark{background:var(--no-bg);color:var(--no)}
+.item{display:grid;gap:4px;min-width:0}
+.item h3{margin:0;font:600 15.5px/1.35 var(--f-body)}
+.item p{color:var(--muted);font-size:14px}
+.item .todo{color:var(--ink)}
+.item .todo::before{content:"Что сделать: ";font-weight:600}
+.src{font:500 12px/1.3 var(--f-mono);color:var(--steel)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:4px}
+@media (max-width:560px){.summary{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">ОАО «ШЗПИ» · АРМ технолога · сверка от 28.11.2026</div>
+  <h1>Что просил Лёха и что есть в программе</h1>
+  <p class="lead">Задание взято из расшифровки разговора («разовор по шарикам.txt», 15 минут). Проверено по опубликованной версии программы: plot-studio.github.io/18-shzpi-shariki-podshipniki</p>
+</header>
+
+<div class="summary">
+  <div class="tile ok"><b>7</b><span>сделано</span></div>
+  <div class="tile part"><b>9</b><span>сделано частично</span></div>
+  <div class="tile no"><b>4</b><span>не сделано</span></div>
+</div>
+
+<div class="note">
+  <strong>Главное ограничение</strong>
+  <p>Полный заводской техпроцесс (маршрутная карта, операционные карты, карты эскизов, инструкции) есть только у 88 исполнений из 847: диаметры 3,000–7,500 мм, точность G3, G5, G10, G16. Это один переданный комплект PDF. Для остальных 759 исполнений программа показывает только расчётные размеры из Excel. Чтобы закрыть весь диапазон 3–32 мм, нужны остальные комплекты технологии от завода.</p>
+</div>
+
+<section>
+  <h2>Сделано <span class="count">7</span></h2>
+  <ul>
+    <li class="ok"><span class="mark">✓</span><div class="item">
+      <h3>Выбор номинального диаметра от 3 до 32 мм</h3>
+      <p>87 диаметров из расчётной книги Excel, от Ø3,000 до Ø32,000 мм.</p>
+      <span class="src">00:01:11 · «от 3 до тридцати двух миллиметров»</span></div></li>
+    <li class="ok"><span class="mark">✓</span><div class="item">
+      <h3>Выбор степени точности по ГОСТ 3722-2014</h3>
+      <p>11 степеней: G3, G5, G10, G16, G20, G24, G28, G40, G60, G100, G200. Всего 847 сочетаний диаметра и точности.</p>
+      <span class="src">00:00:56 · «по группам точности»</span></div></li>
+    <li class="ok"><span class="mark">✓</span><div class="item">
+      <h3>Программа сама определяет группу</h3>
+      <p>После выбора диаметра и точности показывается группа (1-я, 2-я…) по Excel. У 18 исполнений в Excel две возможные группы; программа помечает их как расхождение.</p>
+      <span class="src">00:11:29 · «и определяет группу»</span></div></li>
+    <li class="ok"><span class="mark">✓</span><div class="item">
+      <h3>Интерфейс в духе КОМПАС</h3>
+      <p>Лента команд сверху, дерево документа слева, карточка изделия, переходы «Предыдущая / Следующая» операция.</p>
+      <span class="src">00:09:41 · «в программы компас»</span></div></li>
+    <li class="ok"><span class="mark">✓</span><div class="item">
+      <h3>Операционные размеры по этапам для всех 847 исполнений</h3>
+      <p>Высадка → обкатка → шлифование → доводка предварительная → доводка окончательная, со ссылкой на ячейку Excel.</p>
+      <span class="src">00:02:48 · стадии обработки</span></div></li>
+    <li class="ok"><span class="mark">✓</span><div class="item">
+      <h3>Припуски по операциям из расчётной таблицы</h3>
+      <p>Припуск по диаметру между соседними этапами берётся из Excel и показывается в наладке.</p>
+      <span class="src">00:05:37 · «основаны на снятии припуска»</span></div></li>
+    <li class="ok"><span class="mark">✓</span><div class="item">
+      <h3>Все расчётные данные опираются на Excel</h3>
+      <p>Каталог собран из «Таблицы расчётной с одной операцией шлифования», у каждого значения есть адрес ячейки-источника.</p>
+      <span class="src">00:13:33 · «опираться на этот Excel-файл»</span></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Сделано частично <span class="count">9</span></h2>
+  <ul>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Техпроцесс подвязывается к выбранному шарику</h3>
+      <p>Маршрутная карта на 39 операций с оборудованием есть только для 88 исполнений (3–7,5 мм, G3–G16).</p>
+      <p class="todo">получить от завода и загрузить комплекты техпроцесса на остальные диаметры и степени точности.</p>
+      <span class="src">00:04:00 · «подвязывался нужный технологический процесс»</span></div></li>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Операционные карты и карты эскизов</h3>
+      <p>Открываются нужные страницы PDF и размеры с допусками по карте эскизов, тоже только для 88 исполнений.</p>
+      <p class="todo">то же: нужны остальные комплекты карт.</p>
+      <span class="src">00:04:13 · «нужные операционные и карты эскизов»</span></div></li>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Технологические инструкции на операцию и на наладку по номеру ЕСТД</h3>
+      <p>У операции есть список «Документы операции»: МК, ОК, ТИ операции, ТИ наладки с обозначениями вида 232549.25321.01002. Работает в пределах одного переданного комплекта.</p>
+      <p class="todo">проверить, что все 28 инструкций привязаны, и добавить инструкции из остальных комплектов.</p>
+      <span class="src">00:03:42 · «пронумерованы в соответствии с ЕСТД»</span></div></li>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Наладочные параметры станков</h3>
+      <p>Для высадки есть скорость высадки, диаметр проволоки, длина отреза, станок РАС 10. Для 759 исполнений вне комплекта PDF параметры только из Excel, без ТИ наладки.</p>
+      <p class="todo">пройти обкатку, шлифование и обе доводки: обороты шпинделя, давление между кругами и т. п. должны выводиться по каждой операции.</p>
+      <span class="src">00:07:32 · «обороты шпинделя, рабочее давление»</span></div></li>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Шероховатость Ra и отклонение от сферичности</h3>
+      <p>Показываются в контроле операции 165 по таблице ТИ, только для 88 исполнений комплекта.</p>
+      <p class="todo">выводить значения по ГОСТ 3722 для каждой степени точности на карточке изделия, для всех 847.</p>
+      <span class="src">00:06:01 · «шероховатость и отклонение от сферичности»</span></div></li>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Итоговый документ: как настроить каждый станок</h3>
+      <p>Есть печатная форма «Сводная технологическая инструкция» с предпросмотром. Статус «черновик», 4 блокирующих пункта (нет чертежа, не утверждена редакция и др.). В интернет-версии сохранение в архив не работает.</p>
+      <p class="todo">довести форму до выпускного вида и дать скачать её в PDF прямо из интернет-версии.</p>
+      <span class="src">00:12:26 · «целый документ, как каждый станок настраивается»</span></div></li>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Цеховые параметры: температура, концентрация СОЖ, фильтрация</h3>
+      <p>Поля есть в наладке каждой операции, но пустые: заводских норм нет, значения вводит технолог. В интернет-версии введённое не сохраняется.</p>
+      <p class="todo">получить у завода нормы условий цеха и заполнить их, а также сделать сохранение в интернет-версии.</p>
+      <span class="src">00:12:51 · «температуру цеха, процентовка СОЖ, фильтрация»</span></div></li>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Нормирование и поточность: загрузка, машинное время</h3>
+      <p>Форма «Нормы расчёта партии» есть (загрузка в кг, машинное время, время наладки), но нормативы завода не внесены, есть только демонстрационный пример. В интернет-версии расчёт не работает: он требует сервера.</p>
+      <p class="todo">внести нормы времени завода и перенести расчёт в браузер, чтобы он работал по ссылке.</p>
+      <span class="src">00:13:04 · «сколько шариков загружать, Т машинное»</span></div></li>
+    <li class="part"><span class="mark">◐</span><div class="item">
+      <h3>Контроль: лист со средствами измерения на каждом этапе</h3>
+      <p>По каждой операции видны требования и средства измерения из операционных карт (например, микрометр МК 25 ГОСТ 6507-90), есть печатный «Лист контроля». Только для 88 исполнений; поля прибора и метода технолог заполняет вручную.</p>
+      <p class="todo">собрать по всем исполнениям единый лист контроля по маршруту, с уже заполненными средствами измерения.</p>
+      <span class="src">00:14:32 · «какие средства измерения использовать»</span></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Не сделано <span class="count">4</span></h2>
+  <ul>
+    <li class="no"><span class="mark">○</span><div class="item">
+      <h3>Чертёж изделия на каждый размер и степень точности</h3>
+      <p>Во всех карточках стоит «Требует сверки»: конструкторские чертежи в программу не переданы.</p>
+      <p class="todo">получить чертежи (PDF) и привязать к каждому сочетанию диаметра и точности.</p>
+      <span class="src">00:01:16 · «конструкторская документация… чертёж»</span></div></li>
+    <li class="no"><span class="mark">○</span><div class="item">
+      <h3>Материалы инструмента (шлифовальные круги и др.)</h3>
+      <p>Есть только пустое поле «Инструмент и его материал». В операционной карте высадки так и написано: марка материала инструмента не указана.</p>
+      <p class="todo">собрать материалы инструмента по справочным данным или по данным завода и выводить их в наладке каждой операции.</p>
+      <span class="src">00:13:56 · «материалы инструментов»</span></div></li>
+    <li class="no"><span class="mark">○</span><div class="item">
+      <h3>Работа с данными в интернет-версии</h3>
+      <p>По ссылке программа только показывает данные. Черновики операций, нормы партии, журнал решений и архив требуют локального сервера и по ссылке не сохраняются.</p>
+      <p class="todo">решить, где хранить данные технолога, если программа должна работать на заводе (сервер завода или облако).</p>
+      <span class="src">общее требование: «удобство работы с большим массивом данных»</span></div></li>
+    <li class="no"><span class="mark">○</span><div class="item">
+      <h3>Корректное название программы</h3>
+      <p>В заголовке «АРМ технолога · Подшипниковые шарики». Это нетехнологичное название (замечание Максима от 28.11).</p>
+      <p class="todo">заменить на термин по ГОСТ 3722-2014: «Шарики стальные» (в речи «шарики для подшипников»), точную формулировку согласовать с Максимом.</p>
+      <span class="src">правка Максима</span></div></li>
+  </ul>
+</section>
+
+<footer>
+  <span>Источник задания: «разовор по шарикам.txt» (расшифровка видео «тз по шарикам.mp4»). Метки времени указывают место в разговоре.</span>
+  <span>Пример проверки: Ø3,500 мм · G5 · 1-я группа, маршрут 232549.02341.01001.</span>
+</footer>
+</div>
