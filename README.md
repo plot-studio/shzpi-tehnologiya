@@ -2,8 +2,15 @@
 
 **Клиент:** завод ШЗПИ
 **Что делаем:** программа для завода ШЗПИ (подробности — после рассказа Максима). Раньше делали с ChatGPT, опубликовать на GitHub не вышло — начинаем заново и по порядку.
-**Статус:** бриф
-**Ссылки:** сайт, репозиторий GitHub, панель проекта
+**Статус:** демонстрация
+
+
+**Ссылки:** программа — https://plot-studio.github.io/18-shzpi-shariki-podshipniki/ · репозиторий — https://github.com/plot-studio/18-shzpi-shariki-podshipniki
+
+## Как пересобрать site1. `node tools/fake-grist.mjs "<Проект по шарикам>\pilot\catalog-data.json"` — локальная замена Grist с полным каталогом.
+2. В `<Проект по шарикам>\pilot\web`: `npx vite preview` — оригинальный сервер программы.
+3. `.	oolsuild-site.ps1` — собирает `site\` (847 исполнений).
+4. Публикация: `git subtree push --prefix site origin gh-pages`.
 
 ## Где что лежит
 | Папка | Что |
