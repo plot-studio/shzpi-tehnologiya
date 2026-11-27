@@ -1,6 +1,6 @@
-import React, { lazy, Suspense, useEffect, useId, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Archive, ChevronDown, FileSearch, FileSpreadsheet, FileText, Link2, Search, X } from 'lucide-react';
+import { Archive, ChevronDown, FileSearch, FileSpreadsheet, FileText, Link2 } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 import '../vendor/amicro-tokens.css';
 import { OperationWorkspace } from './operation-workspace';
@@ -20,7 +20,6 @@ if (isStatic) installStaticApi();
 const DocumentArchive = lazy(() => import('./document-archive').then(m => ({ default: m.DocumentArchive })));
 const ExcelSource = lazy(() => import('./excel-source').then(m => ({ default: m.ExcelSource })));
 
-const gradeOrder = new Intl.Collator('ru-RU', { numeric: true });
 
 function WorkbenchStatus({ message, error, onRetry }) {
   return (
@@ -28,94 +27,6 @@ function WorkbenchStatus({ message, error, onRetry }) {
       <p>{message}</p>
       {onRetry && <button className="button" type="button" onClick={onRetry}>Повторить</button>}
     </section>
-  );
-}
-
-function VariantPicker({ variants, selected, defaultVariant, onSelect }) {
-  const diameterId = useId();
-  const errorId = useId();
-  const [searching, setSearching] = useState(false);
-  const [nominalQuery, setNominalQuery] = useState('');
-  const [nominalError, setNominalError] = useState('');
-  const diameters = [...new Set(variants.map(({ diameterUm }) => diameterUm))].sort((a, b) => a - b);
-  const grades = [...new Set(variants.map(({ grade }) => grade))].sort(gradeOrder.compare);
-  const ready = new Set(variants.filter(({ available }) => available !== false).map(({ diameterUm }) => diameterUm));
-  const pending = diameters.filter(diameter => !ready.has(diameter));
-  const atDiameter = new Map(variants.filter(({ diameterUm }) => diameterUm === selected.diameterUm)
-    .map(variant => [variant.grade, variant]));
-  function selectDiameter(nextDiameter) {
-    const matches = variants.filter(({ diameterUm }) => diameterUm === nextDiameter);
-    const nextVariant = matches.find(({ grade, available }) => grade === selected.grade && available !== false)
-      ?? matches.find(({ available }) => available !== false)
-      ?? matches[0];
-    if (nextVariant) onSelect(nextVariant.id);
-  }
-
-  function searchNominal(event) {
-    event.preventDefault();
-    const parts = nominalQuery.trim().match(/^[Ø⌀]?\s*(\d{1,4})(?:[,.](\d{1,3}))?\s*(?:мм)?$/iu);
-    const diameterUm = parts ? Number(parts[1]) * 1000 + Number((parts[2] ?? '').padEnd(3, '0')) : null;
-    if (!diameters.includes(diameterUm)) {
-      setNominalError('Такого номинала в каталоге нет. Проверьте значение в миллиметрах.');
-      return;
-    }
-    if (!ready.has(diameterUm)) {
-      setNominalError('Для этого номинала комплект технологии ещё не загружен.');
-      return;
-    }
-    setSearching(false);
-    setNominalQuery('');
-    setNominalError('');
-    selectDiameter(diameterUm);
-  }
-
-  return (
-    <div className="cad-picker">
-      <div className="variant-fields">
-        <div className="field">
-          <label htmlFor={diameterId}>Номинальный диаметр</label>
-          <div className="nominal-control">
-            {searching ? (
-              <form className="nominal-search" onSubmit={searchNominal}>
-                <input id={diameterId} type="search" inputMode="decimal" placeholder="Например, 3,500"
-                  value={nominalQuery} autoFocus aria-describedby={nominalError ? errorId : undefined}
-                  onChange={(event) => { setNominalQuery(event.target.value); setNominalError(''); }} />
-                <button className="text-button" type="submit" aria-label="Применить номинал" title="Применить номинал"><Search size={15} aria-hidden="true" /></button>
-              </form>
-            ) : (
-              <select id={diameterId} value={selected.diameterUm} onChange={(event) => selectDiameter(Number(event.target.value))}>
-                <optgroup label="Комплект технологии загружен">
-                  {diameters.filter(diameter => ready.has(diameter)).map((diameter) => <option key={diameter} value={diameter}>{formatNominal(diameter)}</option>)}
-                </optgroup>
-                {pending.length > 0 && <optgroup label="Комплект ещё не загружен">
-                  {pending.map((diameter) => <option key={diameter} value={diameter} disabled>{formatNominal(diameter)}</option>)}
-                </optgroup>}
-              </select>
-            )}
-            <button className="nominal-toggle" type="button"
-              aria-label={searching ? 'Закрыть поиск номинала' : 'Найти номинал по числу'}
-              title={searching ? 'Закрыть поиск номинала' : 'Найти номинал по числу'}
-              onClick={() => { setSearching(!searching); setNominalQuery(''); setNominalError(''); }}>
-              {searching ? <X size={16} aria-hidden="true" /> : <Search size={16} aria-hidden="true" />}
-            </button>
-          </div>
-          {nominalError && <p id={errorId} className="form-message error-text" role="alert">{nominalError}</p>}
-        </div>
-        <label className="field">
-          <span>Степень точности</span>
-          <select value={selected.id} onChange={(event) => onSelect(Number(event.target.value))}>
-            {grades.map(grade => {
-              const pair = atDiameter.get(grade);
-              const needsReview = pair && (pair.groups.length !== 1 || /расхождение/iu.test(pair.status));
-              const loaded = pair && pair.available !== false;
-              return <option key={grade} disabled={!loaded} value={pair?.id ?? grade}>
-                {grade}{!pair ? ' · нет в каталоге' : !loaded ? ' · комплект не загружен' : needsReview ? ' · сверить применимость' : ''}
-              </option>;
-            })}
-          </select>
-        </label>
-      </div>
-    </div>
   );
 }
 
@@ -297,12 +208,11 @@ function VariantWorkbench({ selected, defaultVariant, catalog, view, onViewChang
     }
   }
 
-  const picker = <VariantPicker variants={catalog.variants} selected={selected} defaultVariant={defaultVariant} onSelect={changeVariant}/>;
   const showProduct = section === 'product' || section === 'package';
 
   return (
     <CadFrame variant={selected} variants={catalog.variants} route={route} rows={rows} row={row} section={section}
-      picker={picker} documents={catalog.documents} onSelect={changeVariant}
+      documents={catalog.documents} onSelect={changeVariant}
       properties={<VariantProperties activeVariant={route?.variant ?? selected} route={route}/>}
       onSection={changeSection} onRow={changeRow}
       status={<footer className="workbench-status"><span>{isStatic ? 'Демонстрационная версия · черновики хранятся в этом браузере' : 'Рабочая редакция'}</span><span>Шарик {variantTitle(selected)}</span>

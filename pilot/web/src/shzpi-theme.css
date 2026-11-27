@@ -13,22 +13,25 @@
 
   /* Шапка: фирменная синяя полоса с названием завода */
   .cad-menu { height: 48px; padding: 0 12px; gap: 4px; background: var(--shzpi-navy); border-bottom: 0; color: #fff; }
-  .cad-logo { height: 38px; width: auto; margin-right: 6px; }
+  .cad-logo { flex: none; width: 36px; height: 36px; margin-right: 4px; background-repeat: no-repeat; background-size: 140px 60px; background-position: -4px -12px; }
   .cad-menu summary { color: #e7eef8; font-size: 13px; padding: 6px 10px; cursor: pointer; }
   .cad-menu summary:hover, .cad-menu details[open] summary { background: var(--shzpi-bright); color: #fff; }
   .cad-pop { width: 250px; color: #1c2733; border-color: var(--shzpi-steel-4); }
   .cad-pop a:hover { background: var(--shzpi-tint); }
   .cad-appname { margin: 0 auto 0 10px; font-size: 13.5px; color: #c9d8ec; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cad-appname strong { color: #fff; font-weight: 600; letter-spacing: .1px; }
-  .cad-doc-tabs { height: 30px; background: var(--shzpi-blue); }
-  .cad-doc-tabs a { color: #d5e2f3; border-right-color: #ffffff2e; font-size: 12.5px; }
-  .cad-doc-tabs a[aria-current="page"] { background: var(--shzpi-steel-1); color: var(--shzpi-navy); font-weight: 600; }
-  .cad-open-tab button { color: #d5e2f3; }
-  .cad-open-tab button:hover { background: var(--shzpi-bright); color: #fff; }
+  .cad-appname strong { font-size: 15px; }
+  .cad-plant { margin-left: auto; font-size: 12px; color: #b9c8db; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cad-doc-tabs { height: 30px; background: #d5dae1; border-bottom: 1px solid var(--shzpi-steel-4); }
+  .cad-doc-tabs a { color: #3a4654; border-right-color: #b9c1cc; font-size: 12.5px; }
+  .cad-doc-tabs a:hover { background: #e4e8ee; }
+  .cad-doc-tabs a[aria-current="page"] { background: #fff; color: var(--shzpi-navy); font-weight: 600; box-shadow: inset 0 2px var(--shzpi-blue); }
+  .cad-open-tab button { color: #5b6673; }
+  .cad-open-tab button:hover { background: #c3cbd6; color: #1c2733; }
   .cad-frame, .engineering-shell main.cad-secondary { height: calc(100dvh - 78px); }
 
   /* Лента */
-  .cad-ribbon { min-height: 100px; background: var(--shzpi-steel-1); border-bottom-color: var(--shzpi-steel-4); }
+  .cad-ribbon { min-height: 92px; background: var(--shzpi-steel-1); border-bottom-color: var(--shzpi-steel-4); }
   .cad-group { border-right-color: var(--shzpi-steel-3); min-width: 150px; }
   .cad-group > div { padding: 2px 8px; }
   .cad-group > div.cad-columns { display: grid; grid-template-columns: auto auto; align-content: start; gap: 0 6px; }
@@ -38,9 +41,6 @@
   .cad-frame :is(.cad-ribbon, .cad-tree, .cad-quick) button:hover:not(:disabled), .cad-group a[href]:hover { background: var(--shzpi-tint); }
   .cad-frame .cad-ribbon button[aria-pressed=true] { background: var(--shzpi-blue); color: #fff; }
   .cad-frame button:disabled, .cad-group a[aria-disabled=true] { cursor: default; }
-  .cad-ribbon .cad-picker { grid-template-columns: auto; }
-  .cad-picker .field { grid-template-columns: 124px minmax(120px, 150px); font-size: 12px; }
-  .cad-picker select option:disabled { color: #9aa2ad; }
 
   /* Дерево документа */
   .cad-main { grid-template-columns: clamp(250px, 23vw, 340px) minmax(0,1fr); }
@@ -54,9 +54,35 @@
   .cad-frame .cad-tree .cad-ball-row[data-active=true] > button:first-child { font-weight: 700; color: var(--shzpi-navy); }
   .cad-frame .cad-tree button.cad-ball-close { flex: none; width: 26px; justify-content: center; color: #5b6673; font-size: 15px; }
   .cad-frame .cad-tree button[aria-current=true] { background: var(--shzpi-tint-strong); box-shadow: inset 3px 0 var(--shzpi-blue); }
-  .cad-add-ball { display: flex; align-items: center; gap: 6px; margin: 8px; padding: 0 8px; border: 1px dashed var(--shzpi-steel-4); color: var(--shzpi-blue); }
-  .cad-add-ball select { flex: 1; min-width: 0; height: 28px; border: 0; background: transparent; color: var(--shzpi-blue); font: inherit; font-weight: 600; cursor: pointer; }
-  .cad-add-ball:hover { background: var(--shzpi-tint); border-style: solid; }
+  .cad-frame .cad-ribbon button.cad-add-ball { justify-content: center; min-height: 30px; margin: 3px 0 4px; padding: 4px 14px;
+    background: var(--shzpi-blue); color: #fff; font-weight: 600; }
+  .cad-frame .cad-ribbon button.cad-add-ball:hover { background: var(--shzpi-bright); }
+
+  /* Окно «Добавить шарик» */
+  .cad-dialog { width: min(640px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--shzpi-steel-4); box-shadow: 0 12px 40px #0b1a2c55;
+    font: 13px "Segoe UI", Tahoma, sans-serif; color: #1c2733; }
+  .cad-dialog::backdrop { background: #1b2a3c66; }
+  .cad-dialog header { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; background: var(--shzpi-navy); color: #fff; }
+  .cad-dialog h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .cad-dialog header button { width: 28px; height: 28px; border: 0; background: transparent; color: #fff; font-size: 18px; cursor: pointer; }
+  .cad-dialog header button:hover { background: var(--shzpi-bright); }
+  .cad-dialog section { padding: 12px 16px 4px; }
+  .cad-dialog-step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 8px; }
+  .cad-dialog h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--shzpi-navy); }
+  .cad-dialog-step input { width: 190px; height: 28px; padding: 2px 8px; border: 1px solid var(--shzpi-steel-4); font: inherit; }
+  .cad-dialog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 4px; max-height: 232px; overflow: auto;
+    padding: 6px; margin-bottom: 12px; border: 1px solid var(--shzpi-steel-3); background: var(--shzpi-steel-1); }
+  .cad-dialog-grades { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+  .cad-dialog :is(.cad-dialog-grid, .cad-dialog-grades) button { height: 28px; min-width: 52px; padding: 0 6px; border: 1px solid var(--shzpi-steel-4); background: #fff;
+    color: #1c2733; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .cad-dialog :is(.cad-dialog-grid, .cad-dialog-grades) button:hover:not(:disabled) { background: var(--shzpi-tint); border-color: var(--shzpi-blue); }
+  .cad-dialog :is(.cad-dialog-grid, .cad-dialog-grades) button[aria-selected=true] { background: var(--shzpi-blue); border-color: var(--shzpi-blue); color: #fff; font-weight: 600; }
+  .cad-dialog :is(.cad-dialog-grid, .cad-dialog-grades) button:disabled { background: transparent; border-color: var(--shzpi-steel-2); color: #a3acb8; cursor: not-allowed; }
+  .cad-dialog-grid p { grid-column: 1/-1; margin: 6px; color: #5b6673; }
+  .cad-dialog-note { margin: 0 0 8px; font-size: 12px; color: #5b6673; }
+  .cad-dialog footer { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--shzpi-steel-2); border-top: 1px solid var(--shzpi-steel-3); }
+  .cad-dialog footer span { margin-right: auto; font-weight: 600; }
+  .cad-dialog footer .button { min-height: 30px; padding: 4px 16px; border-radius: 0; }
 
   /* Рабочая область */
   .cad-work { background: var(--shzpi-steel-3); }
@@ -83,6 +109,22 @@
   .cad-frame .workbench-status { background: var(--shzpi-steel-2); border-top-color: var(--shzpi-steel-4); }
   .engineering-shell main.cad-secondary { background: var(--shzpi-steel-3); }
   .cad-secondary .page-title { background: var(--shzpi-steel-2); }
+
+  /* Единый стиль внутренних блоков: без скруглений и жёлтых плашек, те же сталь и синий */
+  :root { --notice-bg: var(--shzpi-steel-1); --notice-line: var(--shzpi-steel-3); --notice-ink: #26323f; }
+  .engineering-shell :is(.cad-sheet, .cad-secondary) :is(div, section, details, summary, button, a, input, select, textarea, table, ul, li, p, article, form, fieldset) { border-radius: 0; }
+  .engineering-shell :is(.norm-fields, .batch-estimate, .route-map, .route-review, .release-review, .operation-sources, .paper-preview, .operation-pane, .notice) {
+    background: var(--shzpi-steel-1); border: 1px solid var(--shzpi-steel-3); color: #1c2733; }
+  .engineering-shell .release-review summary { color: var(--shzpi-navy); }
+  .engineering-shell .document-picker { display: flex; gap: 0; margin-top: 10px; border-bottom: 1px solid var(--shzpi-steel-4); }
+  .engineering-shell .document-picker button { padding: 6px 14px; background: transparent; border: 1px solid transparent; border-bottom: 0; color: #3a4654; font-size: 13px; cursor: pointer; }
+  .engineering-shell .document-picker button:hover { background: var(--shzpi-tint); }
+  .engineering-shell .document-picker button[aria-pressed=true] { background: #fff; border-color: var(--shzpi-steel-4); color: var(--shzpi-navy); font-weight: 600; box-shadow: inset 0 2px var(--shzpi-blue); margin-bottom: -1px; }
+  .engineering-shell .paper-preview { padding: 12px; background: var(--shzpi-steel-2); }
+  .engineering-shell .paper-status { color: var(--shzpi-blue); }
+  .engineering-shell .text-button { color: var(--shzpi-bright); cursor: pointer; }
+  .engineering-shell .source-links a, a.workbook-source-action, .source-ref a.workbook-source-action { border-color: var(--shzpi-steel-3); background: #fff; color: var(--shzpi-blue); border-radius: 0; }
+  .engineering-shell .source-links a:hover { background: var(--shzpi-tint); }
 
   @media (max-width: 780px) {
     .cad-main { grid-template-columns: clamp(170px,26vw,220px) minmax(0,1fr); }

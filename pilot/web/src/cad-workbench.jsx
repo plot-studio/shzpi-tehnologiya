@@ -13,8 +13,9 @@ function BallIcon({ size = 15 }) {
   return <img className="cad-ball-icon" src={steelBall} alt="" width={size} height={size}/>;
 }
 
+const productView = ['package', 'Карточка изделия', BallIcon];
 const views = [
-  ['package', 'Карточка изделия', BallIcon], ['route', 'Маршрут', ListTree], ['sizes', 'Размеры по операциям', Ruler],
+  ['route', 'Маршрут', ListTree], ['sizes', 'Размеры по операциям', Ruler],
   ['documents', 'Печатные формы', Files],
 ];
 const operationViews = [['setup', 'Наладка', SlidersHorizontal], ['control', 'Контроль', ClipboardCheck]];
@@ -43,16 +44,17 @@ export function CadMenu({ pages, active, workplace, grist, documents }) {
   }
   return <header className="cad-header">
     <div className="cad-menu">
-      <img className="cad-logo" src={plantLogo} alt="ШЗПИ" height="28"/>
+      <span className="cad-logo" role="img" aria-label="Эмблема ШЗПИ" style={{ backgroundImage: `url(${plantLogo})` }}/>
       {file.length > 0 && <details name="cad-menu" onBlur={e => {
         if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
       }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary').focus(); } }}>
         <summary>Файл</summary><div className="cad-pop">{file.map(([label, href]) => <a key={label} href={href} onClick={jump}
           download={href === documents?.xlsx || undefined} target={href === grist ? '_blank' : undefined} rel="noreferrer">{label}</a>)}</div>
       </details>}
-      <span className="cad-appname"><strong>ОАО «Шумихинский завод подшипниковых иглороликов»</strong></span>
+      <span className="cad-appname"><strong>Технология изготовления шариков</strong></span>
+      <span className="cad-plant">ОАО «Шумихинский завод подшипниковых иглороликов»</span>
     </div>
-    <nav className="cad-doc-tabs" aria-label="Рабочие вкладки"><a href={workplace} aria-current={active === 'work' ? 'page' : undefined}><Home size={14}/>Технология изготовления шариков</a>
+    <nav className="cad-doc-tabs" aria-label="Рабочие вкладки"><a href={workplace} aria-current={active === 'work' ? 'page' : undefined}><Home size={14}/>Техпроцесс</a>
       {tabs.map(tab => <span className="cad-open-tab" key={tab.href}>
         <a href={tab.href} aria-current={href === tab.href ? 'page' : undefined}><tab.icon size={13}/>{tab.label}</a>
         <button type="button" onClick={() => closeTab(tab.href)} aria-label={'Закрыть вкладку «' + tab.label + '»'} title="Закрыть вкладку">×</button>
@@ -86,8 +88,65 @@ export function cadRows(route) {
     equipment: op.catalogMachine?.name, machineCell: op.catalogMachine?.cell }));
 }
 
-export function CadFrame({ variant, variants, route, rows, row, section, picker, properties, documents, children, onSection, onRow, onSelect, status }) {
+const gradeNumber = (grade) => Number(grade.slice(1));
+
+// Окно «Добавить шарик»: сначала номинальный диаметр (поиск по числу и сетка), затем степень точности.
+// Исполнения без загруженного комплекта технологии видны, но выбрать их нельзя.
+function AddBallDialog({ variants, opened, onAdd, onClose }) {
+  const dialog = useRef(null);
+  const [query, setQuery] = useState('');
+  const [diameter, setDiameter] = useState(null);
+  const [grade, setGrade] = useState(null);
+  useEffect(() => { dialog.current.showModal(); }, []);
+  const diameters = [...new Set(variants.map(item => item.diameterUm))].sort((a, b) => a - b);
+  const ready = new Set(variants.filter(item => item.available !== false).map(item => item.diameterUm));
+  const number = (um) => (um / 1000).toFixed(3).replace('.', ',');
+  const wanted = query.trim().replace('.', ',').replace(/^[Ø⌀]\s*/u, '');
+  const shown = diameters.filter(um => number(um).startsWith(wanted) || number(um).includes(wanted));
+  const grades = [...new Set(variants.map(item => item.grade))].sort((a, b) => gradeNumber(a) - gradeNumber(b));
+  const atDiameter = variants.filter(item => item.diameterUm === diameter);
+  const chosen = atDiameter.find(item => item.grade === grade && item.available !== false);
+  const already = chosen && opened.includes(chosen);
+  function pickDiameter(um) {
+    setDiameter(um);
+    const same = variants.find(item => item.diameterUm === um && item.grade === grade && item.available !== false);
+    if (!same) setGrade(null);
+  }
+  return <dialog className="cad-dialog" ref={dialog} onClose={onClose} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
+    <form method="dialog" onSubmit={e => { e.preventDefault(); if (chosen) { onAdd(chosen); dialog.current.close(); } }}>
+      <header><h2>Добавить шарик</h2><button type="button" aria-label="Закрыть" onClick={() => dialog.current.close()}>×</button></header>
+      <section>
+        <div className="cad-dialog-step"><h3>1. Номинальный диаметр, мм</h3>
+          <input type="search" inputMode="decimal" autoFocus placeholder="Найти, например 3,5" aria-label="Найти номинальный диаметр"
+            value={query} onChange={e => setQuery(e.target.value)}/></div>
+        <div className="cad-dialog-grid" role="listbox" aria-label="Номинальный диаметр">
+          {shown.map(um => <button type="button" key={um} role="option" aria-selected={um === diameter} disabled={!ready.has(um)}
+            title={ready.has(um) ? undefined : 'Комплект технологии ещё не загружен'} onClick={() => pickDiameter(um)}>{number(um)}</button>)}
+          {!shown.length && <p>Такого диаметра в каталоге нет.</p>}
+        </div>
+        <div className="cad-dialog-step"><h3>2. Степень точности по ГОСТ 3722-2014</h3></div>
+        <div className="cad-dialog-grades" role="listbox" aria-label="Степень точности">
+          {grades.map(name => {
+            const pair = atDiameter.find(item => item.grade === name);
+            const loaded = pair && pair.available !== false;
+            return <button type="button" key={name} role="option" aria-selected={name === grade} disabled={!loaded}
+              title={diameter == null ? 'Сначала выберите диаметр' : loaded ? undefined : 'Комплект технологии ещё не загружен'}
+              onClick={() => setGrade(name)}>{name}</button>;
+          })}
+        </div>
+        <p className="cad-dialog-note">Серым показаны исполнения, для которых комплект технологической документации ещё не загружен.
+          Доступно {variants.filter(item => item.available !== false).length} из {variants.length}.</p>
+      </section>
+      <footer><span>{chosen ? <>Шарик {variantTitle(chosen)} · {chosen.groups?.join(', ')}</> : 'Выберите диаметр и степень точности'}</span>
+        <button type="button" className="button button-secondary" onClick={() => dialog.current.close()}>Отмена</button>
+        <button type="submit" className="button" disabled={!chosen}>{already ? 'Открыть' : 'Добавить'}</button></footer>
+    </form>
+  </dialog>;
+}
+
+export function CadFrame({ variant, variants, route, rows, row, section, properties, documents, children, onSection, onRow, onSelect, status }) {
   const [collapsed, setCollapsed] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [filter, setFilter] = useState('');
   const [filterVariant, setFilterVariant] = useState(variant.key);
   if (filterVariant !== variant.key) { setFilterVariant(variant.key); setFilter(''); }
@@ -108,11 +167,8 @@ export function CadFrame({ variant, variants, route, rows, row, section, picker,
   }, [openKeys]);
   const balls = (openKeys.includes(variant.key) ? openKeys : [...openKeys, variant.key])
     .map(key => variants.find(item => item.key === key)).filter(item => item && item.available !== false || item?.key === variant.key);
-  const addable = variants.filter(item => item.available !== false && !balls.includes(item));
-  function addBall(id) {
-    const next = variants.find(item => item.id === id);
-    if (!next) return;
-    setOpenKeys([...balls.map(item => item.key), next.key]);
+  function addBall(next) {
+    if (!balls.includes(next)) setOpenKeys([...balls.map(item => item.key), next.key]);
     onSelect(next.id);
   }
   function closeBall(target) {
@@ -130,7 +186,10 @@ export function CadFrame({ variant, variants, route, rows, row, section, picker,
   }
   return <div className="cad-frame">
     <div className="cad-ribbon">
-      <Group title="Изделие">{picker}</Group>
+      <Group title="Изделие">
+        <button type="button" className="cad-add-ball" onClick={() => setAdding(true)}><Plus size={15} aria-hidden="true"/>Добавить шарик</button>
+        {sectionCommand(productView)}
+      </Group>
       <Group title="Разделы">{views.map(sectionCommand)}</Group>
       <Group title={row ? 'Операция ' + row.code + ' · ' + row.name : 'Операция'} columns>
         {operationViews.map(sectionCommand)}
@@ -162,14 +221,6 @@ export function CadFrame({ variant, variants, route, rows, row, section, picker,
               {!matched.length && <p>{filter ? 'Операции не найдены' : 'Нет операций'}</p>}
             </details>}
           </React.Fragment>)}
-          {addable.length > 0 && <label className="cad-add-ball"><Plus size={14} aria-hidden="true"/>
-            <select aria-label="Добавить шарик в дерево" value="" onChange={e => addBall(Number(e.target.value))}>
-              <option value="">Добавить шарик…</option>
-              {[...new Set(addable.map(item => item.diameterUm))].map(diameter =>
-                <optgroup key={diameter} label={formatNominal(diameter)}>
-                  {addable.filter(item => item.diameterUm === diameter).map(item => <option key={item.id} value={item.id}>{variantTitle(item)}</option>)}
-                </optgroup>)}
-            </select></label>}
         </div>
         <div className="cad-side-title">Параметры выделенного объекта</div>
         <dl className="cad-properties">{[['Операция', row ? row.code + ' · ' + row.name : 'Не выбрана'], ['Оборудование', row ? row.equipment : '—'], ['Группа', variant.groups?.join(', ')]].map(([k,v]) =>
@@ -182,6 +233,7 @@ export function CadFrame({ variant, variants, route, rows, row, section, picker,
         <div className="cad-space"><article className="cad-sheet">{children}</article></div>
       </section>
     </div>{status}
+    {adding && <AddBallDialog variants={variants} opened={balls} onAdd={addBall} onClose={() => setAdding(false)}/>}
   </div>;
 }
 
