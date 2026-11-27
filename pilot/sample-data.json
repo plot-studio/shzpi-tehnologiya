@@ -1,0 +1,93 @@
+{
+  "status": "Черновик по расчётной книге",
+  "source": {
+    "file": "Таблица расчетная с одной операцией шлифования.xlsx",
+    "sha256": "5770d2170a85ec51c751c8545d38bb0a9dbef72aed735fd2b415873f815cc506",
+    "sheet": "Лист1"
+  },
+  "variants": [
+    {
+      "key": "3500-G5",
+      "diameterUm": 3500,
+      "grade": "G5",
+      "sourceCells": [
+        "O13",
+        "Q13"
+      ]
+    },
+    {
+      "key": "3500-G20",
+      "diameterUm": 3500,
+      "grade": "G20",
+      "sourceCells": [
+        "O13",
+        "T13"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "variantKey": "3500-G5",
+      "step": 1,
+      "stage": "Высадка",
+      "diameterMm": "3.730",
+      "sourceCell": "AI13"
+    },
+    {
+      "variantKey": "3500-G5",
+      "step": 2,
+      "stage": "Обкатка",
+      "diameterMm": "3.580",
+      "sourceCell": "AJ13"
+    },
+    {
+      "variantKey": "3500-G5",
+      "step": 3,
+      "stage": "Шлифование",
+      "diameterMm": "3.530",
+      "sourceCell": "AK13"
+    },
+    {
+      "variantKey": "3500-G5",
+      "step": 4,
+      "stage": "Доводка предварительная",
+      "diameterMm": "3.510",
+      "sourceCell": "AL13"
+    },
+    {
+      "variantKey": "3500-G5",
+      "step": 5,
+      "stage": "Доводка окончательная",
+      "diameterMm": "3.500",
+      "sourceCell": "AM13"
+    },
+    {
+      "variantKey": "3500-G20",
+      "step": 1,
+      "stage": "Высадка",
+      "diameterMm": "3.830",
+      "sourceCell": "BZ13"
+    },
+    {
+      "variantKey": "3500-G20",
+      "step": 2,
+      "stage": "Обкатка",
+      "diameterMm": "3.590",
+      "sourceCell": "CA13"
+    },
+    {
+      "variantKey": "3500-G20",
+      "step": 3,
+      "stage": "Шлифование",
+      "diameterMm": "3.530",
+      "sourceCell": "CB13"
+    },
+    {
+      "variantKey": "3500-G20",
+      "step": 4,
+      "stage": "Доводка",
+      "diameterMm": "3.500",
+      "sourceCell": "CC13"
+    }
+  ]
+}

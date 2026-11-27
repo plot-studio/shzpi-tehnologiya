@@ -1,0 +1,19 @@
+name: bearing-balls-pilot
+
+services:
+  grist:
+    image: gristlabs/grist-oss:1.7.22
+    ports:
+      - '127.0.0.1:8484:8484'
+    environment:
+      APP_HOME_URL: http://127.0.0.1:8484
+      GRIST_DEFAULT_EMAIL: pilot@example.invalid
+      GRIST_SINGLE_ORG: shariki
+      GRIST_IN_SERVICE: 'true'
+      GRIST_SESSION_SECRET: ${BALL_PILOT_SESSION_SECRET:?Set BALL_PILOT_SESSION_SECRET in .env}
+      GRIST_SANDBOX_FLAVOR: gvisor
+      GRIST_ALLOW_AUTOMATIC_VERSION_CHECKING: 'false'
+    volumes:
+      - type: bind
+        source: ./grist-data
+        target: /persist

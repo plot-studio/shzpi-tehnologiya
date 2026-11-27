@@ -1,0 +1,6 @@
+/.env
+/grist-data/
+/backups/
+/document-archive/
+/catalog-revisions/
+/__pycache__/

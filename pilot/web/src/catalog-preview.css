@@ -1,0 +1,64 @@
+@media screen {
+  .catalog-preview .page-title h1 { display: flex; align-items: center; gap: 8px; }
+  .catalog-preview .page-title svg { color: var(--primary); }
+  .catalog-preview-content { max-width: 1180px; margin: 0 auto; padding: 14px clamp(10px, 1.4vw, 24px) 28px; }
+  .import-controls {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 7px 12px;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .import-controls .field { flex: 0 1 385px; }
+  .import-file { cursor: pointer; }
+  .import-file .import-file-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 37px;
+    padding: 5px 8px;
+    border: 1px solid var(--input);
+    border-radius: 5px;
+    background: var(--card);
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+  }
+  .import-file:hover .import-file-name { background: var(--deck); }
+  .import-file [type='file']:focus-visible + .import-file-name { outline: 2px solid var(--focus-line); outline-offset: -1px; }
+  .import-file:has([type='file']:disabled) { cursor: default; opacity: .65; }
+  .import-controls .button { min-height: 37px; }
+  .import-controls .text-button { min-height: 37px; }
+  .catalog-preview .text-button:disabled { color: var(--muted-foreground); text-decoration: none; }
+  .import-hint { margin-top: 7px; }
+  .import-message { margin-top: 12px; padding: 10px 12px; background: var(--card); border: 1px solid var(--border); font-size: 13px; }
+  .import-results { display: grid; gap: 10px; margin-top: 17px; }
+  .import-results > header, .import-panel > header { padding: 8px 11px; }
+  .import-results > header h2 { font-size: 17px; }
+  .import-results > header p { margin-top: 3px; overflow-wrap: anywhere; }
+  .import-panel { min-width: 0; border: 1px solid var(--border); background: var(--card); }
+  .import-panel > header { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; background: var(--deck); }
+  .import-panel > header h2 { font-size: 14px; }
+  .import-panel > header span { color: var(--muted-foreground); font-size: 12px; }
+  .import-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .import-list { border-top: 1px solid var(--border); }
+  .import-list summary { min-height: 36px; padding: 8px 11px; font-size: 13px; }
+  .import-list summary strong { margin-left: 6px; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .import-list ul { margin: 0; padding: 0 11px 6px; list-style: none; }
+  .import-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; padding: 5px 0; border-top: 1px solid var(--border); font-size: 12px; }
+  .import-list li span + span { color: var(--muted-foreground); }
+  .import-list p { padding: 0 11px 9px; }
+  .import-pagination { display: flex; align-items: center; gap: 12px; padding: 2px 11px 6px; font-size: 12px; }
+  .revision-list, .revision-detail { margin-top: 11px; }
+  .revision-list summary, .revision-list p, .revision-list > a, .revision-detail { padding: 8px 11px; }
+  .revision-list summary { background: var(--deck); font-size: 13px; }
+  .revision-list > a { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; border-top: 1px solid var(--border); font-size: 13px; color: var(--primary); }
+  .revision-list > a span { color: var(--muted-foreground); font-size: 12px; }
+  .revision-detail h2 { font-size: 15px; }
+  .revision-actions { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-top: 5px; }
+  .revision-save { margin-top: 12px; }
+  @media (max-width: 635px) {
+    .import-comparison { grid-template-columns: minmax(0, 1fr); }
+  }
+}

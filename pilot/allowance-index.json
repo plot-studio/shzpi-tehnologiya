@@ -1,0 +1,4635 @@
+{
+ "sourceSha256": "5770d2170a85ec51c751c8545d38bb0a9dbef72aed735fd2b415873f815cc506",
+ "stages": {
+  "AJ11": {
+   "stage": "Обкатка",
+   "previousCell": "AI11",
+   "previousMm": 3.23,
+   "currentMm": 3.08,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK11": {
+   "stage": "Шлифование",
+   "previousCell": "AJ11",
+   "previousMm": 3.08,
+   "currentMm": 3.03,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL11": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK11",
+   "previousMm": 3.03,
+   "currentMm": 3.01,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM11": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL11",
+   "previousMm": 3.01,
+   "currentMm": 3,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA11": {
+   "stage": "Обкатка",
+   "previousCell": "BZ11",
+   "previousMm": 3.33,
+   "currentMm": 3.09,
+   "value": "0.24",
+   "cell": "BZ11"
+  },
+  "CB11": {
+   "stage": "Шлифование",
+   "previousCell": "CA11",
+   "previousMm": 3.09,
+   "currentMm": 3.03,
+   "value": "0.06",
+   "cell": "CA11"
+  },
+  "CC11": {
+   "stage": "Доводка",
+   "previousCell": "CB11",
+   "previousMm": 3.03,
+   "currentMm": 3,
+   "value": "0.03",
+   "cell": "CB11"
+  },
+  "AJ12": {
+   "stage": "Обкатка",
+   "previousCell": "AI12",
+   "previousMm": 3.405,
+   "currentMm": 3.255,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK12": {
+   "stage": "Шлифование",
+   "previousCell": "AJ12",
+   "previousMm": 3.255,
+   "currentMm": 3.205,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL12": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK12",
+   "previousMm": 3.205,
+   "currentMm": 3.185,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM12": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL12",
+   "previousMm": 3.185,
+   "currentMm": 3.175,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA12": {
+   "stage": "Обкатка",
+   "previousCell": "BZ12",
+   "previousMm": 3.505,
+   "currentMm": 3.265,
+   "value": "0.24",
+   "cell": "BZ12"
+  },
+  "CB12": {
+   "stage": "Шлифование",
+   "previousCell": "CA12",
+   "previousMm": 3.265,
+   "currentMm": 3.205,
+   "value": "0.06",
+   "cell": "CA12"
+  },
+  "CC12": {
+   "stage": "Доводка",
+   "previousCell": "CB12",
+   "previousMm": 3.205,
+   "currentMm": 3.175,
+   "value": "0.03",
+   "cell": "CB12"
+  },
+  "AJ13": {
+   "stage": "Обкатка",
+   "previousCell": "AI13",
+   "previousMm": 3.73,
+   "currentMm": 3.58,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK13": {
+   "stage": "Шлифование",
+   "previousCell": "AJ13",
+   "previousMm": 3.58,
+   "currentMm": 3.53,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL13": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK13",
+   "previousMm": 3.53,
+   "currentMm": 3.51,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM13": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL13",
+   "previousMm": 3.51,
+   "currentMm": 3.5,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA13": {
+   "stage": "Обкатка",
+   "previousCell": "BZ13",
+   "previousMm": 3.83,
+   "currentMm": 3.59,
+   "value": "0.24",
+   "cell": "BZ13"
+  },
+  "CB13": {
+   "stage": "Шлифование",
+   "previousCell": "CA13",
+   "previousMm": 3.59,
+   "currentMm": 3.53,
+   "value": "0.06",
+   "cell": "CA13"
+  },
+  "CC13": {
+   "stage": "Доводка",
+   "previousCell": "CB13",
+   "previousMm": 3.53,
+   "currentMm": 3.5,
+   "value": "0.03",
+   "cell": "CB13"
+  },
+  "AJ14": {
+   "stage": "Обкатка",
+   "previousCell": "AI14",
+   "previousMm": 3.802,
+   "currentMm": 3.652,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK14": {
+   "stage": "Шлифование",
+   "previousCell": "AJ14",
+   "previousMm": 3.652,
+   "currentMm": 3.602,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL14": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK14",
+   "previousMm": 3.602,
+   "currentMm": 3.582,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM14": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL14",
+   "previousMm": 3.582,
+   "currentMm": 3.572,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA14": {
+   "stage": "Обкатка",
+   "previousCell": "BZ14",
+   "previousMm": 3.902,
+   "currentMm": 3.662,
+   "value": "0.24",
+   "cell": "BZ14"
+  },
+  "CB14": {
+   "stage": "Шлифование",
+   "previousCell": "CA14",
+   "previousMm": 3.662,
+   "currentMm": 3.602,
+   "value": "0.06",
+   "cell": "CA14"
+  },
+  "CC14": {
+   "stage": "Доводка",
+   "previousCell": "CB14",
+   "previousMm": 3.602,
+   "currentMm": 3.572,
+   "value": "0.03",
+   "cell": "CB14"
+  },
+  "AJ15": {
+   "stage": "Обкатка",
+   "previousCell": "AI15",
+   "previousMm": 4.199,
+   "currentMm": 4.049,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK15": {
+   "stage": "Шлифование",
+   "previousCell": "AJ15",
+   "previousMm": 4.049,
+   "currentMm": 3.999,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL15": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK15",
+   "previousMm": 3.999,
+   "currentMm": 3.979,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM15": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL15",
+   "previousMm": 3.979,
+   "currentMm": 3.969,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA15": {
+   "stage": "Обкатка",
+   "previousCell": "BZ15",
+   "previousMm": 4.299,
+   "currentMm": 4.059,
+   "value": "0.24",
+   "cell": "BZ15"
+  },
+  "CB15": {
+   "stage": "Шлифование",
+   "previousCell": "CA15",
+   "previousMm": 4.059,
+   "currentMm": 3.999,
+   "value": "0.06",
+   "cell": "CA15"
+  },
+  "CC15": {
+   "stage": "Доводка",
+   "previousCell": "CB15",
+   "previousMm": 3.999,
+   "currentMm": 3.969,
+   "value": "0.03",
+   "cell": "CB15"
+  },
+  "AJ16": {
+   "stage": "Обкатка",
+   "previousCell": "AI16",
+   "previousMm": 4.23,
+   "currentMm": 4.08,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK16": {
+   "stage": "Шлифование",
+   "previousCell": "AJ16",
+   "previousMm": 4.08,
+   "currentMm": 4.03,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL16": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK16",
+   "previousMm": 4.03,
+   "currentMm": 4.01,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM16": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL16",
+   "previousMm": 4.01,
+   "currentMm": 4,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA16": {
+   "stage": "Обкатка",
+   "previousCell": "BZ16",
+   "previousMm": 4.33,
+   "currentMm": 4.09,
+   "value": "0.24",
+   "cell": "BZ16"
+  },
+  "CB16": {
+   "stage": "Шлифование",
+   "previousCell": "CA16",
+   "previousMm": 4.09,
+   "currentMm": 4.03,
+   "value": "0.06",
+   "cell": "CA16"
+  },
+  "CC16": {
+   "stage": "Доводка",
+   "previousCell": "CB16",
+   "previousMm": 4.03,
+   "currentMm": 4,
+   "value": "0.03",
+   "cell": "CB16"
+  },
+  "AJ17": {
+   "stage": "Обкатка",
+   "previousCell": "AI17",
+   "previousMm": 4.596,
+   "currentMm": 4.446,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK17": {
+   "stage": "Шлифование",
+   "previousCell": "AJ17",
+   "previousMm": 4.446,
+   "currentMm": 4.396,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL17": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK17",
+   "previousMm": 4.396,
+   "currentMm": 4.376,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM17": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL17",
+   "previousMm": 4.376,
+   "currentMm": 4.366,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA17": {
+   "stage": "Обкатка",
+   "previousCell": "BZ17",
+   "previousMm": 4.696,
+   "currentMm": 4.456,
+   "value": "0.24",
+   "cell": "BZ17"
+  },
+  "CB17": {
+   "stage": "Шлифование",
+   "previousCell": "CA17",
+   "previousMm": 4.456,
+   "currentMm": 4.396,
+   "value": "0.06",
+   "cell": "CA17"
+  },
+  "CC17": {
+   "stage": "Доводка",
+   "previousCell": "CB17",
+   "previousMm": 4.396,
+   "currentMm": 4.366,
+   "value": "0.03",
+   "cell": "CB17"
+  },
+  "AJ18": {
+   "stage": "Обкатка",
+   "previousCell": "AI18",
+   "previousMm": 4.73,
+   "currentMm": 4.58,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK18": {
+   "stage": "Шлифование",
+   "previousCell": "AJ18",
+   "previousMm": 4.58,
+   "currentMm": 4.53,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL18": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK18",
+   "previousMm": 4.53,
+   "currentMm": 4.51,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM18": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL18",
+   "previousMm": 4.51,
+   "currentMm": 4.5,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA18": {
+   "stage": "Обкатка",
+   "previousCell": "BZ18",
+   "previousMm": 4.83,
+   "currentMm": 4.59,
+   "value": "0.24",
+   "cell": "BZ18"
+  },
+  "CB18": {
+   "stage": "Шлифование",
+   "previousCell": "CA18",
+   "previousMm": 4.59,
+   "currentMm": 4.53,
+   "value": "0.06",
+   "cell": "CA18"
+  },
+  "CC18": {
+   "stage": "Доводка",
+   "previousCell": "CB18",
+   "previousMm": 4.53,
+   "currentMm": 4.5,
+   "value": "0.03",
+   "cell": "CB18"
+  },
+  "AJ19": {
+   "stage": "Обкатка",
+   "previousCell": "AI19",
+   "previousMm": 4.993,
+   "currentMm": 4.843,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK19": {
+   "stage": "Шлифование",
+   "previousCell": "AJ19",
+   "previousMm": 4.843,
+   "currentMm": 4.793,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL19": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK19",
+   "previousMm": 4.793,
+   "currentMm": 4.773,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM19": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL19",
+   "previousMm": 4.773,
+   "currentMm": 4.763,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA19": {
+   "stage": "Обкатка",
+   "previousCell": "BZ19",
+   "previousMm": 5.093,
+   "currentMm": 4.853,
+   "value": "0.24",
+   "cell": "BZ19"
+  },
+  "CB19": {
+   "stage": "Шлифование",
+   "previousCell": "CA19",
+   "previousMm": 4.853,
+   "currentMm": 4.793,
+   "value": "0.06",
+   "cell": "CA19"
+  },
+  "CC19": {
+   "stage": "Доводка",
+   "previousCell": "CB19",
+   "previousMm": 4.793,
+   "currentMm": 4.763,
+   "value": "0.03",
+   "cell": "CB19"
+  },
+  "AJ20": {
+   "stage": "Обкатка",
+   "previousCell": "AI20",
+   "previousMm": 5.23,
+   "currentMm": 5.08,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK20": {
+   "stage": "Шлифование",
+   "previousCell": "AJ20",
+   "previousMm": 5.08,
+   "currentMm": 5.03,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL20": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK20",
+   "previousMm": 5.03,
+   "currentMm": 5.01,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM20": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL20",
+   "previousMm": 5.01,
+   "currentMm": 5,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA20": {
+   "stage": "Обкатка",
+   "previousCell": "BZ20",
+   "previousMm": 5.33,
+   "currentMm": 5.09,
+   "value": "0.24",
+   "cell": "BZ20"
+  },
+  "CB20": {
+   "stage": "Шлифование",
+   "previousCell": "CA20",
+   "previousMm": 5.09,
+   "currentMm": 5.03,
+   "value": "0.06",
+   "cell": "CA20"
+  },
+  "CC20": {
+   "stage": "Доводка",
+   "previousCell": "CB20",
+   "previousMm": 5.03,
+   "currentMm": 5,
+   "value": "0.03",
+   "cell": "CB20"
+  },
+  "AJ21": {
+   "stage": "Обкатка",
+   "previousCell": "AI21",
+   "previousMm": 5.389,
+   "currentMm": 5.239,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK21": {
+   "stage": "Шлифование",
+   "previousCell": "AJ21",
+   "previousMm": 5.239,
+   "currentMm": 5.189,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL21": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK21",
+   "previousMm": 5.189,
+   "currentMm": 5.169,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM21": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL21",
+   "previousMm": 5.169,
+   "currentMm": 5.159,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA21": {
+   "stage": "Обкатка",
+   "previousCell": "BZ21",
+   "previousMm": 5.489,
+   "currentMm": 5.249,
+   "value": "0.24",
+   "cell": "BZ21"
+  },
+  "CB21": {
+   "stage": "Шлифование",
+   "previousCell": "CA21",
+   "previousMm": 5.249,
+   "currentMm": 5.189,
+   "value": "0.06",
+   "cell": "CA21"
+  },
+  "CC21": {
+   "stage": "Доводка",
+   "previousCell": "CB21",
+   "previousMm": 5.189,
+   "currentMm": 5.159,
+   "value": "0.03",
+   "cell": "CB21"
+  },
+  "AJ22": {
+   "stage": "Обкатка",
+   "previousCell": "AI22",
+   "previousMm": 5.73,
+   "currentMm": 5.58,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK22": {
+   "stage": "Шлифование",
+   "previousCell": "AJ22",
+   "previousMm": 5.58,
+   "currentMm": 5.53,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL22": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK22",
+   "previousMm": 5.53,
+   "currentMm": 5.51,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM22": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL22",
+   "previousMm": 5.51,
+   "currentMm": 5.5,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA22": {
+   "stage": "Обкатка",
+   "previousCell": "BZ22",
+   "previousMm": 5.83,
+   "currentMm": 5.59,
+   "value": "0.24",
+   "cell": "BZ22"
+  },
+  "CB22": {
+   "stage": "Шлифование",
+   "previousCell": "CA22",
+   "previousMm": 5.59,
+   "currentMm": 5.53,
+   "value": "0.06",
+   "cell": "CA22"
+  },
+  "CC22": {
+   "stage": "Доводка",
+   "previousCell": "CB22",
+   "previousMm": 5.53,
+   "currentMm": 5.5,
+   "value": "0.03",
+   "cell": "CB22"
+  },
+  "AJ23": {
+   "stage": "Обкатка",
+   "previousCell": "AI23",
+   "previousMm": 5.786,
+   "currentMm": 5.636,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK23": {
+   "stage": "Шлифование",
+   "previousCell": "AJ23",
+   "previousMm": 5.636,
+   "currentMm": 5.586,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL23": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK23",
+   "previousMm": 5.586,
+   "currentMm": 5.566,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM23": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL23",
+   "previousMm": 5.566,
+   "currentMm": 5.556,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA23": {
+   "stage": "Обкатка",
+   "previousCell": "BZ23",
+   "previousMm": 5.886,
+   "currentMm": 5.646,
+   "value": "0.24",
+   "cell": "BZ23"
+  },
+  "CB23": {
+   "stage": "Шлифование",
+   "previousCell": "CA23",
+   "previousMm": 5.646,
+   "currentMm": 5.586,
+   "value": "0.06",
+   "cell": "CA23"
+  },
+  "CC23": {
+   "stage": "Доводка",
+   "previousCell": "CB23",
+   "previousMm": 5.586,
+   "currentMm": 5.556,
+   "value": "0.03",
+   "cell": "CB23"
+  },
+  "AJ24": {
+   "stage": "Обкатка",
+   "previousCell": "AI24",
+   "previousMm": 6.03,
+   "currentMm": 5.88,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK24": {
+   "stage": "Шлифование",
+   "previousCell": "AJ24",
+   "previousMm": 5.88,
+   "currentMm": 5.83,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL24": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK24",
+   "previousMm": 5.83,
+   "currentMm": 5.81,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM24": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL24",
+   "previousMm": 5.81,
+   "currentMm": 5.8,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA24": {
+   "stage": "Обкатка",
+   "previousCell": "BZ24",
+   "previousMm": 6.13,
+   "currentMm": 5.89,
+   "value": "0.24",
+   "cell": "BZ24"
+  },
+  "CB24": {
+   "stage": "Шлифование",
+   "previousCell": "CA24",
+   "previousMm": 5.89,
+   "currentMm": 5.83,
+   "value": "0.06",
+   "cell": "CA24"
+  },
+  "CC24": {
+   "stage": "Доводка",
+   "previousCell": "CB24",
+   "previousMm": 5.83,
+   "currentMm": 5.8,
+   "value": "0.03",
+   "cell": "CB24"
+  },
+  "AJ25": {
+   "stage": "Обкатка",
+   "previousCell": "AI25",
+   "previousMm": 6.183,
+   "currentMm": 6.033,
+   "value": "0.15",
+   "cell": "AJ10"
+  },
+  "AK25": {
+   "stage": "Шлифование",
+   "previousCell": "AJ25",
+   "previousMm": 6.033,
+   "currentMm": 5.983,
+   "value": "0.05",
+   "cell": "AK10"
+  },
+  "AL25": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK25",
+   "previousMm": 5.983,
+   "currentMm": 5.963,
+   "value": "0.02",
+   "cell": "AL10"
+  },
+  "AM25": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL25",
+   "previousMm": 5.963,
+   "currentMm": 5.953,
+   "value": "0.01",
+   "cell": "AM10"
+  },
+  "CA25": {
+   "stage": "Обкатка",
+   "previousCell": "BZ25",
+   "previousMm": 6.283,
+   "currentMm": 6.043,
+   "value": "0.24",
+   "cell": "BZ25"
+  },
+  "CB25": {
+   "stage": "Шлифование",
+   "previousCell": "CA25",
+   "previousMm": 6.043,
+   "currentMm": 5.983,
+   "value": "0.06",
+   "cell": "CA25"
+  },
+  "CC25": {
+   "stage": "Доводка",
+   "previousCell": "CB25",
+   "previousMm": 5.983,
+   "currentMm": 5.953,
+   "value": "0.03",
+   "cell": "CB25"
+  },
+  "AJ27": {
+   "stage": "Обкатка",
+   "previousCell": "AI27",
+   "previousMm": 6.345,
+   "currentMm": 6.12,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK27": {
+   "stage": "Шлифование",
+   "previousCell": "AJ27",
+   "previousMm": 6.12,
+   "currentMm": 6.045,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL27": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK27",
+   "previousMm": 6.045,
+   "currentMm": 6.015,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM27": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL27",
+   "previousMm": 6.015,
+   "currentMm": 6,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA27": {
+   "stage": "Обкатка",
+   "previousCell": "BZ27",
+   "previousMm": 6.44,
+   "currentMm": 6.12,
+   "value": "0.32",
+   "cell": "BZ27"
+  },
+  "CB27": {
+   "stage": "Шлифование",
+   "previousCell": "CA27",
+   "previousMm": 6.12,
+   "currentMm": 6.04,
+   "value": "0.08",
+   "cell": "CA27"
+  },
+  "CC27": {
+   "stage": "Доводка",
+   "previousCell": "CB27",
+   "previousMm": 6.04,
+   "currentMm": 6,
+   "value": "0.04",
+   "cell": "CB27"
+  },
+  "AJ28": {
+   "stage": "Обкатка",
+   "previousCell": "AI28",
+   "previousMm": 6.695,
+   "currentMm": 6.47,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK28": {
+   "stage": "Шлифование",
+   "previousCell": "AJ28",
+   "previousMm": 6.47,
+   "currentMm": 6.395,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL28": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK28",
+   "previousMm": 6.395,
+   "currentMm": 6.365,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM28": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL28",
+   "previousMm": 6.365,
+   "currentMm": 6.35,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA28": {
+   "stage": "Обкатка",
+   "previousCell": "BZ28",
+   "previousMm": 6.79,
+   "currentMm": 6.47,
+   "value": "0.32",
+   "cell": "BZ28"
+  },
+  "CB28": {
+   "stage": "Шлифование",
+   "previousCell": "CA28",
+   "previousMm": 6.47,
+   "currentMm": 6.39,
+   "value": "0.08",
+   "cell": "CA28"
+  },
+  "CC28": {
+   "stage": "Доводка",
+   "previousCell": "CB28",
+   "previousMm": 6.39,
+   "currentMm": 6.35,
+   "value": "0.04",
+   "cell": "CB28"
+  },
+  "AJ29": {
+   "stage": "Обкатка",
+   "previousCell": "AI29",
+   "previousMm": 6.845,
+   "currentMm": 6.62,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK29": {
+   "stage": "Шлифование",
+   "previousCell": "AJ29",
+   "previousMm": 6.62,
+   "currentMm": 6.545,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL29": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK29",
+   "previousMm": 6.545,
+   "currentMm": 6.515,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM29": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL29",
+   "previousMm": 6.515,
+   "currentMm": 6.5,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA29": {
+   "stage": "Обкатка",
+   "previousCell": "BZ29",
+   "previousMm": 6.94,
+   "currentMm": 6.62,
+   "value": "0.32",
+   "cell": "BZ29"
+  },
+  "CB29": {
+   "stage": "Шлифование",
+   "previousCell": "CA29",
+   "previousMm": 6.62,
+   "currentMm": 6.54,
+   "value": "0.08",
+   "cell": "CA29"
+  },
+  "CC29": {
+   "stage": "Доводка",
+   "previousCell": "CB29",
+   "previousMm": 6.54,
+   "currentMm": 6.5,
+   "value": "0.04",
+   "cell": "CB29"
+  },
+  "AJ30": {
+   "stage": "Обкатка",
+   "previousCell": "AI30",
+   "previousMm": 7.092,
+   "currentMm": 6.867,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK30": {
+   "stage": "Шлифование",
+   "previousCell": "AJ30",
+   "previousMm": 6.867,
+   "currentMm": 6.792,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL30": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK30",
+   "previousMm": 6.792,
+   "currentMm": 6.762,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM30": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL30",
+   "previousMm": 6.762,
+   "currentMm": 6.747,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA30": {
+   "stage": "Обкатка",
+   "previousCell": "BZ30",
+   "previousMm": 7.187,
+   "currentMm": 6.867,
+   "value": "0.32",
+   "cell": "BZ30"
+  },
+  "CB30": {
+   "stage": "Шлифование",
+   "previousCell": "CA30",
+   "previousMm": 6.867,
+   "currentMm": 6.787,
+   "value": "0.08",
+   "cell": "CA30"
+  },
+  "CC30": {
+   "stage": "Доводка",
+   "previousCell": "CB30",
+   "previousMm": 6.787,
+   "currentMm": 6.747,
+   "value": "0.04",
+   "cell": "CB30"
+  },
+  "AJ31": {
+   "stage": "Обкатка",
+   "previousCell": "AI31",
+   "previousMm": 7.345,
+   "currentMm": 7.12,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK31": {
+   "stage": "Шлифование",
+   "previousCell": "AJ31",
+   "previousMm": 7.12,
+   "currentMm": 7.045,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL31": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK31",
+   "previousMm": 7.045,
+   "currentMm": 7.015,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM31": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL31",
+   "previousMm": 7.015,
+   "currentMm": 7,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA31": {
+   "stage": "Обкатка",
+   "previousCell": "BZ31",
+   "previousMm": 7.44,
+   "currentMm": 7.12,
+   "value": "0.32",
+   "cell": "BZ31"
+  },
+  "CB31": {
+   "stage": "Шлифование",
+   "previousCell": "CA31",
+   "previousMm": 7.12,
+   "currentMm": 7.04,
+   "value": "0.08",
+   "cell": "CA31"
+  },
+  "CC31": {
+   "stage": "Доводка",
+   "previousCell": "CB31",
+   "previousMm": 7.04,
+   "currentMm": 7,
+   "value": "0.04",
+   "cell": "CB31"
+  },
+  "AJ32": {
+   "stage": "Обкатка",
+   "previousCell": "AI32",
+   "previousMm": 7.489,
+   "currentMm": 7.264,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK32": {
+   "stage": "Шлифование",
+   "previousCell": "AJ32",
+   "previousMm": 7.264,
+   "currentMm": 7.189,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL32": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK32",
+   "previousMm": 7.189,
+   "currentMm": 7.159,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM32": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL32",
+   "previousMm": 7.159,
+   "currentMm": 7.144,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA32": {
+   "stage": "Обкатка",
+   "previousCell": "BZ32",
+   "previousMm": 7.584,
+   "currentMm": 7.264,
+   "value": "0.32",
+   "cell": "BZ32"
+  },
+  "CB32": {
+   "stage": "Шлифование",
+   "previousCell": "CA32",
+   "previousMm": 7.264,
+   "currentMm": 7.184,
+   "value": "0.08",
+   "cell": "CA32"
+  },
+  "CC32": {
+   "stage": "Доводка",
+   "previousCell": "CB32",
+   "previousMm": 7.184,
+   "currentMm": 7.144,
+   "value": "0.04",
+   "cell": "CB32"
+  },
+  "AJ33": {
+   "stage": "Обкатка",
+   "previousCell": "AI33",
+   "previousMm": 7.845,
+   "currentMm": 7.62,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK33": {
+   "stage": "Шлифование",
+   "previousCell": "AJ33",
+   "previousMm": 7.62,
+   "currentMm": 7.545,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL33": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK33",
+   "previousMm": 7.545,
+   "currentMm": 7.515,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM33": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL33",
+   "previousMm": 7.515,
+   "currentMm": 7.5,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA33": {
+   "stage": "Обкатка",
+   "previousCell": "BZ33",
+   "previousMm": 7.94,
+   "currentMm": 7.62,
+   "value": "0.32",
+   "cell": "BZ33"
+  },
+  "CB33": {
+   "stage": "Шлифование",
+   "previousCell": "CA33",
+   "previousMm": 7.62,
+   "currentMm": 7.54,
+   "value": "0.08",
+   "cell": "CA33"
+  },
+  "CC33": {
+   "stage": "Доводка",
+   "previousCell": "CB33",
+   "previousMm": 7.54,
+   "currentMm": 7.5,
+   "value": "0.04",
+   "cell": "CB33"
+  },
+  "AJ34": {
+   "stage": "Обкатка",
+   "previousCell": "AI34",
+   "previousMm": 7.886,
+   "currentMm": 7.661,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK34": {
+   "stage": "Шлифование",
+   "previousCell": "AJ34",
+   "previousMm": 7.661,
+   "currentMm": 7.586,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL34": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK34",
+   "previousMm": 7.586,
+   "currentMm": 7.556,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM34": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL34",
+   "previousMm": 7.556,
+   "currentMm": 7.541,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA34": {
+   "stage": "Обкатка",
+   "previousCell": "BZ34",
+   "previousMm": 7.981,
+   "currentMm": 7.661,
+   "value": "0.32",
+   "cell": "BZ34"
+  },
+  "CB34": {
+   "stage": "Шлифование",
+   "previousCell": "CA34",
+   "previousMm": 7.661,
+   "currentMm": 7.581,
+   "value": "0.08",
+   "cell": "CA34"
+  },
+  "CC34": {
+   "stage": "Доводка",
+   "previousCell": "CB34",
+   "previousMm": 7.581,
+   "currentMm": 7.541,
+   "value": "0.04",
+   "cell": "CB34"
+  },
+  "AJ35": {
+   "stage": "Обкатка",
+   "previousCell": "AI35",
+   "previousMm": 8.283,
+   "currentMm": 8.058,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK35": {
+   "stage": "Шлифование",
+   "previousCell": "AJ35",
+   "previousMm": 8.058,
+   "currentMm": 7.983,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL35": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK35",
+   "previousMm": 7.983,
+   "currentMm": 7.953,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM35": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL35",
+   "previousMm": 7.953,
+   "currentMm": 7.938,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA35": {
+   "stage": "Обкатка",
+   "previousCell": "BZ35",
+   "previousMm": 8.378,
+   "currentMm": 8.058,
+   "value": "0.32",
+   "cell": "BZ35"
+  },
+  "CB35": {
+   "stage": "Шлифование",
+   "previousCell": "CA35",
+   "previousMm": 8.058,
+   "currentMm": 7.978,
+   "value": "0.08",
+   "cell": "CA35"
+  },
+  "CC35": {
+   "stage": "Доводка",
+   "previousCell": "CB35",
+   "previousMm": 7.978,
+   "currentMm": 7.938,
+   "value": "0.04",
+   "cell": "CB35"
+  },
+  "AJ36": {
+   "stage": "Обкатка",
+   "previousCell": "AI36",
+   "previousMm": 8.345,
+   "currentMm": 8.12,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK36": {
+   "stage": "Шлифование",
+   "previousCell": "AJ36",
+   "previousMm": 8.12,
+   "currentMm": 8.045,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL36": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK36",
+   "previousMm": 8.045,
+   "currentMm": 8.015,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM36": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL36",
+   "previousMm": 8.015,
+   "currentMm": 8,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA36": {
+   "stage": "Обкатка",
+   "previousCell": "BZ36",
+   "previousMm": 8.44,
+   "currentMm": 8.12,
+   "value": "0.32",
+   "cell": "BZ36"
+  },
+  "CB36": {
+   "stage": "Шлифование",
+   "previousCell": "CA36",
+   "previousMm": 8.12,
+   "currentMm": 8.04,
+   "value": "0.08",
+   "cell": "CA36"
+  },
+  "CC36": {
+   "stage": "Доводка",
+   "previousCell": "CB36",
+   "previousMm": 8.04,
+   "currentMm": 8,
+   "value": "0.04",
+   "cell": "CB36"
+  },
+  "AJ37": {
+   "stage": "Обкатка",
+   "previousCell": "AI37",
+   "previousMm": 8.679,
+   "currentMm": 8.454,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK37": {
+   "stage": "Шлифование",
+   "previousCell": "AJ37",
+   "previousMm": 8.454,
+   "currentMm": 8.379,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL37": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK37",
+   "previousMm": 8.379,
+   "currentMm": 8.349,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM37": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL37",
+   "previousMm": 8.349,
+   "currentMm": 8.334,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA37": {
+   "stage": "Обкатка",
+   "previousCell": "BZ37",
+   "previousMm": 8.774,
+   "currentMm": 8.454,
+   "value": "0.32",
+   "cell": "BZ37"
+  },
+  "CB37": {
+   "stage": "Шлифование",
+   "previousCell": "CA37",
+   "previousMm": 8.454,
+   "currentMm": 8.374,
+   "value": "0.08",
+   "cell": "CA37"
+  },
+  "CC37": {
+   "stage": "Доводка",
+   "previousCell": "CB37",
+   "previousMm": 8.374,
+   "currentMm": 8.334,
+   "value": "0.04",
+   "cell": "CB37"
+  },
+  "AJ38": {
+   "stage": "Обкатка",
+   "previousCell": "AI38",
+   "previousMm": 8.845,
+   "currentMm": 8.62,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK38": {
+   "stage": "Шлифование",
+   "previousCell": "AJ38",
+   "previousMm": 8.62,
+   "currentMm": 8.545,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL38": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK38",
+   "previousMm": 8.545,
+   "currentMm": 8.515,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM38": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL38",
+   "previousMm": 8.515,
+   "currentMm": 8.5,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA38": {
+   "stage": "Обкатка",
+   "previousCell": "BZ38",
+   "previousMm": 8.94,
+   "currentMm": 8.62,
+   "value": "0.32",
+   "cell": "BZ38"
+  },
+  "CB38": {
+   "stage": "Шлифование",
+   "previousCell": "CA38",
+   "previousMm": 8.62,
+   "currentMm": 8.54,
+   "value": "0.08",
+   "cell": "CA38"
+  },
+  "CC38": {
+   "stage": "Доводка",
+   "previousCell": "CB38",
+   "previousMm": 8.54,
+   "currentMm": 8.5,
+   "value": "0.04",
+   "cell": "CB38"
+  },
+  "AJ39": {
+   "stage": "Обкатка",
+   "previousCell": "AI39",
+   "previousMm": 9.076,
+   "currentMm": 8.851,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK39": {
+   "stage": "Шлифование",
+   "previousCell": "AJ39",
+   "previousMm": 8.851,
+   "currentMm": 8.776,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL39": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK39",
+   "previousMm": 8.776,
+   "currentMm": 8.746,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM39": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL39",
+   "previousMm": 8.746,
+   "currentMm": 8.731,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA39": {
+   "stage": "Обкатка",
+   "previousCell": "BZ39",
+   "previousMm": 9.171,
+   "currentMm": 8.851,
+   "value": "0.32",
+   "cell": "BZ39"
+  },
+  "CB39": {
+   "stage": "Шлифование",
+   "previousCell": "CA39",
+   "previousMm": 8.851,
+   "currentMm": 8.771,
+   "value": "0.08",
+   "cell": "CA39"
+  },
+  "CC39": {
+   "stage": "Доводка",
+   "previousCell": "CB39",
+   "previousMm": 8.771,
+   "currentMm": 8.731,
+   "value": "0.04",
+   "cell": "CB39"
+  },
+  "AJ40": {
+   "stage": "Обкатка",
+   "previousCell": "AI40",
+   "previousMm": 9.345,
+   "currentMm": 9.12,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK40": {
+   "stage": "Шлифование",
+   "previousCell": "AJ40",
+   "previousMm": 9.12,
+   "currentMm": 9.045,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL40": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK40",
+   "previousMm": 9.045,
+   "currentMm": 9.015,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM40": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL40",
+   "previousMm": 9.015,
+   "currentMm": 9,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA40": {
+   "stage": "Обкатка",
+   "previousCell": "BZ40",
+   "previousMm": 9.44,
+   "currentMm": 9.12,
+   "value": "0.32",
+   "cell": "BZ40"
+  },
+  "CB40": {
+   "stage": "Шлифование",
+   "previousCell": "CA40",
+   "previousMm": 9.12,
+   "currentMm": 9.04,
+   "value": "0.08",
+   "cell": "CA40"
+  },
+  "CC40": {
+   "stage": "Доводка",
+   "previousCell": "CB40",
+   "previousMm": 9.04,
+   "currentMm": 9,
+   "value": "0.04",
+   "cell": "CB40"
+  },
+  "AJ41": {
+   "stage": "Обкатка",
+   "previousCell": "AI41",
+   "previousMm": 9.473,
+   "currentMm": 9.248,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK41": {
+   "stage": "Шлифование",
+   "previousCell": "AJ41",
+   "previousMm": 9.248,
+   "currentMm": 9.173,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL41": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK41",
+   "previousMm": 9.173,
+   "currentMm": 9.143,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM41": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL41",
+   "previousMm": 9.143,
+   "currentMm": 9.128,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA41": {
+   "stage": "Обкатка",
+   "previousCell": "BZ41",
+   "previousMm": 9.568,
+   "currentMm": 9.248,
+   "value": "0.32",
+   "cell": "BZ41"
+  },
+  "CB41": {
+   "stage": "Шлифование",
+   "previousCell": "CA41",
+   "previousMm": 9.248,
+   "currentMm": 9.168,
+   "value": "0.08",
+   "cell": "CA41"
+  },
+  "CC41": {
+   "stage": "Доводка",
+   "previousCell": "CB41",
+   "previousMm": 9.168,
+   "currentMm": 9.128,
+   "value": "0.04",
+   "cell": "CB41"
+  },
+  "AJ42": {
+   "stage": "Обкатка",
+   "previousCell": "AI42",
+   "previousMm": 9.845,
+   "currentMm": 9.62,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK42": {
+   "stage": "Шлифование",
+   "previousCell": "AJ42",
+   "previousMm": 9.62,
+   "currentMm": 9.545,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL42": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK42",
+   "previousMm": 9.545,
+   "currentMm": 9.515,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM42": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL42",
+   "previousMm": 9.515,
+   "currentMm": 9.5,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA42": {
+   "stage": "Обкатка",
+   "previousCell": "BZ42",
+   "previousMm": 9.94,
+   "currentMm": 9.62,
+   "value": "0.32",
+   "cell": "BZ42"
+  },
+  "CB42": {
+   "stage": "Шлифование",
+   "previousCell": "CA42",
+   "previousMm": 9.62,
+   "currentMm": 9.54,
+   "value": "0.08",
+   "cell": "CA42"
+  },
+  "CC42": {
+   "stage": "Доводка",
+   "previousCell": "CB42",
+   "previousMm": 9.54,
+   "currentMm": 9.5,
+   "value": "0.04",
+   "cell": "CB42"
+  },
+  "AJ43": {
+   "stage": "Обкатка",
+   "previousCell": "AI43",
+   "previousMm": 9.87,
+   "currentMm": 9.645,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK43": {
+   "stage": "Шлифование",
+   "previousCell": "AJ43",
+   "previousMm": 9.645,
+   "currentMm": 9.57,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL43": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK43",
+   "previousMm": 9.57,
+   "currentMm": 9.54,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM43": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL43",
+   "previousMm": 9.54,
+   "currentMm": 9.525,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA43": {
+   "stage": "Обкатка",
+   "previousCell": "BZ43",
+   "previousMm": 9.965,
+   "currentMm": 9.645,
+   "value": "0.32",
+   "cell": "BZ43"
+  },
+  "CB43": {
+   "stage": "Шлифование",
+   "previousCell": "CA43",
+   "previousMm": 9.645,
+   "currentMm": 9.565,
+   "value": "0.08",
+   "cell": "CA43"
+  },
+  "CC43": {
+   "stage": "Доводка",
+   "previousCell": "CB43",
+   "previousMm": 9.565,
+   "currentMm": 9.525,
+   "value": "0.04",
+   "cell": "CB43"
+  },
+  "AJ44": {
+   "stage": "Обкатка",
+   "previousCell": "AI44",
+   "previousMm": 10.267,
+   "currentMm": 10.042,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK44": {
+   "stage": "Шлифование",
+   "previousCell": "AJ44",
+   "previousMm": 10.042,
+   "currentMm": 9.967,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL44": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK44",
+   "previousMm": 9.967,
+   "currentMm": 9.937,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM44": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL44",
+   "previousMm": 9.937,
+   "currentMm": 9.922,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA44": {
+   "stage": "Обкатка",
+   "previousCell": "BZ44",
+   "previousMm": 10.362,
+   "currentMm": 10.042,
+   "value": "0.32",
+   "cell": "BZ44"
+  },
+  "CB44": {
+   "stage": "Шлифование",
+   "previousCell": "CA44",
+   "previousMm": 10.042,
+   "currentMm": 9.962,
+   "value": "0.08",
+   "cell": "CA44"
+  },
+  "CC44": {
+   "stage": "Доводка",
+   "previousCell": "CB44",
+   "previousMm": 9.962,
+   "currentMm": 9.922,
+   "value": "0.04",
+   "cell": "CB44"
+  },
+  "AJ45": {
+   "stage": "Обкатка",
+   "previousCell": "AI45",
+   "previousMm": 10.345,
+   "currentMm": 10.12,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK45": {
+   "stage": "Шлифование",
+   "previousCell": "AJ45",
+   "previousMm": 10.12,
+   "currentMm": 10.045,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL45": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK45",
+   "previousMm": 10.045,
+   "currentMm": 10.015,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM45": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL45",
+   "previousMm": 10.015,
+   "currentMm": 10,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA45": {
+   "stage": "Обкатка",
+   "previousCell": "BZ45",
+   "previousMm": 10.44,
+   "currentMm": 10.12,
+   "value": "0.32",
+   "cell": "BZ45"
+  },
+  "CB45": {
+   "stage": "Шлифование",
+   "previousCell": "CA45",
+   "previousMm": 10.12,
+   "currentMm": 10.04,
+   "value": "0.08",
+   "cell": "CA45"
+  },
+  "CC45": {
+   "stage": "Доводка",
+   "previousCell": "CB45",
+   "previousMm": 10.04,
+   "currentMm": 10,
+   "value": "0.04",
+   "cell": "CB45"
+  },
+  "AJ46": {
+   "stage": "Обкатка",
+   "previousCell": "AI46",
+   "previousMm": 10.664,
+   "currentMm": 10.439,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK46": {
+   "stage": "Шлифование",
+   "previousCell": "AJ46",
+   "previousMm": 10.439,
+   "currentMm": 10.364,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL46": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK46",
+   "previousMm": 10.364,
+   "currentMm": 10.334,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM46": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL46",
+   "previousMm": 10.334,
+   "currentMm": 10.319,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA46": {
+   "stage": "Обкатка",
+   "previousCell": "BZ46",
+   "previousMm": 10.759,
+   "currentMm": 10.439,
+   "value": "0.32",
+   "cell": "BZ46"
+  },
+  "CB46": {
+   "stage": "Шлифование",
+   "previousCell": "CA46",
+   "previousMm": 10.439,
+   "currentMm": 10.359,
+   "value": "0.08",
+   "cell": "CA46"
+  },
+  "CC46": {
+   "stage": "Доводка",
+   "previousCell": "CB46",
+   "previousMm": 10.359,
+   "currentMm": 10.319,
+   "value": "0.04",
+   "cell": "CB46"
+  },
+  "AJ47": {
+   "stage": "Обкатка",
+   "previousCell": "AI47",
+   "previousMm": 10.845,
+   "currentMm": 10.62,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK47": {
+   "stage": "Шлифование",
+   "previousCell": "AJ47",
+   "previousMm": 10.62,
+   "currentMm": 10.545,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL47": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK47",
+   "previousMm": 10.545,
+   "currentMm": 10.515,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM47": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL47",
+   "previousMm": 10.515,
+   "currentMm": 10.5,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA47": {
+   "stage": "Обкатка",
+   "previousCell": "BZ47",
+   "previousMm": 10.94,
+   "currentMm": 10.62,
+   "value": "0.32",
+   "cell": "BZ47"
+  },
+  "CB47": {
+   "stage": "Шлифование",
+   "previousCell": "CA47",
+   "previousMm": 10.62,
+   "currentMm": 10.54,
+   "value": "0.08",
+   "cell": "CA47"
+  },
+  "CC47": {
+   "stage": "Доводка",
+   "previousCell": "CB47",
+   "previousMm": 10.54,
+   "currentMm": 10.5,
+   "value": "0.04",
+   "cell": "CB47"
+  },
+  "AJ48": {
+   "stage": "Обкатка",
+   "previousCell": "AI48",
+   "previousMm": 11.061,
+   "currentMm": 10.836,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK48": {
+   "stage": "Шлифование",
+   "previousCell": "AJ48",
+   "previousMm": 10.836,
+   "currentMm": 10.761,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL48": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK48",
+   "previousMm": 10.761,
+   "currentMm": 10.731,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM48": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL48",
+   "previousMm": 10.731,
+   "currentMm": 10.716,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA48": {
+   "stage": "Обкатка",
+   "previousCell": "BZ48",
+   "previousMm": 11.156,
+   "currentMm": 10.836,
+   "value": "0.32",
+   "cell": "BZ48"
+  },
+  "CB48": {
+   "stage": "Шлифование",
+   "previousCell": "CA48",
+   "previousMm": 10.836,
+   "currentMm": 10.756,
+   "value": "0.08",
+   "cell": "CA48"
+  },
+  "CC48": {
+   "stage": "Доводка",
+   "previousCell": "CB48",
+   "previousMm": 10.756,
+   "currentMm": 10.716,
+   "value": "0.04",
+   "cell": "CB48"
+  },
+  "AJ49": {
+   "stage": "Обкатка",
+   "previousCell": "AI49",
+   "previousMm": 11.345,
+   "currentMm": 11.12,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK49": {
+   "stage": "Шлифование",
+   "previousCell": "AJ49",
+   "previousMm": 11.12,
+   "currentMm": 11.045,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL49": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK49",
+   "previousMm": 11.045,
+   "currentMm": 11.015,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM49": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL49",
+   "previousMm": 11.015,
+   "currentMm": 11,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA49": {
+   "stage": "Обкатка",
+   "previousCell": "BZ49",
+   "previousMm": 11.44,
+   "currentMm": 11.12,
+   "value": "0.32",
+   "cell": "BZ49"
+  },
+  "CB49": {
+   "stage": "Шлифование",
+   "previousCell": "CA49",
+   "previousMm": 11.12,
+   "currentMm": 11.04,
+   "value": "0.08",
+   "cell": "CA49"
+  },
+  "CC49": {
+   "stage": "Доводка",
+   "previousCell": "CB49",
+   "previousMm": 11.04,
+   "currentMm": 11,
+   "value": "0.04",
+   "cell": "CB49"
+  },
+  "AJ50": {
+   "stage": "Обкатка",
+   "previousCell": "AI50",
+   "previousMm": 11.457,
+   "currentMm": 11.232,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK50": {
+   "stage": "Шлифование",
+   "previousCell": "AJ50",
+   "previousMm": 11.232,
+   "currentMm": 11.157,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL50": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK50",
+   "previousMm": 11.157,
+   "currentMm": 11.127,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM50": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL50",
+   "previousMm": 11.127,
+   "currentMm": 11.112,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA50": {
+   "stage": "Обкатка",
+   "previousCell": "BZ50",
+   "previousMm": 11.552,
+   "currentMm": 11.232,
+   "value": "0.32",
+   "cell": "BZ50"
+  },
+  "CB50": {
+   "stage": "Шлифование",
+   "previousCell": "CA50",
+   "previousMm": 11.232,
+   "currentMm": 11.152,
+   "value": "0.08",
+   "cell": "CA50"
+  },
+  "CC50": {
+   "stage": "Доводка",
+   "previousCell": "CB50",
+   "previousMm": 11.152,
+   "currentMm": 11.112,
+   "value": "0.04",
+   "cell": "CB50"
+  },
+  "AJ51": {
+   "stage": "Обкатка",
+   "previousCell": "AI51",
+   "previousMm": 11.845,
+   "currentMm": 11.62,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK51": {
+   "stage": "Шлифование",
+   "previousCell": "AJ51",
+   "previousMm": 11.62,
+   "currentMm": 11.545,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL51": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK51",
+   "previousMm": 11.545,
+   "currentMm": 11.515,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM51": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL51",
+   "previousMm": 11.515,
+   "currentMm": 11.5,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA51": {
+   "stage": "Обкатка",
+   "previousCell": "BZ51",
+   "previousMm": 11.94,
+   "currentMm": 11.62,
+   "value": "0.32",
+   "cell": "BZ51"
+  },
+  "CB51": {
+   "stage": "Шлифование",
+   "previousCell": "CA51",
+   "previousMm": 11.62,
+   "currentMm": 11.54,
+   "value": "0.08",
+   "cell": "CA51"
+  },
+  "CC51": {
+   "stage": "Доводка",
+   "previousCell": "CB51",
+   "previousMm": 11.54,
+   "currentMm": 11.5,
+   "value": "0.04",
+   "cell": "CB51"
+  },
+  "AJ52": {
+   "stage": "Обкатка",
+   "previousCell": "AI52",
+   "previousMm": 11.854,
+   "currentMm": 11.629,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK52": {
+   "stage": "Шлифование",
+   "previousCell": "AJ52",
+   "previousMm": 11.629,
+   "currentMm": 11.554,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL52": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK52",
+   "previousMm": 11.554,
+   "currentMm": 11.524,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM52": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL52",
+   "previousMm": 11.524,
+   "currentMm": 11.509,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA52": {
+   "stage": "Обкатка",
+   "previousCell": "BZ52",
+   "previousMm": 11.949,
+   "currentMm": 11.629,
+   "value": "0.32",
+   "cell": "BZ52"
+  },
+  "CB52": {
+   "stage": "Шлифование",
+   "previousCell": "CA52",
+   "previousMm": 11.629,
+   "currentMm": 11.549,
+   "value": "0.08",
+   "cell": "CA52"
+  },
+  "CC52": {
+   "stage": "Доводка",
+   "previousCell": "CB52",
+   "previousMm": 11.549,
+   "currentMm": 11.509,
+   "value": "0.04",
+   "cell": "CB52"
+  },
+  "AJ53": {
+   "stage": "Обкатка",
+   "previousCell": "AI53",
+   "previousMm": 12.251,
+   "currentMm": 12.026,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK53": {
+   "stage": "Шлифование",
+   "previousCell": "AJ53",
+   "previousMm": 12.026,
+   "currentMm": 11.951,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL53": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK53",
+   "previousMm": 11.951,
+   "currentMm": 11.921,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM53": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL53",
+   "previousMm": 11.921,
+   "currentMm": 11.906,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA53": {
+   "stage": "Обкатка",
+   "previousCell": "BZ53",
+   "previousMm": 12.346,
+   "currentMm": 12.026,
+   "value": "0.32",
+   "cell": "BZ53"
+  },
+  "CB53": {
+   "stage": "Шлифование",
+   "previousCell": "CA53",
+   "previousMm": 12.026,
+   "currentMm": 11.946,
+   "value": "0.08",
+   "cell": "CA53"
+  },
+  "CC53": {
+   "stage": "Доводка",
+   "previousCell": "CB53",
+   "previousMm": 11.946,
+   "currentMm": 11.906,
+   "value": "0.04",
+   "cell": "CB53"
+  },
+  "AJ54": {
+   "stage": "Обкатка",
+   "previousCell": "AI54",
+   "previousMm": 12.345,
+   "currentMm": 12.12,
+   "value": "0.225",
+   "cell": "AJ26"
+  },
+  "AK54": {
+   "stage": "Шлифование",
+   "previousCell": "AJ54",
+   "previousMm": 12.12,
+   "currentMm": 12.045,
+   "value": "0.075",
+   "cell": "AK26"
+  },
+  "AL54": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK54",
+   "previousMm": 12.045,
+   "currentMm": 12.015,
+   "value": "0.03",
+   "cell": "AL26"
+  },
+  "AM54": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL54",
+   "previousMm": 12.015,
+   "currentMm": 12,
+   "value": "0.015",
+   "cell": "AM26"
+  },
+  "CA54": {
+   "stage": "Обкатка",
+   "previousCell": "BZ54",
+   "previousMm": 12.44,
+   "currentMm": 12.12,
+   "value": "0.32",
+   "cell": "BZ54"
+  },
+  "CB54": {
+   "stage": "Шлифование",
+   "previousCell": "CA54",
+   "previousMm": 12.12,
+   "currentMm": 12.04,
+   "value": "0.08",
+   "cell": "CA54"
+  },
+  "CC54": {
+   "stage": "Доводка",
+   "previousCell": "CB54",
+   "previousMm": 12.04,
+   "currentMm": 12,
+   "value": "0.04",
+   "cell": "CB54"
+  },
+  "AJ56": {
+   "stage": "Обкатка",
+   "previousCell": "AI56",
+   "previousMm": 12.763,
+   "currentMm": 12.463,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK56": {
+   "stage": "Шлифование",
+   "previousCell": "AJ56",
+   "previousMm": 12.463,
+   "currentMm": 12.363,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL56": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK56",
+   "previousMm": 12.363,
+   "currentMm": 12.323,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM56": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL56",
+   "previousMm": 12.323,
+   "currentMm": 12.303,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA56": {
+   "stage": "Обкатка",
+   "previousCell": "BZ56",
+   "previousMm": 12.853,
+   "currentMm": 12.453,
+   "value": "0.4",
+   "cell": "BZ56"
+  },
+  "CB56": {
+   "stage": "Шлифование",
+   "previousCell": "CA56",
+   "previousMm": 12.453,
+   "currentMm": 12.353,
+   "value": "0.1",
+   "cell": "CA56"
+  },
+  "CC56": {
+   "stage": "Доводка",
+   "previousCell": "CB56",
+   "previousMm": 12.353,
+   "currentMm": 12.303,
+   "value": "0.05",
+   "cell": "CB56"
+  },
+  "AJ57": {
+   "stage": "Обкатка",
+   "previousCell": "AI57",
+   "previousMm": 12.96,
+   "currentMm": 12.66,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK57": {
+   "stage": "Шлифование",
+   "previousCell": "AJ57",
+   "previousMm": 12.66,
+   "currentMm": 12.56,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL57": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK57",
+   "previousMm": 12.56,
+   "currentMm": 12.52,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM57": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL57",
+   "previousMm": 12.52,
+   "currentMm": 12.5,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA57": {
+   "stage": "Обкатка",
+   "previousCell": "BZ57",
+   "previousMm": 13.05,
+   "currentMm": 12.65,
+   "value": "0.4",
+   "cell": "BZ57"
+  },
+  "CB57": {
+   "stage": "Шлифование",
+   "previousCell": "CA57",
+   "previousMm": 12.65,
+   "currentMm": 12.55,
+   "value": "0.1",
+   "cell": "CA57"
+  },
+  "CC57": {
+   "stage": "Доводка",
+   "previousCell": "CB57",
+   "previousMm": 12.55,
+   "currentMm": 12.5,
+   "value": "0.05",
+   "cell": "CB57"
+  },
+  "AJ58": {
+   "stage": "Обкатка",
+   "previousCell": "AI58",
+   "previousMm": 13.16,
+   "currentMm": 12.86,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK58": {
+   "stage": "Шлифование",
+   "previousCell": "AJ58",
+   "previousMm": 12.86,
+   "currentMm": 12.76,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL58": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK58",
+   "previousMm": 12.76,
+   "currentMm": 12.72,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM58": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL58",
+   "previousMm": 12.72,
+   "currentMm": 12.7,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA58": {
+   "stage": "Обкатка",
+   "previousCell": "BZ58",
+   "previousMm": 13.25,
+   "currentMm": 12.85,
+   "value": "0.4",
+   "cell": "BZ58"
+  },
+  "CB58": {
+   "stage": "Шлифование",
+   "previousCell": "CA58",
+   "previousMm": 12.85,
+   "currentMm": 12.75,
+   "value": "0.1",
+   "cell": "CA58"
+  },
+  "CC58": {
+   "stage": "Доводка",
+   "previousCell": "CB58",
+   "previousMm": 12.75,
+   "currentMm": 12.7,
+   "value": "0.05",
+   "cell": "CB58"
+  },
+  "AJ59": {
+   "stage": "Обкатка",
+   "previousCell": "AI59",
+   "previousMm": 13.46,
+   "currentMm": 13.16,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK59": {
+   "stage": "Шлифование",
+   "previousCell": "AJ59",
+   "previousMm": 13.16,
+   "currentMm": 13.06,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL59": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK59",
+   "previousMm": 13.06,
+   "currentMm": 13.02,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM59": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL59",
+   "previousMm": 13.02,
+   "currentMm": 13,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA59": {
+   "stage": "Обкатка",
+   "previousCell": "BZ59",
+   "previousMm": 13.55,
+   "currentMm": 13.15,
+   "value": "0.4",
+   "cell": "BZ59"
+  },
+  "CB59": {
+   "stage": "Шлифование",
+   "previousCell": "CA59",
+   "previousMm": 13.15,
+   "currentMm": 13.05,
+   "value": "0.1",
+   "cell": "CA59"
+  },
+  "CC59": {
+   "stage": "Доводка",
+   "previousCell": "CB59",
+   "previousMm": 13.05,
+   "currentMm": 13,
+   "value": "0.05",
+   "cell": "CB59"
+  },
+  "AJ60": {
+   "stage": "Обкатка",
+   "previousCell": "AI60",
+   "previousMm": 13.954,
+   "currentMm": 13.654,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK60": {
+   "stage": "Шлифование",
+   "previousCell": "AJ60",
+   "previousMm": 13.654,
+   "currentMm": 13.554,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL60": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK60",
+   "previousMm": 13.554,
+   "currentMm": 13.514,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM60": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL60",
+   "previousMm": 13.514,
+   "currentMm": 13.494,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA60": {
+   "stage": "Обкатка",
+   "previousCell": "BZ60",
+   "previousMm": 14.044,
+   "currentMm": 13.644,
+   "value": "0.4",
+   "cell": "BZ60"
+  },
+  "CB60": {
+   "stage": "Шлифование",
+   "previousCell": "CA60",
+   "previousMm": 13.644,
+   "currentMm": 13.544,
+   "value": "0.1",
+   "cell": "CA60"
+  },
+  "CC60": {
+   "stage": "Доводка",
+   "previousCell": "CB60",
+   "previousMm": 13.544,
+   "currentMm": 13.494,
+   "value": "0.05",
+   "cell": "CB60"
+  },
+  "AJ61": {
+   "stage": "Обкатка",
+   "previousCell": "AI61",
+   "previousMm": 14.46,
+   "currentMm": 14.16,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK61": {
+   "stage": "Шлифование",
+   "previousCell": "AJ61",
+   "previousMm": 14.16,
+   "currentMm": 14.06,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL61": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK61",
+   "previousMm": 14.06,
+   "currentMm": 14.02,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM61": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL61",
+   "previousMm": 14.02,
+   "currentMm": 14,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA61": {
+   "stage": "Обкатка",
+   "previousCell": "BZ61",
+   "previousMm": 14.55,
+   "currentMm": 14.15,
+   "value": "0.4",
+   "cell": "BZ61"
+  },
+  "CB61": {
+   "stage": "Шлифование",
+   "previousCell": "CA61",
+   "previousMm": 14.15,
+   "currentMm": 14.05,
+   "value": "0.1",
+   "cell": "CA61"
+  },
+  "CC61": {
+   "stage": "Доводка",
+   "previousCell": "CB61",
+   "previousMm": 14.05,
+   "currentMm": 14,
+   "value": "0.05",
+   "cell": "CB61"
+  },
+  "AJ62": {
+   "stage": "Обкатка",
+   "previousCell": "AI62",
+   "previousMm": 14.748,
+   "currentMm": 14.448,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK62": {
+   "stage": "Шлифование",
+   "previousCell": "AJ62",
+   "previousMm": 14.448,
+   "currentMm": 14.348,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL62": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK62",
+   "previousMm": 14.348,
+   "currentMm": 14.308,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM62": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL62",
+   "previousMm": 14.308,
+   "currentMm": 14.288,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA62": {
+   "stage": "Обкатка",
+   "previousCell": "BZ62",
+   "previousMm": 14.838,
+   "currentMm": 14.438,
+   "value": "0.4",
+   "cell": "BZ62"
+  },
+  "CB62": {
+   "stage": "Шлифование",
+   "previousCell": "CA62",
+   "previousMm": 14.438,
+   "currentMm": 14.338,
+   "value": "0.1",
+   "cell": "CA62"
+  },
+  "CC62": {
+   "stage": "Доводка",
+   "previousCell": "CB62",
+   "previousMm": 14.338,
+   "currentMm": 14.288,
+   "value": "0.05",
+   "cell": "CB62"
+  },
+  "AJ63": {
+   "stage": "Обкатка",
+   "previousCell": "AI63",
+   "previousMm": 15.46,
+   "currentMm": 15.16,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK63": {
+   "stage": "Шлифование",
+   "previousCell": "AJ63",
+   "previousMm": 15.16,
+   "currentMm": 15.06,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL63": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK63",
+   "previousMm": 15.06,
+   "currentMm": 15.02,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM63": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL63",
+   "previousMm": 15.02,
+   "currentMm": 15,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA63": {
+   "stage": "Обкатка",
+   "previousCell": "BZ63",
+   "previousMm": 15.55,
+   "currentMm": 15.15,
+   "value": "0.4",
+   "cell": "BZ63"
+  },
+  "CB63": {
+   "stage": "Шлифование",
+   "previousCell": "CA63",
+   "previousMm": 15.15,
+   "currentMm": 15.05,
+   "value": "0.1",
+   "cell": "CA63"
+  },
+  "CC63": {
+   "stage": "Доводка",
+   "previousCell": "CB63",
+   "previousMm": 15.05,
+   "currentMm": 15,
+   "value": "0.05",
+   "cell": "CB63"
+  },
+  "AJ64": {
+   "stage": "Обкатка",
+   "previousCell": "AI64",
+   "previousMm": 15.541,
+   "currentMm": 15.241,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK64": {
+   "stage": "Шлифование",
+   "previousCell": "AJ64",
+   "previousMm": 15.241,
+   "currentMm": 15.141,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL64": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK64",
+   "previousMm": 15.141,
+   "currentMm": 15.101,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM64": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL64",
+   "previousMm": 15.101,
+   "currentMm": 15.081,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA64": {
+   "stage": "Обкатка",
+   "previousCell": "BZ64",
+   "previousMm": 15.631,
+   "currentMm": 15.231,
+   "value": "0.4",
+   "cell": "BZ64"
+  },
+  "CB64": {
+   "stage": "Шлифование",
+   "previousCell": "CA64",
+   "previousMm": 15.231,
+   "currentMm": 15.131,
+   "value": "0.1",
+   "cell": "CA64"
+  },
+  "CC64": {
+   "stage": "Доводка",
+   "previousCell": "CB64",
+   "previousMm": 15.131,
+   "currentMm": 15.081,
+   "value": "0.05",
+   "cell": "CB64"
+  },
+  "AJ65": {
+   "stage": "Обкатка",
+   "previousCell": "AI65",
+   "previousMm": 16.335,
+   "currentMm": 16.035,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK65": {
+   "stage": "Шлифование",
+   "previousCell": "AJ65",
+   "previousMm": 16.035,
+   "currentMm": 15.935,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL65": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK65",
+   "previousMm": 15.935,
+   "currentMm": 15.895,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM65": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL65",
+   "previousMm": 15.895,
+   "currentMm": 15.875,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA65": {
+   "stage": "Обкатка",
+   "previousCell": "BZ65",
+   "previousMm": 16.425,
+   "currentMm": 16.025,
+   "value": "0.4",
+   "cell": "BZ65"
+  },
+  "CB65": {
+   "stage": "Шлифование",
+   "previousCell": "CA65",
+   "previousMm": 16.025,
+   "currentMm": 15.925,
+   "value": "0.1",
+   "cell": "CA65"
+  },
+  "CC65": {
+   "stage": "Доводка",
+   "previousCell": "CB65",
+   "previousMm": 15.925,
+   "currentMm": 15.875,
+   "value": "0.05",
+   "cell": "CB65"
+  },
+  "AJ66": {
+   "stage": "Обкатка",
+   "previousCell": "AI66",
+   "previousMm": 16.46,
+   "currentMm": 16.16,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK66": {
+   "stage": "Шлифование",
+   "previousCell": "AJ66",
+   "previousMm": 16.16,
+   "currentMm": 16.06,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL66": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK66",
+   "previousMm": 16.06,
+   "currentMm": 16.02,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM66": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL66",
+   "previousMm": 16.02,
+   "currentMm": 16,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA66": {
+   "stage": "Обкатка",
+   "previousCell": "BZ66",
+   "previousMm": 16.55,
+   "currentMm": 16.15,
+   "value": "0.4",
+   "cell": "BZ66"
+  },
+  "CB66": {
+   "stage": "Шлифование",
+   "previousCell": "CA66",
+   "previousMm": 16.15,
+   "currentMm": 16.05,
+   "value": "0.1",
+   "cell": "CA66"
+  },
+  "CC66": {
+   "stage": "Доводка",
+   "previousCell": "CB66",
+   "previousMm": 16.05,
+   "currentMm": 16,
+   "value": "0.05",
+   "cell": "CB66"
+  },
+  "AJ67": {
+   "stage": "Обкатка",
+   "previousCell": "AI67",
+   "previousMm": 17.129,
+   "currentMm": 16.829,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK67": {
+   "stage": "Шлифование",
+   "previousCell": "AJ67",
+   "previousMm": 16.829,
+   "currentMm": 16.729,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL67": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK67",
+   "previousMm": 16.729,
+   "currentMm": 16.689,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM67": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL67",
+   "previousMm": 16.689,
+   "currentMm": 16.669,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA67": {
+   "stage": "Обкатка",
+   "previousCell": "BZ67",
+   "previousMm": 17.219,
+   "currentMm": 16.819,
+   "value": "0.4",
+   "cell": "BZ67"
+  },
+  "CB67": {
+   "stage": "Шлифование",
+   "previousCell": "CA67",
+   "previousMm": 16.819,
+   "currentMm": 16.719,
+   "value": "0.1",
+   "cell": "CA67"
+  },
+  "CC67": {
+   "stage": "Доводка",
+   "previousCell": "CB67",
+   "previousMm": 16.719,
+   "currentMm": 16.669,
+   "value": "0.05",
+   "cell": "CB67"
+  },
+  "AJ68": {
+   "stage": "Обкатка",
+   "previousCell": "AI68",
+   "previousMm": 17.46,
+   "currentMm": 17.16,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK68": {
+   "stage": "Шлифование",
+   "previousCell": "AJ68",
+   "previousMm": 17.16,
+   "currentMm": 17.06,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL68": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK68",
+   "previousMm": 17.06,
+   "currentMm": 17.02,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM68": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL68",
+   "previousMm": 17.02,
+   "currentMm": 17,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA68": {
+   "stage": "Обкатка",
+   "previousCell": "BZ68",
+   "previousMm": 17.55,
+   "currentMm": 17.15,
+   "value": "0.4",
+   "cell": "BZ68"
+  },
+  "CB68": {
+   "stage": "Шлифование",
+   "previousCell": "CA68",
+   "previousMm": 17.15,
+   "currentMm": 17.05,
+   "value": "0.1",
+   "cell": "CA68"
+  },
+  "CC68": {
+   "stage": "Доводка",
+   "previousCell": "CB68",
+   "previousMm": 17.05,
+   "currentMm": 17,
+   "value": "0.05",
+   "cell": "CB68"
+  },
+  "AJ69": {
+   "stage": "Обкатка",
+   "previousCell": "AI69",
+   "previousMm": 17.922,
+   "currentMm": 17.622,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK69": {
+   "stage": "Шлифование",
+   "previousCell": "AJ69",
+   "previousMm": 17.622,
+   "currentMm": 17.522,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL69": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK69",
+   "previousMm": 17.522,
+   "currentMm": 17.482,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM69": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL69",
+   "previousMm": 17.482,
+   "currentMm": 17.462,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA69": {
+   "stage": "Обкатка",
+   "previousCell": "BZ69",
+   "previousMm": 18.012,
+   "currentMm": 17.612,
+   "value": "0.4",
+   "cell": "BZ69"
+  },
+  "CB69": {
+   "stage": "Шлифование",
+   "previousCell": "CA69",
+   "previousMm": 17.612,
+   "currentMm": 17.512,
+   "value": "0.1",
+   "cell": "CA69"
+  },
+  "CC69": {
+   "stage": "Доводка",
+   "previousCell": "CB69",
+   "previousMm": 17.512,
+   "currentMm": 17.462,
+   "value": "0.05",
+   "cell": "CB69"
+  },
+  "AJ70": {
+   "stage": "Обкатка",
+   "previousCell": "AI70",
+   "previousMm": 18.46,
+   "currentMm": 18.16,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK70": {
+   "stage": "Шлифование",
+   "previousCell": "AJ70",
+   "previousMm": 18.16,
+   "currentMm": 18.06,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL70": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK70",
+   "previousMm": 18.06,
+   "currentMm": 18.02,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM70": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL70",
+   "previousMm": 18.02,
+   "currentMm": 18,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA70": {
+   "stage": "Обкатка",
+   "previousCell": "BZ70",
+   "previousMm": 18.55,
+   "currentMm": 18.15,
+   "value": "0.4",
+   "cell": "BZ70"
+  },
+  "CB70": {
+   "stage": "Шлифование",
+   "previousCell": "CA70",
+   "previousMm": 18.15,
+   "currentMm": 18.05,
+   "value": "0.1",
+   "cell": "CA70"
+  },
+  "CC70": {
+   "stage": "Доводка",
+   "previousCell": "CB70",
+   "previousMm": 18.05,
+   "currentMm": 18,
+   "value": "0.05",
+   "cell": "CB70"
+  },
+  "AJ71": {
+   "stage": "Обкатка",
+   "previousCell": "AI71",
+   "previousMm": 18.716,
+   "currentMm": 18.416,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK71": {
+   "stage": "Шлифование",
+   "previousCell": "AJ71",
+   "previousMm": 18.416,
+   "currentMm": 18.316,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL71": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK71",
+   "previousMm": 18.316,
+   "currentMm": 18.276,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM71": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL71",
+   "previousMm": 18.276,
+   "currentMm": 18.256,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA71": {
+   "stage": "Обкатка",
+   "previousCell": "BZ71",
+   "previousMm": 18.806,
+   "currentMm": 18.406,
+   "value": "0.4",
+   "cell": "BZ71"
+  },
+  "CB71": {
+   "stage": "Шлифование",
+   "previousCell": "CA71",
+   "previousMm": 18.406,
+   "currentMm": 18.306,
+   "value": "0.1",
+   "cell": "CA71"
+  },
+  "CC71": {
+   "stage": "Доводка",
+   "previousCell": "CB71",
+   "previousMm": 18.306,
+   "currentMm": 18.256,
+   "value": "0.05",
+   "cell": "CB71"
+  },
+  "AJ72": {
+   "stage": "Обкатка",
+   "previousCell": "AI72",
+   "previousMm": 19.46,
+   "currentMm": 19.16,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK72": {
+   "stage": "Шлифование",
+   "previousCell": "AJ72",
+   "previousMm": 19.16,
+   "currentMm": 19.06,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL72": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK72",
+   "previousMm": 19.06,
+   "currentMm": 19.02,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM72": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL72",
+   "previousMm": 19.02,
+   "currentMm": 19,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA72": {
+   "stage": "Обкатка",
+   "previousCell": "BZ72",
+   "previousMm": 19.55,
+   "currentMm": 19.15,
+   "value": "0.4",
+   "cell": "BZ72"
+  },
+  "CB72": {
+   "stage": "Шлифование",
+   "previousCell": "CA72",
+   "previousMm": 19.15,
+   "currentMm": 19.05,
+   "value": "0.1",
+   "cell": "CA72"
+  },
+  "CC72": {
+   "stage": "Доводка",
+   "previousCell": "CB72",
+   "previousMm": 19.05,
+   "currentMm": 19,
+   "value": "0.05",
+   "cell": "CB72"
+  },
+  "AJ73": {
+   "stage": "Обкатка",
+   "previousCell": "AI73",
+   "previousMm": 19.51,
+   "currentMm": 19.21,
+   "value": "0.3",
+   "cell": "AJ55"
+  },
+  "AK73": {
+   "stage": "Шлифование",
+   "previousCell": "AJ73",
+   "previousMm": 19.21,
+   "currentMm": 19.11,
+   "value": "0.1",
+   "cell": "AK55"
+  },
+  "AL73": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK73",
+   "previousMm": 19.11,
+   "currentMm": 19.07,
+   "value": "0.04",
+   "cell": "AL55"
+  },
+  "AM73": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL73",
+   "previousMm": 19.07,
+   "currentMm": 19.05,
+   "value": "0.02",
+   "cell": "AM55"
+  },
+  "CA73": {
+   "stage": "Обкатка",
+   "previousCell": "BZ73",
+   "previousMm": 19.6,
+   "currentMm": 19.2,
+   "value": "0.4",
+   "cell": "BZ73"
+  },
+  "CB73": {
+   "stage": "Шлифование",
+   "previousCell": "CA73",
+   "previousMm": 19.2,
+   "currentMm": 19.1,
+   "value": "0.1",
+   "cell": "CA73"
+  },
+  "CC73": {
+   "stage": "Доводка",
+   "previousCell": "CB73",
+   "previousMm": 19.1,
+   "currentMm": 19.05,
+   "value": "0.05",
+   "cell": "CB73"
+  },
+  "AJ75": {
+   "stage": "Обкатка",
+   "previousCell": "AI75",
+   "previousMm": 20.584,
+   "currentMm": 20.084,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK75": {
+   "stage": "Шлифование",
+   "previousCell": "AJ75",
+   "previousMm": 20.084,
+   "currentMm": 19.934,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL75": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK75",
+   "previousMm": 19.934,
+   "currentMm": 19.874,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM75": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL75",
+   "previousMm": 19.874,
+   "currentMm": 19.844,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA75": {
+   "stage": "Обкатка",
+   "previousCell": "BZ75",
+   "previousMm": 20.524,
+   "currentMm": 20.024,
+   "value": "0.5",
+   "cell": "BZ75"
+  },
+  "CB75": {
+   "stage": "Шлифование",
+   "previousCell": "CA75",
+   "previousMm": 20.024,
+   "currentMm": 19.904,
+   "value": "0.12",
+   "cell": "CA75"
+  },
+  "CC75": {
+   "stage": "Доводка",
+   "previousCell": "CB75",
+   "previousMm": 19.904,
+   "currentMm": 19.844,
+   "value": "0.06",
+   "cell": "CB75"
+  },
+  "AJ76": {
+   "stage": "Обкатка",
+   "previousCell": "AI76",
+   "previousMm": 20.74,
+   "currentMm": 20.24,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK76": {
+   "stage": "Шлифование",
+   "previousCell": "AJ76",
+   "previousMm": 20.24,
+   "currentMm": 20.09,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL76": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK76",
+   "previousMm": 20.09,
+   "currentMm": 20.03,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM76": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL76",
+   "previousMm": 20.03,
+   "currentMm": 20,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA76": {
+   "stage": "Обкатка",
+   "previousCell": "BZ76",
+   "previousMm": 20.68,
+   "currentMm": 20.18,
+   "value": "0.5",
+   "cell": "BZ76"
+  },
+  "CB76": {
+   "stage": "Шлифование",
+   "previousCell": "CA76",
+   "previousMm": 20.18,
+   "currentMm": 20.06,
+   "value": "0.12",
+   "cell": "CA76"
+  },
+  "CC76": {
+   "stage": "Доводка",
+   "previousCell": "CB76",
+   "previousMm": 20.06,
+   "currentMm": 20,
+   "value": "0.06",
+   "cell": "CB76"
+  },
+  "AJ77": {
+   "stage": "Обкатка",
+   "previousCell": "AI77",
+   "previousMm": 21.24,
+   "currentMm": 20.74,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK77": {
+   "stage": "Шлифование",
+   "previousCell": "AJ77",
+   "previousMm": 20.74,
+   "currentMm": 20.59,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL77": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK77",
+   "previousMm": 20.59,
+   "currentMm": 20.53,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM77": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL77",
+   "previousMm": 20.53,
+   "currentMm": 20.5,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA77": {
+   "stage": "Обкатка",
+   "previousCell": "BZ77",
+   "previousMm": 21.18,
+   "currentMm": 20.68,
+   "value": "0.5",
+   "cell": "BZ77"
+  },
+  "CB77": {
+   "stage": "Шлифование",
+   "previousCell": "CA77",
+   "previousMm": 20.68,
+   "currentMm": 20.56,
+   "value": "0.12",
+   "cell": "CA77"
+  },
+  "CC77": {
+   "stage": "Доводка",
+   "previousCell": "CB77",
+   "previousMm": 20.56,
+   "currentMm": 20.5,
+   "value": "0.06",
+   "cell": "CB77"
+  },
+  "AJ78": {
+   "stage": "Обкатка",
+   "previousCell": "AI78",
+   "previousMm": 21.378,
+   "currentMm": 20.878,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK78": {
+   "stage": "Шлифование",
+   "previousCell": "AJ78",
+   "previousMm": 20.878,
+   "currentMm": 20.728,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL78": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK78",
+   "previousMm": 20.728,
+   "currentMm": 20.668,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM78": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL78",
+   "previousMm": 20.668,
+   "currentMm": 20.638,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA78": {
+   "stage": "Обкатка",
+   "previousCell": "BZ78",
+   "previousMm": 21.318,
+   "currentMm": 20.818,
+   "value": "0.5",
+   "cell": "BZ78"
+  },
+  "CB78": {
+   "stage": "Шлифование",
+   "previousCell": "CA78",
+   "previousMm": 20.818,
+   "currentMm": 20.698,
+   "value": "0.12",
+   "cell": "CA78"
+  },
+  "CC78": {
+   "stage": "Доводка",
+   "previousCell": "CB78",
+   "previousMm": 20.698,
+   "currentMm": 20.638,
+   "value": "0.06",
+   "cell": "CB78"
+  },
+  "AJ79": {
+   "stage": "Обкатка",
+   "previousCell": "AI79",
+   "previousMm": 21.74,
+   "currentMm": 21.24,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK79": {
+   "stage": "Шлифование",
+   "previousCell": "AJ79",
+   "previousMm": 21.24,
+   "currentMm": 21.09,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL79": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK79",
+   "previousMm": 21.09,
+   "currentMm": 21.03,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM79": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL79",
+   "previousMm": 21.03,
+   "currentMm": 21,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA79": {
+   "stage": "Обкатка",
+   "previousCell": "BZ79",
+   "previousMm": 21.68,
+   "currentMm": 21.18,
+   "value": "0.5",
+   "cell": "BZ79"
+  },
+  "CB79": {
+   "stage": "Шлифование",
+   "previousCell": "CA79",
+   "previousMm": 21.18,
+   "currentMm": 21.06,
+   "value": "0.12",
+   "cell": "CA79"
+  },
+  "CC79": {
+   "stage": "Доводка",
+   "previousCell": "CB79",
+   "previousMm": 21.06,
+   "currentMm": 21,
+   "value": "0.06",
+   "cell": "CB79"
+  },
+  "AJ80": {
+   "stage": "Обкатка",
+   "previousCell": "AI80",
+   "previousMm": 22.171,
+   "currentMm": 21.671,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK80": {
+   "stage": "Шлифование",
+   "previousCell": "AJ80",
+   "previousMm": 21.671,
+   "currentMm": 21.521,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL80": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK80",
+   "previousMm": 21.521,
+   "currentMm": 21.461,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM80": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL80",
+   "previousMm": 21.461,
+   "currentMm": 21.431,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA80": {
+   "stage": "Обкатка",
+   "previousCell": "BZ80",
+   "previousMm": 22.111,
+   "currentMm": 21.611,
+   "value": "0.5",
+   "cell": "BZ80"
+  },
+  "CB80": {
+   "stage": "Шлифование",
+   "previousCell": "CA80",
+   "previousMm": 21.611,
+   "currentMm": 21.491,
+   "value": "0.12",
+   "cell": "CA80"
+  },
+  "CC80": {
+   "stage": "Доводка",
+   "previousCell": "CB80",
+   "previousMm": 21.491,
+   "currentMm": 21.431,
+   "value": "0.06",
+   "cell": "CB80"
+  },
+  "AJ81": {
+   "stage": "Обкатка",
+   "previousCell": "AI81",
+   "previousMm": 22.74,
+   "currentMm": 22.24,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK81": {
+   "stage": "Шлифование",
+   "previousCell": "AJ81",
+   "previousMm": 22.24,
+   "currentMm": 22.09,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL81": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK81",
+   "previousMm": 22.09,
+   "currentMm": 22.03,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM81": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL81",
+   "previousMm": 22.03,
+   "currentMm": 22,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA81": {
+   "stage": "Обкатка",
+   "previousCell": "BZ81",
+   "previousMm": 22.68,
+   "currentMm": 22.18,
+   "value": "0.5",
+   "cell": "BZ81"
+  },
+  "CB81": {
+   "stage": "Шлифование",
+   "previousCell": "CA81",
+   "previousMm": 22.18,
+   "currentMm": 22.06,
+   "value": "0.12",
+   "cell": "CA81"
+  },
+  "CC81": {
+   "stage": "Доводка",
+   "previousCell": "CB81",
+   "previousMm": 22.06,
+   "currentMm": 22,
+   "value": "0.06",
+   "cell": "CB81"
+  },
+  "AJ82": {
+   "stage": "Обкатка",
+   "previousCell": "AI82",
+   "previousMm": 22.965,
+   "currentMm": 22.465,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK82": {
+   "stage": "Шлифование",
+   "previousCell": "AJ82",
+   "previousMm": 22.465,
+   "currentMm": 22.315,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL82": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK82",
+   "previousMm": 22.315,
+   "currentMm": 22.255,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM82": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL82",
+   "previousMm": 22.255,
+   "currentMm": 22.225,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA82": {
+   "stage": "Обкатка",
+   "previousCell": "BZ82",
+   "previousMm": 22.905,
+   "currentMm": 22.405,
+   "value": "0.5",
+   "cell": "BZ82"
+  },
+  "CB82": {
+   "stage": "Шлифование",
+   "previousCell": "CA82",
+   "previousMm": 22.405,
+   "currentMm": 22.285,
+   "value": "0.12",
+   "cell": "CA82"
+  },
+  "CC82": {
+   "stage": "Доводка",
+   "previousCell": "CB82",
+   "previousMm": 22.285,
+   "currentMm": 22.225,
+   "value": "0.06",
+   "cell": "CB82"
+  },
+  "AJ83": {
+   "stage": "Обкатка",
+   "previousCell": "AI83",
+   "previousMm": 23.24,
+   "currentMm": 22.74,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK83": {
+   "stage": "Шлифование",
+   "previousCell": "AJ83",
+   "previousMm": 22.74,
+   "currentMm": 22.59,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL83": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK83",
+   "previousMm": 22.59,
+   "currentMm": 22.53,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM83": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL83",
+   "previousMm": 22.53,
+   "currentMm": 22.5,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA83": {
+   "stage": "Обкатка",
+   "previousCell": "BZ83",
+   "previousMm": 23.18,
+   "currentMm": 22.68,
+   "value": "0.5",
+   "cell": "BZ83"
+  },
+  "CB83": {
+   "stage": "Шлифование",
+   "previousCell": "CA83",
+   "previousMm": 22.68,
+   "currentMm": 22.56,
+   "value": "0.12",
+   "cell": "CA83"
+  },
+  "CC83": {
+   "stage": "Доводка",
+   "previousCell": "CB83",
+   "previousMm": 22.56,
+   "currentMm": 22.5,
+   "value": "0.06",
+   "cell": "CB83"
+  },
+  "AJ84": {
+   "stage": "Обкатка",
+   "previousCell": "AI84",
+   "previousMm": 23.74,
+   "currentMm": 23.24,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK84": {
+   "stage": "Шлифование",
+   "previousCell": "AJ84",
+   "previousMm": 23.24,
+   "currentMm": 23.09,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL84": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK84",
+   "previousMm": 23.09,
+   "currentMm": 23.03,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM84": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL84",
+   "previousMm": 23.03,
+   "currentMm": 23,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA84": {
+   "stage": "Обкатка",
+   "previousCell": "BZ84",
+   "previousMm": 23.68,
+   "currentMm": 23.18,
+   "value": "0.5",
+   "cell": "BZ84"
+  },
+  "CB84": {
+   "stage": "Шлифование",
+   "previousCell": "CA84",
+   "previousMm": 23.18,
+   "currentMm": 23.06,
+   "value": "0.12",
+   "cell": "CA84"
+  },
+  "CC84": {
+   "stage": "Доводка",
+   "previousCell": "CB84",
+   "previousMm": 23.06,
+   "currentMm": 23,
+   "value": "0.06",
+   "cell": "CB84"
+  },
+  "AJ85": {
+   "stage": "Обкатка",
+   "previousCell": "AI85",
+   "previousMm": 23.759,
+   "currentMm": 23.259,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK85": {
+   "stage": "Шлифование",
+   "previousCell": "AJ85",
+   "previousMm": 23.259,
+   "currentMm": 23.109,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL85": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK85",
+   "previousMm": 23.109,
+   "currentMm": 23.049,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM85": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL85",
+   "previousMm": 23.049,
+   "currentMm": 23.019,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA85": {
+   "stage": "Обкатка",
+   "previousCell": "BZ85",
+   "previousMm": 23.699,
+   "currentMm": 23.199,
+   "value": "0.5",
+   "cell": "BZ85"
+  },
+  "CB85": {
+   "stage": "Шлифование",
+   "previousCell": "CA85",
+   "previousMm": 23.199,
+   "currentMm": 23.079,
+   "value": "0.12",
+   "cell": "CA85"
+  },
+  "CC85": {
+   "stage": "Доводка",
+   "previousCell": "CB85",
+   "previousMm": 23.079,
+   "currentMm": 23.019,
+   "value": "0.06",
+   "cell": "CB85"
+  },
+  "AJ86": {
+   "stage": "Обкатка",
+   "previousCell": "AI86",
+   "previousMm": 24.552,
+   "currentMm": 24.052,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK86": {
+   "stage": "Шлифование",
+   "previousCell": "AJ86",
+   "previousMm": 24.052,
+   "currentMm": 23.902,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL86": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK86",
+   "previousMm": 23.902,
+   "currentMm": 23.842,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM86": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL86",
+   "previousMm": 23.842,
+   "currentMm": 23.812,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA86": {
+   "stage": "Обкатка",
+   "previousCell": "BZ86",
+   "previousMm": 24.492,
+   "currentMm": 23.992,
+   "value": "0.5",
+   "cell": "BZ86"
+  },
+  "CB86": {
+   "stage": "Шлифование",
+   "previousCell": "CA86",
+   "previousMm": 23.992,
+   "currentMm": 23.872,
+   "value": "0.12",
+   "cell": "CA86"
+  },
+  "CC86": {
+   "stage": "Доводка",
+   "previousCell": "CB86",
+   "previousMm": 23.872,
+   "currentMm": 23.812,
+   "value": "0.06",
+   "cell": "CB86"
+  },
+  "AJ87": {
+   "stage": "Обкатка",
+   "previousCell": "AI87",
+   "previousMm": 24.74,
+   "currentMm": 24.24,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK87": {
+   "stage": "Шлифование",
+   "previousCell": "AJ87",
+   "previousMm": 24.24,
+   "currentMm": 24.09,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL87": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK87",
+   "previousMm": 24.09,
+   "currentMm": 24.03,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM87": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL87",
+   "previousMm": 24.03,
+   "currentMm": 24,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA87": {
+   "stage": "Обкатка",
+   "previousCell": "BZ87",
+   "previousMm": 24.68,
+   "currentMm": 24.18,
+   "value": "0.5",
+   "cell": "BZ87"
+  },
+  "CB87": {
+   "stage": "Шлифование",
+   "previousCell": "CA87",
+   "previousMm": 24.18,
+   "currentMm": 24.06,
+   "value": "0.12",
+   "cell": "CA87"
+  },
+  "CC87": {
+   "stage": "Доводка",
+   "previousCell": "CB87",
+   "previousMm": 24.06,
+   "currentMm": 24,
+   "value": "0.06",
+   "cell": "CB87"
+  },
+  "AJ88": {
+   "stage": "Обкатка",
+   "previousCell": "AI88",
+   "previousMm": 25.346,
+   "currentMm": 24.846,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK88": {
+   "stage": "Шлифование",
+   "previousCell": "AJ88",
+   "previousMm": 24.846,
+   "currentMm": 24.696,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL88": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK88",
+   "previousMm": 24.696,
+   "currentMm": 24.636,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM88": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL88",
+   "previousMm": 24.636,
+   "currentMm": 24.606,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA88": {
+   "stage": "Обкатка",
+   "previousCell": "BZ88",
+   "previousMm": 25.286,
+   "currentMm": 24.786,
+   "value": "0.5",
+   "cell": "BZ88"
+  },
+  "CB88": {
+   "stage": "Шлифование",
+   "previousCell": "CA88",
+   "previousMm": 24.786,
+   "currentMm": 24.666,
+   "value": "0.12",
+   "cell": "CA88"
+  },
+  "CC88": {
+   "stage": "Доводка",
+   "previousCell": "CB88",
+   "previousMm": 24.666,
+   "currentMm": 24.606,
+   "value": "0.06",
+   "cell": "CB88"
+  },
+  "AJ89": {
+   "stage": "Обкатка",
+   "previousCell": "AI89",
+   "previousMm": 25.74,
+   "currentMm": 25.24,
+   "value": "0.5",
+   "cell": "AJ74"
+  },
+  "AK89": {
+   "stage": "Шлифование",
+   "previousCell": "AJ89",
+   "previousMm": 25.24,
+   "currentMm": 25.09,
+   "value": "0.15",
+   "cell": "AK74"
+  },
+  "AL89": {
+   "stage": "Доводка предварительная",
+   "previousCell": "AK89",
+   "previousMm": 25.09,
+   "currentMm": 25.03,
+   "value": "0.06",
+   "cell": "AL74"
+  },
+  "AM89": {
+   "stage": "Доводка окончательная",
+   "previousCell": "AL89",
+   "previousMm": 25.03,
+   "currentMm": 25,
+   "value": "0.03",
+   "cell": "AM74"
+  },
+  "CA89": {
+   "stage": "Обкатка",
+   "previousCell": "BZ89",
+   "previousMm": 25.68,
+   "currentMm": 25.18,
+   "value": "0.5",
+   "cell": "BZ89"
+  },
+  "CB89": {
+   "stage": "Шлифование",
+   "previousCell": "CA89",
+   "previousMm": 25.18,
+   "currentMm": 25.06,
+   "value": "0.12",
+   "cell": "CA89"
+  },
+  "CC89": {
+   "stage": "Доводка",
+   "previousCell": "CB89",
+   "previousMm": 25.06,
+   "currentMm": 25,
+   "value": "0.06",
+   "cell": "CB89"
+  },
+  "CA91": {
+   "stage": "Обкатка",
+   "previousCell": "BZ91",
+   "previousMm": 26.5,
+   "currentMm": 25.7,
+   "value": "0.8",
+   "cell": "BZ91"
+  },
+  "CB91": {
+   "stage": "Шлифование",
+   "previousCell": "CA91",
+   "previousMm": 25.7,
+   "currentMm": 25.5,
+   "value": "0.2",
+   "cell": "CA91"
+  },
+  "CC91": {
+   "stage": "Доводка",
+   "previousCell": "CB91",
+   "previousMm": 25.5,
+   "currentMm": 25.4,
+   "value": "0.1",
+   "cell": "CB91"
+  },
+  "CA92": {
+   "stage": "Обкатка",
+   "previousCell": "BZ92",
+   "previousMm": 27.1,
+   "currentMm": 26.3,
+   "value": "0.8",
+   "cell": "BZ92"
+  },
+  "CB92": {
+   "stage": "Шлифование",
+   "previousCell": "CA92",
+   "previousMm": 26.3,
+   "currentMm": 26.1,
+   "value": "0.2",
+   "cell": "CA92"
+  },
+  "CC92": {
+   "stage": "Доводка",
+   "previousCell": "CB92",
+   "previousMm": 26.1,
+   "currentMm": 26,
+   "value": "0.1",
+   "cell": "CB92"
+  },
+  "CA93": {
+   "stage": "Обкатка",
+   "previousCell": "BZ93",
+   "previousMm": 27.294,
+   "currentMm": 26.494,
+   "value": "0.8",
+   "cell": "BZ93"
+  },
+  "CB93": {
+   "stage": "Шлифование",
+   "previousCell": "CA93",
+   "previousMm": 26.494,
+   "currentMm": 26.294,
+   "value": "0.2",
+   "cell": "CA93"
+  },
+  "CC93": {
+   "stage": "Доводка",
+   "previousCell": "CB93",
+   "previousMm": 26.294,
+   "currentMm": 26.194,
+   "value": "0.1",
+   "cell": "CB93"
+  },
+  "CA94": {
+   "stage": "Обкатка",
+   "previousCell": "BZ94",
+   "previousMm": 28.088,
+   "currentMm": 27.288,
+   "value": "0.8",
+   "cell": "BZ94"
+  },
+  "CB94": {
+   "stage": "Шлифование",
+   "previousCell": "CA94",
+   "previousMm": 27.288,
+   "currentMm": 27.088,
+   "value": "0.2",
+   "cell": "CA94"
+  },
+  "CC94": {
+   "stage": "Доводка",
+   "previousCell": "CB94",
+   "previousMm": 27.088,
+   "currentMm": 26.988,
+   "value": "0.1",
+   "cell": "CB94"
+  },
+  "CA95": {
+   "stage": "Обкатка",
+   "previousCell": "BZ95",
+   "previousMm": 28.881,
+   "currentMm": 28.081,
+   "value": "0.8",
+   "cell": "BZ95"
+  },
+  "CB95": {
+   "stage": "Шлифование",
+   "previousCell": "CA95",
+   "previousMm": 28.081,
+   "currentMm": 27.881,
+   "value": "0.2",
+   "cell": "CA95"
+  },
+  "CC95": {
+   "stage": "Доводка",
+   "previousCell": "CB95",
+   "previousMm": 27.881,
+   "currentMm": 27.781,
+   "value": "0.1",
+   "cell": "CB95"
+  },
+  "CA96": {
+   "stage": "Обкатка",
+   "previousCell": "BZ96",
+   "previousMm": 29.1,
+   "currentMm": 28.3,
+   "value": "0.8",
+   "cell": "BZ96"
+  },
+  "CB96": {
+   "stage": "Шлифование",
+   "previousCell": "CA96",
+   "previousMm": 28.3,
+   "currentMm": 28.1,
+   "value": "0.2",
+   "cell": "CA96"
+  },
+  "CC96": {
+   "stage": "Доводка",
+   "previousCell": "CB96",
+   "previousMm": 28.1,
+   "currentMm": 28,
+   "value": "0.1",
+   "cell": "CB96"
+  },
+  "CA97": {
+   "stage": "Обкатка",
+   "previousCell": "BZ97",
+   "previousMm": 29.675,
+   "currentMm": 28.875,
+   "value": "0.8",
+   "cell": "BZ97"
+  },
+  "CB97": {
+   "stage": "Шлифование",
+   "previousCell": "CA97",
+   "previousMm": 28.875,
+   "currentMm": 28.675,
+   "value": "0.2",
+   "cell": "CA97"
+  },
+  "CC97": {
+   "stage": "Доводка",
+   "previousCell": "CB97",
+   "previousMm": 28.675,
+   "currentMm": 28.575,
+   "value": "0.1",
+   "cell": "CB97"
+  },
+  "CA98": {
+   "stage": "Обкатка",
+   "previousCell": "BZ98",
+   "previousMm": 31.1,
+   "currentMm": 30.3,
+   "value": "0.8",
+   "cell": "BZ98"
+  },
+  "CB98": {
+   "stage": "Шлифование",
+   "previousCell": "CA98",
+   "previousMm": 30.3,
+   "currentMm": 30.1,
+   "value": "0.2",
+   "cell": "CA98"
+  },
+  "CC98": {
+   "stage": "Доводка",
+   "previousCell": "CB98",
+   "previousMm": 30.1,
+   "currentMm": 30,
+   "value": "0.1",
+   "cell": "CB98"
+  },
+  "CA99": {
+   "stage": "Обкатка",
+   "previousCell": "BZ99",
+   "previousMm": 31.262,
+   "currentMm": 30.462,
+   "value": "0.8",
+   "cell": "BZ99"
+  },
+  "CB99": {
+   "stage": "Шлифование",
+   "previousCell": "CA99",
+   "previousMm": 30.462,
+   "currentMm": 30.262,
+   "value": "0.2",
+   "cell": "CA99"
+  },
+  "CC99": {
+   "stage": "Доводка",
+   "previousCell": "CB99",
+   "previousMm": 30.262,
+   "currentMm": 30.162,
+   "value": "0.1",
+   "cell": "CB99"
+  },
+  "CA100": {
+   "stage": "Обкатка",
+   "previousCell": "BZ100",
+   "previousMm": 32.85,
+   "currentMm": 32.05,
+   "value": "0.8",
+   "cell": "BZ100"
+  },
+  "CB100": {
+   "stage": "Шлифование",
+   "previousCell": "CA100",
+   "previousMm": 32.05,
+   "currentMm": 31.85,
+   "value": "0.2",
+   "cell": "CA100"
+  },
+  "CC100": {
+   "stage": "Доводка",
+   "previousCell": "CB100",
+   "previousMm": 31.85,
+   "currentMm": 31.75,
+   "value": "0.1",
+   "cell": "CB100"
+  },
+  "CA101": {
+   "stage": "Обкатка",
+   "previousCell": "BZ101",
+   "previousMm": 33.1,
+   "currentMm": 32.3,
+   "value": "0.8",
+   "cell": "BZ101"
+  },
+  "CB101": {
+   "stage": "Шлифование",
+   "previousCell": "CA101",
+   "previousMm": 32.3,
+   "currentMm": 32.1,
+   "value": "0.2",
+   "cell": "CA101"
+  },
+  "CC101": {
+   "stage": "Доводка",
+   "previousCell": "CB101",
+   "previousMm": 32.1,
+   "currentMm": 32,
+   "value": "0.1",
+   "cell": "CB101"
+  }
+ },
+ "formingMachines": [
+  {
+   "group": "1-я группа",
+   "lower": 3000,
+   "upper": 7500,
+   "grades": [
+    "G10",
+    "G100",
+    "G16",
+    "G20",
+    "G200",
+    "G24",
+    "G28",
+    "G40",
+    "G5",
+    "G60"
+   ],
+   "name": "PAC 10",
+   "cell": "B32"
+  },
+  {
+   "group": "2-я группа",
+   "lower": 7541,
+   "upper": 12000,
+   "grades": [
+    "G10",
+    "G100",
+    "G16",
+    "G20",
+    "G200",
+    "G24",
+    "G28",
+    "G40",
+    "G5",
+    "G60"
+   ],
+   "name": "AO 721",
+   "cell": "B37"
+  },
+  {
+   "group": "3-я группа",
+   "lower": 12303,
+   "upper": 13000,
+   "grades": [
+    "G10",
+    "G100",
+    "G16",
+    "G20",
+    "G200",
+    "G24",
+    "G28",
+    "G40",
+    "G60"
+   ],
+   "name": "AO 721",
+   "cell": "B41"
+  },
+  {
+   "group": "4-я группа",
+   "lower": 13000,
+   "upper": 18000,
+   "grades": [
+    "G10",
+    "G100",
+    "G16",
+    "G20",
+    "G200",
+    "G24",
+    "G28",
+    "G40",
+    "G60"
+   ],
+   "name": "Z-18",
+   "cell": "B45"
+  },
+  {
+   "group": "5-я группа",
+   "lower": 18000,
+   "upper": 25000,
+   "grades": [
+    "G10",
+    "G100",
+    "G16",
+    "G20",
+    "G200",
+    "G24",
+    "G28",
+    "G40",
+    "G60"
+   ],
+   "name": "СК-40",
+   "cell": "B49"
+  },
+  {
+   "group": "6-я группа",
+   "lower": 25400,
+   "upper": 32000,
+   "grades": [
+    "G100",
+    "G20",
+    "G200",
+    "G24",
+    "G28",
+    "G40",
+    "G60"
+   ],
+   "name": "СК-40",
+   "cell": "B53"
+  }
+ ]
+}

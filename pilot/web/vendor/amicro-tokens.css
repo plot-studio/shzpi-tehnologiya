@@ -1,0 +1,43 @@
+:root {
+  --background: #f8f9fa;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #09090b;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f1f4;
+  --secondary-foreground: #18181b;
+  --muted: #e4e6ec;
+  --muted-foreground: #64748b;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: rgba(0, 0, 0, 0.15);
+}
+
+.dark, :root.dark {
+  --background: #08080a;
+  --foreground: #ededed;
+  --card: #0d0d0f;
+  --card-foreground: #ededed;
+  --popover: #121214;
+  --popover-foreground: #ededed;
+  --primary: #ffffff;
+  --primary-foreground: #08080a;
+  --secondary: #141417;
+  --secondary-foreground: #ededed;
+  --muted: #1c1c20;
+  --muted-foreground: #8e8e96;
+  --accent: #222227;
+  --accent-foreground: #fafafa;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fafafa;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(255, 255, 255, 0.2);
+}
