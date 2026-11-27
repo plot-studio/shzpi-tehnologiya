@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, BookOpen, ClipboardCheck, FileSpreadsheet, Files,
-  Home, Layers, ListTree, PanelLeft, PencilRuler, Plus, Ruler, Settings2, SlidersHorizontal,
+  Home, Layers, ListTree, PanelLeft, Plus, Ruler, Settings2, SlidersHorizontal,
 } from 'lucide-react';
 import { DrawingReference, formatNominal, formatValue, SourceLinks, SourceReference, variantTitle } from './workbench-data';
 import { workingDiameter } from './operation-parameters';
 
 import steelBall from './steel-ball.png';
+import plantLogo from './shzpi-logo.png';
 
 function BallIcon({ size = 15 }) {
   return <img className="cad-ball-icon" src={steelBall} alt="" width={size} height={size}/>;
@@ -36,20 +37,20 @@ export function CadMenu({ pages, active, workplace, grist, documents }) {
   }
   const file = pages.filter(page => page.menu).map(page => [page.label, page.href]);
   if (grist) file.push(['База Grist', grist]);
-  if (documents) file.push(['Комплект технологии (PDF)', '#pdf?page=1'], ['Скачать расчётную книгу (Excel)', documents.xlsx]);
+  if (documents && file.length) file.push(['Комплект технологии (PDF)', '#pdf?page=1'], ['Скачать расчётную книгу (Excel)', documents.xlsx]);
   function jump(event) {
     event.currentTarget.closest('details')?.removeAttribute('open');
   }
   return <header className="cad-header">
     <div className="cad-menu">
-      <span className="cad-mark"><PencilRuler size={15}/></span>
-      <details name="cad-menu" onBlur={e => {
+      <img className="cad-logo" src={plantLogo} alt="ШЗПИ" height="28"/>
+      {file.length > 0 && <details name="cad-menu" onBlur={e => {
         if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
       }} onKeyDown={e => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary').focus(); } }}>
         <summary>Файл</summary><div className="cad-pop">{file.map(([label, href]) => <a key={label} href={href} onClick={jump}
           download={href === documents?.xlsx || undefined} target={href === grist ? '_blank' : undefined} rel="noreferrer">{label}</a>)}</div>
-      </details>
-      <span className="cad-appname"><strong>ОАО «Шумихинский завод подшипниковых иглороликов»</strong> · АРМ технолога</span>
+      </details>}
+      <span className="cad-appname"><strong>ОАО «Шумихинский завод подшипниковых иглороликов»</strong></span>
     </div>
     <nav className="cad-doc-tabs" aria-label="Рабочие вкладки"><a href={workplace} aria-current={active === 'work' ? 'page' : undefined}><Home size={14}/>Технология изготовления шариков</a>
       {tabs.map(tab => <span className="cad-open-tab" key={tab.href}>

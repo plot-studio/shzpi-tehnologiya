@@ -2,8 +2,8 @@
    Файл подключается последним и переопределяет серую стоковую гамму. */
 @media screen {
   :root {
-    --shzpi-navy: #0a2b55; --shzpi-blue: #073a78; --shzpi-bright: #0759a6;
-    --shzpi-tint: #e1ebf7; --shzpi-tint-strong: #c7daf0;
+    --shzpi-navy: #2a3f58; --shzpi-blue: #3b5878; --shzpi-bright: #4a7099;
+    --shzpi-tint: #e8eef5; --shzpi-tint-strong: #d3deea;
     --shzpi-steel-1: #f3f5f8; --shzpi-steel-2: #e4e8ee; --shzpi-steel-3: #cdd4dd; --shzpi-steel-4: #9aa5b3;
     --primary: var(--shzpi-blue); --focus-line: var(--shzpi-bright); --accent: var(--shzpi-tint);
     --background: var(--shzpi-steel-3); --secondary: var(--shzpi-steel-1); --border: #c2cad4;
@@ -12,20 +12,20 @@
   .engineering-shell :is(button, input, select, summary, a):focus-visible { outline-color: var(--shzpi-bright); }
 
   /* Шапка: фирменная синяя полоса с названием завода */
-  .cad-menu { height: 34px; padding: 0 10px; gap: 4px; background: var(--shzpi-navy); border-bottom: 0; color: #fff; }
-  .cad-mark { width: 24px; height: 24px; background: #fff; color: var(--shzpi-blue); border-radius: 3px; margin-right: 8px; }
+  .cad-menu { height: 48px; padding: 0 12px; gap: 4px; background: var(--shzpi-navy); border-bottom: 0; color: #fff; }
+  .cad-logo { height: 38px; width: auto; margin-right: 6px; }
   .cad-menu summary { color: #e7eef8; font-size: 13px; padding: 6px 10px; cursor: pointer; }
   .cad-menu summary:hover, .cad-menu details[open] summary { background: var(--shzpi-bright); color: #fff; }
   .cad-pop { width: 250px; color: #1c2733; border-color: var(--shzpi-steel-4); }
   .cad-pop a:hover { background: var(--shzpi-tint); }
-  .cad-appname { margin: 0 auto 0 14px; font-size: 13px; color: #c9d8ec; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cad-appname { margin: 0 auto 0 10px; font-size: 13.5px; color: #c9d8ec; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cad-appname strong { color: #fff; font-weight: 600; letter-spacing: .1px; }
   .cad-doc-tabs { height: 30px; background: var(--shzpi-blue); }
   .cad-doc-tabs a { color: #d5e2f3; border-right-color: #ffffff2e; font-size: 12.5px; }
   .cad-doc-tabs a[aria-current="page"] { background: var(--shzpi-steel-1); color: var(--shzpi-navy); font-weight: 600; }
   .cad-open-tab button { color: #d5e2f3; }
   .cad-open-tab button:hover { background: var(--shzpi-bright); color: #fff; }
-  .cad-frame, .engineering-shell main.cad-secondary { height: calc(100dvh - 64px); }
+  .cad-frame, .engineering-shell main.cad-secondary { height: calc(100dvh - 78px); }
 
   /* Лента */
   .cad-ribbon { min-height: 100px; background: var(--shzpi-steel-1); border-bottom-color: var(--shzpi-steel-4); }
