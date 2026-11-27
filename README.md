@@ -9,7 +9,7 @@
 
 1. `node tools/fake-grist.mjs "<Проект по шарикам>\pilot\catalog-data.json"` — локальная замена Grist с полным каталогом.
 2. В `<Проект по шарикам>\pilot\web`: `npx vite preview` — оригинальный сервер программы.
-3. `.	oolsuild-site.ps1` — собирает `site\` (847 исполнений).
+3. `.	oolsbuild-site.ps1` — собирает `site` (847 исполнений).
 4. Публикация: `git subtree push --prefix site origin gh-pages`.
 
 ## Где что лежит
