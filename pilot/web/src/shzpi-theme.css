@@ -127,14 +127,19 @@
   .engineering-shell .source-links a, a.workbook-source-action, .source-ref a.workbook-source-action { border-color: var(--shzpi-steel-3); background: #fff; color: var(--shzpi-blue); border-radius: 0; }
   .engineering-shell .source-links a:hover { background: var(--shzpi-tint); }
 
-  /* Лента в одну строку на всю ширину: слева разделы и операция, справа первоисточники */
-  .cad-ribbon { min-height: 0; align-items: center; padding: 5px 10px; gap: 0; }
-  .cad-group { flex-direction: row; align-items: center; min-width: 0; padding: 0 10px; border-right: 1px solid var(--shzpi-steel-3); }
-  .cad-group:first-child { padding-left: 0; }
-  .cad-group > div { flex-direction: row; align-items: center; gap: 2px; padding: 0; }
-  .cad-group.cad-group-end { margin-left: auto; border-right: 0; border-left: 1px solid var(--shzpi-steel-3); padding-right: 0; }
-  .cad-frame .cad-ribbon button, .cad-group a { min-height: 30px; padding: 4px 10px; font-size: 13px; white-space: nowrap; }
-  .cad-frame .cad-ribbon button.cad-add-ball { margin: 0; }
+  /* Лента: подписанные группы крупных кнопок (значок над подписью), группы делят всю ширину экрана */
+  .cad-ribbon { min-height: 0; align-items: stretch; padding: 0; gap: 0; overflow-x: auto; }
+  .cad-group { flex: 1 1 auto; flex-direction: column; justify-content: space-between; min-width: 0; padding: 0; border-right: 1px solid var(--shzpi-steel-3); }
+  .cad-group:last-child { border-right: 0; }
+  .cad-group > div { flex-direction: row; align-items: stretch; justify-content: center; gap: 2px; padding: 6px 12px 4px; }
+  .cad-group > small { display: block; padding: 2px 10px; text-align: center; font-size: 11px; color: #5b6673; background: var(--shzpi-steel-2);
+    border-top: 1px solid var(--shzpi-steel-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cad-frame .cad-ribbon button, .cad-group a { flex-direction: column; justify-content: center; gap: 5px; width: 92px; min-height: 58px; padding: 6px 4px;
+    font-size: 12.5px; line-height: 1.2; text-align: center; white-space: normal; }
+  .cad-frame .cad-ribbon :is(button, a) svg { width: 22px; height: 22px; flex: none; stroke-width: 1.6; color: var(--shzpi-blue); }
+  .cad-frame .cad-ribbon button[aria-pressed=true] svg, .cad-frame .cad-ribbon button.cad-add-ball svg { color: #fff; }
+  .cad-frame .cad-ribbon button:disabled svg, .cad-group a[aria-disabled=true] svg { color: #9aa5b3; }
+  .cad-frame .cad-ribbon button.cad-add-ball { width: 108px; margin: 0; }
   .cad-frame, .engineering-shell main.cad-secondary { height: calc(100dvh - 78px); }
 
   /* Спокойные начертания: без тяжёлого жирного */
@@ -172,6 +177,13 @@
   /* Шапка: слева эмблема завода, справа его название мелкой подписью */
   .cad-appname { margin: 0 0 0 auto; font-size: 12.5px; }
   .cad-appname strong { font-size: 12.5px; font-weight: 500; color: #d3deeb; letter-spacing: .2px; }
+
+  /* Вкладка с крестиком — одна плашка: крестик внутри, а не рядом */
+  .cad-open-tab { border-right: 1px solid #b9c1cc; }
+  .cad-doc-tabs .cad-open-tab a { border-right: 0; padding-right: 4px; }
+  .cad-open-tab:has(a[aria-current="page"]) { background: #fff; box-shadow: inset 0 2px var(--shzpi-blue); }
+  .cad-doc-tabs .cad-open-tab a[aria-current="page"] { background: transparent; box-shadow: none; }
+  .cad-open-tab button { padding: 0 9px; font-size: 15px; cursor: pointer; }
 
   @media (max-width: 780px) {
     .cad-main { grid-template-columns: clamp(170px,26vw,220px) minmax(0,1fr); }

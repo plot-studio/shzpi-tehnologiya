@@ -76,7 +76,7 @@ function Cmd({ icon: Icon, children, ...props }) {
 }
 
 function Group({ title, end, children }) {
-  return <div className={'cad-group' + (end ? ' cad-group-end' : '')} role="group" aria-label={title}><div>{children}</div></div>;
+  return <div className="cad-group" role="group" aria-label={title}><div>{children}</div><small aria-hidden="true">{title}</small></div>;
 }
 
 export function cadRows(route) {
@@ -188,7 +188,7 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
         <button type="button" className="cad-add-ball" onClick={() => setAdding(true)}><Plus size={15} aria-hidden="true"/>Добавить шарик</button>
       </Group>
       <Group title="Разделы">{views.map(sectionCommand)}</Group>
-      <Group title="Операция">
+      <Group title={row ? 'Операция ' + row.code + ' · ' + row.name : 'Операция'}>
         {operationViews.map(sectionCommand)}
         <Cmd icon={ArrowLeft} disabled={index < 1} onClick={() => onRow(rows[index-1])}>Предыдущая</Cmd>
         <Cmd icon={ArrowRight} disabled={index + 1 >= rows.length} onClick={() => onRow(rows[index+1])}>Следующая</Cmd>
