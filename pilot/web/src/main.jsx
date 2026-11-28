@@ -132,7 +132,11 @@ function VariantWorkbench({ selected, defaultVariant, catalog, view, onViewChang
 
   function changeSection(sectionId) {
     setJumpOrigin(null);
-    if (['product', 'package'].includes(sectionId)) onViewChange({ section: sectionId, row: null, step: null });
+    if (['product', 'package', 'route'].includes(sectionId)) onViewChange({ section: sectionId, row: null, step: null });
+    else if (sectionId === 'operation') {
+      const first = row ?? rows.find(item => item.op);
+      onViewChange({ section: 'route', row: first?.op ? null : first?.code ?? null, step: first?.op?.step ?? null });
+    }
     else if (['setup', 'control'].includes(sectionId) && !row?.op) {
       // Наладка и контроль относятся к операции: без выбора открываем первую операцию с параметрами.
       const first = rows.find(item => item.op);
@@ -226,9 +230,9 @@ function VariantWorkbench({ selected, defaultVariant, catalog, view, onViewChang
         {showProduct && <VariantDocuments key={selected.id} route={route} workbook={catalog.documents.xlsx}/>}
         {showProduct && <details className="cad-common"><summary>Объёмный вид и размерная схема</summary>
           <EngineeringView variant={selected} route={route}/></details>}
-        {['sizes', 'route'].includes(section) && <CadRouteTable route={route} variant={selected} rows={rows} row={row} onRow={changeRow} sizes={section === 'sizes'}/>}
+        {(section === 'sizes' || (section === 'route' && !row)) && <CadRouteTable route={route} variant={selected} rows={rows} row={row} onRow={changeRow} sizes={section === 'sizes'}/>}
         {row && !row.op && ['route','setup','control'].includes(section) && <CommonOperation row={row} variant={route.variant} section={section}/>}
-        {!row && rows.length > 0 && ['route','setup','control'].includes(section) &&
+        {!row && rows.length > 0 && ['setup','control'].includes(section) &&
           <p className="cad-common">Выберите операцию в дереве маршрута.</p>}
         {!['package','product','sizes'].includes(section) && (row?.op || section === 'documents' || !rows.length) && <OperationWorkspace
             route={route}
@@ -351,7 +355,7 @@ function App() {
               {id:'archive', menu:true, href:archiveQuery !== null ? '#archive' + archiveQuery : '#archive', label:'Архив', icon:Archive},
               {id:'import', menu:true, href:showImport ? '#import' + importQuery : '#import', label:'Сверка импорта', icon:FileSearch}]),
             ...(pdfPage ? [{id:'pdf', href:'#pdf?page=' + pdfPage, label:'Комплект технологии · с. ' + pdfPage, icon:FileText}] : []),
-            ...(excelQuery !== null ? [{id:'excel', href:'#excel?' + excelQuery, label:'Расчётная книга · ячейка', icon:FileSpreadsheet}] : []),
+            ...(excelQuery !== null ? [{id:'excel', href:'#excel?' + excelQuery, label:'Расчётная книга', icon:FileSpreadsheet}] : []),
           ]}/>
         <main className={otherPage ? 'cad-secondary' : ''}>
           {excelQuery !== null && excelBack && <a className="button" href={excelBack}>К архивным формам</a>}

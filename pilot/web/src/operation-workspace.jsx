@@ -8,7 +8,7 @@ import {
 } from './workbench-data';
 
 const sections = [
-  { id: 'route', label: 'Маршрут', icon: ListOrdered },
+  { id: 'route', label: 'Параметры операции', icon: ListOrdered },
   { id: 'setup', label: 'Наладка', icon: SlidersHorizontal },
   { id: 'control', label: 'Контроль', icon: ClipboardCheck },
   { id: 'documents', label: 'Печатные формы', icon: FileText },
@@ -132,7 +132,7 @@ function DraftForm({ mode, operation, routeRow, draft, onChange, onSave, isDirty
         <legend>{mode === 'setup' ? 'Черновик наладки' : 'Черновик контроля'}</legend>
         <p className="small">
           {mode === 'setup'
-            ? 'Сохранённые поля попадут в черновик инструкции. Размеры и маршрут рассчитываются отдельно. Для оценки партии откройте «Нормы расчёта партии».'
+            ? 'Сохранённые поля попадут в черновик сводной технологической инструкции.'
             : 'Сохранённые прибор и метод попадут в черновик листа контроля. Требования из источников остаются в таблице.'}
         </p>
         <ApplicabilityEditor rows={mode === 'setup' ? operation.settings : operation.checks} fields={fields}
@@ -148,15 +148,6 @@ function DraftForm({ mode, operation, routeRow, draft, onChange, onSave, isDirty
             <summary><span>Нормативные диапазоны условий цеха</span><ChevronDown size={16} aria-hidden="true" /></summary>
             <p className="small">Заполните границы, указанные в документе. Для точного значения укажите одинаковые границы.</p>
             <DraftFields fields={conditionFields} draft={draft} onChange={onChange} />
-          </details>
-        )}
-        {mode === 'setup' && (
-          <details className="norm-fields">
-            <summary><span>Нормы расчёта партии</span><ChevronDown size={16} aria-hidden="true" /></summary>
-            <p className="small">Время наладки вводят, когда норматив выделяет его отдельно. Для неполной загрузки укажите предусмотренное нормой время. Для привязки к станку укажите его обозначение из норматива.</p>
-            <DraftFields fields={normFields} draft={draft} onChange={onChange} />
-            {draft.machine && !draft.applicability?.[applicabilityFieldKey('machine')] && <button className="text-button" type="button"
-              onClick={() => onChange('normMachine', draft.machine)}>Подставить оборудование этапа · {draft.machine}</button>}
           </details>
         )}
         <div className="form-actions">
@@ -336,9 +327,9 @@ function OperationDocuments({ variant, route, operation }) {
   ];
   return <details className="operation-sources document-buttons" open>
     <summary id="operation-sources-summary"><strong>Регламентирующие документы</strong><ChevronDown size={16} /></summary>
-    <ul>{entries.map(([name, link]) => <li key={name}>{link?.url
-      ? <a href={link.url} target="_blank" rel="noreferrer"><strong>{name}</strong><span>{link.label}</span></a>
-      : <span><strong>{name}</strong> · документ не привязан</span>}</li>)}</ul>
+    <ul>{entries.filter(([, link]) => link?.url).map(([name, link]) => <li key={name}>
+      <a href={link.url} target="_blank" rel="noreferrer"><span>{name}</span><span>{link.label}</span></a></li>)}</ul>
+    {entries.some(([, link]) => !link?.url) && <p className="small document-missing">В комплекте нет: {entries.filter(([, link]) => !link?.url).map(([name]) => name.toLowerCase()).join(', ')}.</p>}
   </details>;
 }
 
@@ -387,8 +378,6 @@ function RouteSection({ route, variant, operation, operations, batchMass, onBatc
           {operation.sketchIssue && <p className="small">Сверить с картой эскизов · {operation.sketchIssue.card} мм (<SourceReference cell={`PDF, с. ${operation.sketchIssue.page}`} />)</p>}
         </div>
       ) : <p className="empty-state">Маршрут этого типоразмера требует сверки с заводскими картами.</p>}
-      {operations.length > 0 && <BatchEstimate key={variant.id} variantId={variant.id} operations={operations}
-        mass={batchMass} onMassChange={onBatchMassChange} onJump={onJump} />}
     </>
   );
 }

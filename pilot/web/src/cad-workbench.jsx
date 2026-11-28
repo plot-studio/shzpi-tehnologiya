@@ -17,7 +17,7 @@ const views = [
   ['route', 'Маршрут', ListTree], ['sizes', 'Размеры по операциям', Ruler],
   ['documents', 'Печатные формы', Files],
 ];
-const operationViews = [['setup', 'Наладка', SlidersHorizontal], ['control', 'Контроль', ClipboardCheck]];
+const operationViews = [['operation', 'Параметры', Settings2], ['setup', 'Наладка', SlidersHorizontal], ['control', 'Контроль', ClipboardCheck]];
 const openBallsKey = 'shzpi-open-balls';
 
 export function CadMenu({ pages, active, workplace, grist, documents }) {
@@ -75,8 +75,8 @@ function Cmd({ icon: Icon, children, ...props }) {
   return <button type="button" {...props}><Icon size={15} aria-hidden="true"/>{children}</button>;
 }
 
-function Group({ title, columns, children }) {
-  return <div className="cad-group"><div className={columns ? 'cad-columns' : undefined}>{children}</div><small>{title}</small></div>;
+function Group({ title, end, children }) {
+  return <div className={'cad-group' + (end ? ' cad-group-end' : '')} role="group" aria-label={title}><div>{children}</div></div>;
 }
 
 export function cadRows(route) {
@@ -178,7 +178,7 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
   const matched = rows.filter(r => (r.code + ' ' + r.name).toLocaleLowerCase('ru').replaceAll('ё','е')
     .includes(filter.trim().toLocaleLowerCase('ru').replaceAll('ё','е')));
   const isFactory = Boolean(route?.route.length);
-  const shown = section === 'product' ? 'package' : section;
+  const shown = section === 'product' ? 'package' : section === 'route' && row ? 'operation' : section;
   function sectionCommand([id, label, icon]) {
     return <Cmd key={id} icon={icon} aria-pressed={shown === id} onClick={() => onSection(id)}>{label}</Cmd>;
   }
@@ -188,17 +188,17 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
         <button type="button" className="cad-add-ball" onClick={() => setAdding(true)}><Plus size={15} aria-hidden="true"/>Добавить шарик</button>
       </Group>
       <Group title="Разделы">{views.map(sectionCommand)}</Group>
-      <Group title={row ? 'Операция ' + row.code + ' · ' + row.name : 'Операция'} columns>
+      <Group title="Операция">
         {operationViews.map(sectionCommand)}
         <Cmd icon={ArrowLeft} disabled={index < 1} onClick={() => onRow(rows[index-1])}>Предыдущая</Cmd>
         <Cmd icon={ArrowRight} disabled={index + 1 >= rows.length} onClick={() => onRow(rows[index+1])}>Следующая</Cmd>
       </Group>
-      <Group title="Первоисточники">
+      <Group title="Первоисточники" end>
         <a href={documents?.pdf ? '#pdf?page=1' : undefined} aria-disabled={!documents?.pdf}><BookOpen size={15}/>Комплект технологии</a>
         <a href={route?.sketchUrl || undefined} aria-disabled={!route?.sketchUrl} target="_blank" rel="noreferrer"><Layers size={15}/>Карта эскизов</a>
         {row?.op?.sourceCell
           ? <a href={'#excel?cell=' + row.op.sourceCell}><FileSpreadsheet size={15}/>Расчётная книга</a>
-          : <a href={documents?.xlsx} download><FileSpreadsheet size={15}/>Расчётная книга</a>}
+          : <a href="#excel?"><FileSpreadsheet size={15}/>Расчётная книга</a>}
       </Group>
     </div>
     <div className={'cad-main' + (collapsed ? ' cad-collapsed' : '')}>

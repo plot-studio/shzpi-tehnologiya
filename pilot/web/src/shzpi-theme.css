@@ -127,6 +127,52 @@
   .engineering-shell .source-links a, a.workbook-source-action, .source-ref a.workbook-source-action { border-color: var(--shzpi-steel-3); background: #fff; color: var(--shzpi-blue); border-radius: 0; }
   .engineering-shell .source-links a:hover { background: var(--shzpi-tint); }
 
+  /* Лента в одну строку на всю ширину: слева разделы и операция, справа первоисточники */
+  .cad-ribbon { min-height: 0; align-items: center; padding: 5px 10px; gap: 0; }
+  .cad-group { flex-direction: row; align-items: center; min-width: 0; padding: 0 10px; border-right: 1px solid var(--shzpi-steel-3); }
+  .cad-group:first-child { padding-left: 0; }
+  .cad-group > div { flex-direction: row; align-items: center; gap: 2px; padding: 0; }
+  .cad-group.cad-group-end { margin-left: auto; border-right: 0; border-left: 1px solid var(--shzpi-steel-3); padding-right: 0; }
+  .cad-frame .cad-ribbon button, .cad-group a { min-height: 30px; padding: 4px 10px; font-size: 13px; white-space: nowrap; }
+  .cad-frame .cad-ribbon button.cad-add-ball { margin: 0; }
+  .cad-frame, .engineering-shell main.cad-secondary { height: calc(100dvh - 78px); }
+
+  /* Спокойные начертания: без тяжёлого жирного */
+  .engineering-shell .operation-title h3 { font-size: 17px; font-weight: 600; color: var(--shzpi-navy); }
+  .engineering-shell .cad-sheet :is(h2, h3, h4, h5, summary strong, dt) { font-weight: 600; }
+  .engineering-shell .cad-sheet .data-table th { font-weight: 500; }
+  .engineering-shell .document-buttons ul { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
+  .engineering-shell .document-buttons li > a { display: grid; gap: 1px; padding: 7px 10px; background: #fff; border: 1px solid var(--shzpi-steel-3); text-decoration: none; }
+  .engineering-shell .document-buttons li > a:hover { background: var(--shzpi-tint); border-color: var(--shzpi-blue); }
+  .engineering-shell .document-buttons a span:first-child { font-size: 12px; color: #5b6673; }
+  .engineering-shell .document-buttons a span:last-child { font-size: 13px; font-weight: 500; color: var(--shzpi-blue); }
+  .document-missing { margin: 0 8px 8px; color: #5b6673; }
+
+  /* Единый вид ссылок на источник: книга и комплект */
+  .engineering-shell a.source-link { display: inline-flex; align-items: center; gap: 4px; color: var(--shzpi-bright); text-decoration: none; white-space: nowrap; }
+  .engineering-shell a.source-link:hover { text-decoration: underline; }
+
+  /* Расчётная книга таблицей */
+  .excel-source { display: flex; flex-direction: column; height: 100%; }
+  .excel-source .page-title { padding: 10px 15px; }
+  .excel-source .page-title h1 { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; color: var(--shzpi-navy); }
+  .workbook-found { margin-top: 4px; font-size: 13px; }
+  .workbook-found strong { background: #ffe9a8; padding: 1px 5px; font-weight: 600; }
+  .workbook-box { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--shzpi-steel-4); }
+  .workbook-table { border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .workbook-table :is(th, td) { padding: 4px 9px; border-right: 1px solid var(--shzpi-steel-2); border-bottom: 1px solid var(--shzpi-steel-2); text-align: right; white-space: nowrap; }
+  .workbook-table thead th { position: sticky; top: 0; z-index: 2; max-width: 120px; white-space: normal; vertical-align: bottom; text-align: left;
+    background: var(--shzpi-steel-2); font-weight: 500; font-size: 11.5px; line-height: 1.25; }
+  .workbook-table thead th small { display: block; margin-top: 2px; color: #7a8592; font-size: 10.5px; }
+  .workbook-table tbody th, .workbook-table thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--shzpi-steel-1); font-weight: 600; text-align: right; }
+  .workbook-table thead th:first-child { z-index: 3; background: var(--shzpi-steel-2); }
+  .workbook-table tr[data-hit] :is(td, th), .workbook-table thead th[data-hit] { background: var(--shzpi-tint); }
+  .workbook-table td[data-target] { background: #ffe08a !important; outline: 2px solid #c98a00; outline-offset: -2px; font-weight: 700; color: #1c2733; }
+
+  /* Шапка: слева эмблема завода, справа его название мелкой подписью */
+  .cad-appname { margin: 0 0 0 auto; font-size: 12.5px; }
+  .cad-appname strong { font-size: 12.5px; font-weight: 500; color: #d3deeb; letter-spacing: .2px; }
+
   @media (max-width: 780px) {
     .cad-main { grid-template-columns: clamp(170px,26vw,220px) minmax(0,1fr); }
     .cad-appname { display: block; }

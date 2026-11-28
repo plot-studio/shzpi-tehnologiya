@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, FileSpreadsheet } from 'lucide-react';
+import { ArrowUpRight, FileSpreadsheet, FileText } from 'lucide-react';
 import { applicabilityFieldKey } from './draft-fields';
 import { operationParameters, parameterKey } from './operation-parameters';
 
@@ -39,13 +39,11 @@ export function SourceReference({ cell, archivedSources = [] }) {
     const params = new URLSearchParams({ cell: address });
     const archived = archivedSources.find(({ type }) => type === 'xlsx');
     if (archived) params.set('workbook', archived.sha256);
-    return <a className="workbook-source-action" href={`#excel?${params}`} title="Посмотреть значение в расчётной книге">
-      <FileSpreadsheet size={15} aria-hidden="true" />Открыть источник
-    </a>;
+    return <a className="source-link" href={`#excel?${params}`} title="Показать ячейку в расчётной книге"><FileSpreadsheet size={13} aria-hidden="true" />Книга, {address}</a>;
   }
   if (page) {
     const pdf = archivedSources.find(({ type, role }) => type === 'pdf' && role !== 'drawing')?.url ?? pdfDocument;
-    return <a href={`${pdf}#page=${page}`} target="_blank" rel="noreferrer" title="Открыть страницу PDF">{cell}</a>;
+    return <a className="source-link" href={`${pdf}#page=${page}`} target="_blank" rel="noreferrer" title="Открыть страницу комплекта технологии"><FileText size={13} aria-hidden="true" />Комплект, с. {page}</a>;
   }
   return cell;
 }

@@ -68,6 +68,10 @@ export function installStaticApi() {
       const data = /^\d+$/.test(url.searchParams.get('id') ?? '') && await variant(url.searchParams.get('id'));
       return data ? json(data) : json({ error: 'Типоразмер не найден.' }, 404);
     }
+    if (path === '/api/source-table') {
+      cells ??= await file('cells.json').then((response) => response.ok ? response.json() : {});
+      return json({ cells, workbookUrl: './source/calculation.xlsx' });
+    }
     if (path === '/api/source-cell') {
       cells ??= await file('cells.json').then((response) => response.ok ? response.json() : {});
       const cell = cells[url.searchParams.get('cell')];
