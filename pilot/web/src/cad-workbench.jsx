@@ -18,7 +18,6 @@ const views = [
   ['documents', 'Печатные формы', Files],
 ];
 const operationViews = [['operation', 'Параметры', Settings2], ['setup', 'Наладка', SlidersHorizontal], ['control', 'Контроль', ClipboardCheck]];
-const openBallsKey = 'shzpi-open-balls';
 
 export function CadMenu({ pages, active, workplace, grist, documents }) {
   const [tabs, setTabs] = useState([]);
@@ -146,17 +145,14 @@ function AddBallDialog({ variants, opened, onAdd, onClose }) {
 export function CadFrame({ variant, variants, route, rows, row, section, properties, documents, children, onSection, onRow, onSelect, status }) {
   const [collapsed, setCollapsed] = useState(false);
   const [adding, setAdding] = useState(false);
-  // Дерево можно очистить полностью: тогда рабочая область пуста до добавления шарика.
-  const [cleared, setCleared] = useState(() => { try { return localStorage.getItem(openBallsKey + '-empty') === '1'; } catch { return false; } });
-  useEffect(() => { try { localStorage.setItem(openBallsKey + '-empty', cleared ? '1' : '0'); } catch { /* не критично */ } }, [cleared]);
+  // Программа всегда открывается с пустым деревом; рабочая область пуста до добавления шарика.
+  const [cleared, setCleared] = useState(true);
   const [filter, setFilter] = useState('');
   const [filterVariant, setFilterVariant] = useState(variant.key);
   if (filterVariant !== variant.key) { setFilterVariant(variant.key); setFilter(''); }
   // Дерево документа хранит несколько открытых шариков. Подбор в ленте меняет активный шарик,
   // «Добавить шарик» открывает ещё один рядом.
-  const [openKeys, setOpenKeys] = useState(() => {
-    try { return JSON.parse(localStorage.getItem(openBallsKey) || '[]'); } catch { return []; }
-  });
+  const [openKeys, setOpenKeys] = useState([]);
   const previousKey = useRef(variant.key);
   useEffect(() => {
     const before = previousKey.current;
@@ -164,9 +160,7 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
     setOpenKeys(old => old.includes(variant.key) ? old
       : old.includes(before) ? old.map(key => key === before ? variant.key : key) : [...old, variant.key]);
   }, [variant.key]);
-  useEffect(() => {
-    try { localStorage.setItem(openBallsKey, JSON.stringify(openKeys)); } catch { /* Список открытых шариков живёт до закрытия вкладки. */ }
-  }, [openKeys]);
+
   const balls = cleared ? [] : (openKeys.includes(variant.key) ? openKeys : [...openKeys, variant.key])
     .map(key => variants.find(item => item.key === key)).filter(item => item && item.available !== false || item?.key === variant.key);
   function addBall(next) {

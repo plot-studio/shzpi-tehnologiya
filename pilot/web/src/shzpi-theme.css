@@ -212,7 +212,8 @@
   .cad-empty :is(.cad-properties, .variant-disclosure, .cad-filter, .workbench-status), .cad-empty .cad-side-title:not(:first-child) { display: none; }
   .cad-tree-empty { margin: 0; padding: 12px 10px; color: #5b6673; font-size: 12.5px; }
   .cad-blank { height: 100%; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; color: #26323f; }
-  .cad-blank img { border-radius: 50%; opacity: .9; }
+  /* У картинки шарика светлое поле вокруг: обрезаем по самому шарику, чтобы не было кольца */
+  .cad-blank img { width: 96px; height: 96px; clip-path: circle(36%); margin: -14px 0; }
   .cad-blank h2 { margin: 4px 0 0; font-size: 20px; font-weight: 600; color: var(--shzpi-navy); }
   .cad-blank p { margin: 0; max-width: 430px; font-size: 13.5px; color: #46515e; }
   .cad-blank .button { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 8px 18px; }
