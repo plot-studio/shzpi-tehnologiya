@@ -185,6 +185,17 @@
   .cad-doc-tabs .cad-open-tab a[aria-current="page"] { background: transparent; box-shadow: none; }
   .cad-open-tab button { padding: 0 9px; font-size: 15px; cursor: pointer; }
 
+  /* Карточки документов операции одной высоты */
+  .engineering-shell .document-buttons ul { grid-auto-rows: 1fr; }
+  .engineering-shell .document-buttons li { display: flex; }
+  .engineering-shell .document-buttons li > a { flex: 1; align-content: start; }
+  /* Расчётная книга: заголовок и строка об источнике — каждая на своей строке, как в заголовках остальных страниц */
+  .excel-source .page-title { display: block; padding: 10px 15px; border-bottom: 1px solid var(--shzpi-steel-3); }
+  .excel-source .page-title h1 { font-size: 19px; font-weight: 550; letter-spacing: -.4px; }
+  .excel-source .page-title .workbook-found { margin: 3px 0 0; max-width: none; font-size: 12px; color: #585d60; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .workbook-found strong { color: #1c2733; }
+  .workbook-box { border-top: 0; }
+
   @media (max-width: 780px) {
     .cad-main { grid-template-columns: clamp(170px,26vw,220px) minmax(0,1fr); }
     .cad-appname { display: block; }
