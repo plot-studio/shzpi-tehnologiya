@@ -146,6 +146,9 @@ function AddBallDialog({ variants, opened, onAdd, onClose }) {
 export function CadFrame({ variant, variants, route, rows, row, section, properties, documents, children, onSection, onRow, onSelect, status }) {
   const [collapsed, setCollapsed] = useState(false);
   const [adding, setAdding] = useState(false);
+  // Дерево можно очистить полностью: тогда рабочая область пуста до добавления шарика.
+  const [cleared, setCleared] = useState(() => { try { return localStorage.getItem(openBallsKey + '-empty') === '1'; } catch { return false; } });
+  useEffect(() => { try { localStorage.setItem(openBallsKey + '-empty', cleared ? '1' : '0'); } catch { /* не критично */ } }, [cleared]);
   const [filter, setFilter] = useState('');
   const [filterVariant, setFilterVariant] = useState(variant.key);
   if (filterVariant !== variant.key) { setFilterVariant(variant.key); setFilter(''); }
@@ -164,16 +167,18 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
   useEffect(() => {
     try { localStorage.setItem(openBallsKey, JSON.stringify(openKeys)); } catch { /* Список открытых шариков живёт до закрытия вкладки. */ }
   }, [openKeys]);
-  const balls = (openKeys.includes(variant.key) ? openKeys : [...openKeys, variant.key])
+  const balls = cleared ? [] : (openKeys.includes(variant.key) ? openKeys : [...openKeys, variant.key])
     .map(key => variants.find(item => item.key === key)).filter(item => item && item.available !== false || item?.key === variant.key);
   function addBall(next) {
     if (!balls.includes(next)) setOpenKeys([...balls.map(item => item.key), next.key]);
+    setCleared(false);
     onSelect(next.id);
   }
   function closeBall(target) {
     const rest = balls.filter(item => item !== target);
     setOpenKeys(rest.map(item => item.key));
-    if (target.key === variant.key) onSelect(rest[0].id);
+    if (!rest.length) setCleared(true);
+    else if (target.key === variant.key) onSelect(rest[0].id);
   }
   const index = rows.indexOf(row);
   const matched = rows.filter(r => (r.code + ' ' + r.name).toLocaleLowerCase('ru').replaceAll('ё','е')
@@ -183,7 +188,7 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
   function sectionCommand([id, label, icon]) {
     return <Cmd key={id} icon={icon} aria-pressed={shown === id} onClick={() => onSection(id)}>{label}</Cmd>;
   }
-  return <div className="cad-frame">
+  return <div className={'cad-frame' + (cleared ? ' cad-empty' : '')}>
     <div className="cad-ribbon">
       <Group title="Изделие">
         <button type="button" className="cad-add-ball" onClick={() => setAdding(true)}><Plus size={15} aria-hidden="true"/>Добавить шарик</button>
@@ -210,7 +215,7 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
           {balls.map(ball => <React.Fragment key={ball.key}>
             <div className="cad-ball-row" data-active={ball.key === variant.key}>
               <Cmd icon={BallIcon} onClick={() => ball.key === variant.key ? onSection('package') : onSelect(ball.id)}>Шарик {variantTitle(ball)}</Cmd>
-              {balls.length > 1 && <button type="button" className="cad-ball-close" title="Убрать из дерева"
+              {<button type="button" className="cad-ball-close" title="Убрать из дерева"
                 aria-label={'Убрать из дерева шарик ' + variantTitle(ball)} onClick={() => closeBall(ball)}>×</button>}
             </div>
             {ball.key === variant.key && <details open><summary>{isFactory ? 'Маршрутная карта' : 'Расчётные этапы'} ({rows.length})</summary>
@@ -219,6 +224,7 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
               {!matched.length && <p>{filter ? 'Операции не найдены' : 'Нет операций'}</p>}
             </details>}
           </React.Fragment>)}
+          {cleared && <p className="cad-tree-empty">В дереве пока нет шариков.</p>}
         </div>
         <div className="cad-side-title">Параметры выделенного объекта</div>
         <dl className="cad-properties">{[['Операция', row ? row.code + ' · ' + row.name : 'Не выбрана'], ['Оборудование', row ? row.equipment : '—'], ['Группа', variant.groups?.join(', ')]].map(([k,v]) =>
@@ -227,8 +233,12 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
       </aside>
       <section className="cad-work">
         <div className="cad-quick"><Cmd icon={PanelLeft} title="Показать или скрыть дерево" aria-label="Показать или скрыть дерево" aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}/>
-          <BallIcon size={14}/><span>Шарик {variantTitle(variant)}</span>{row && <span>› {row.code} · {row.name}</span>}</div>
-        <div className="cad-space"><article className="cad-sheet">{children}</article></div>
+          {!cleared && <><BallIcon size={14}/><span>Шарик {variantTitle(variant)}</span>{row && <span>› {row.code} · {row.name}</span>}</>}</div>
+        <div className="cad-space">{cleared
+          ? <div className="cad-blank"><img src={steelBall} width="72" height="72" alt=""/><h2>Добавьте шарик</h2>
+              <p>Выберите номинальный диаметр и степень точности — программа откроет маршрут, размеры по операциям, наладку и контроль.</p>
+              <button type="button" className="button" onClick={() => setAdding(true)}><Plus size={16} aria-hidden="true"/>Добавить шарик</button></div>
+          : <article className="cad-sheet">{children}</article>}</div>
       </section>
     </div>{status}
     {adding && <AddBallDialog variants={variants} opened={balls} onAdd={addBall} onClose={() => setAdding(false)}/>}

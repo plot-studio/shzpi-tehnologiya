@@ -203,6 +203,20 @@
   /* Название программы рядом с эмблемой */
   .cad-product { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: .2px; white-space: nowrap; }
 
+  /* В колонке «Источник» каждая ссылка на своей строке */
+  .engineering-shell .source-ref a.source-link { display: flex; }
+  .engineering-shell .source-ref a.source-link + a.source-link { margin-top: 3px; }
+
+  /* Пустое дерево: работать не с чем, пока не добавлен шарик */
+  .cad-empty .cad-group:not(:first-child) { opacity: .4; pointer-events: none; }
+  .cad-empty :is(.cad-properties, .variant-disclosure, .cad-filter, .workbench-status), .cad-empty .cad-side-title:not(:first-child) { display: none; }
+  .cad-tree-empty { margin: 0; padding: 12px 10px; color: #5b6673; font-size: 12.5px; }
+  .cad-blank { height: 100%; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; color: #26323f; }
+  .cad-blank img { border-radius: 50%; opacity: .9; }
+  .cad-blank h2 { margin: 4px 0 0; font-size: 20px; font-weight: 600; color: var(--shzpi-navy); }
+  .cad-blank p { margin: 0; max-width: 430px; font-size: 13.5px; color: #46515e; }
+  .cad-blank .button { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 8px 18px; }
+
   @media (max-width: 780px) {
     .cad-main { grid-template-columns: clamp(170px,26vw,220px) minmax(0,1fr); }
     .cad-appname { display: block; }

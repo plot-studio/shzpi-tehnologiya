@@ -31,7 +31,10 @@ export function formatValue(value, missing = 'Нет данных') {
   return /^-?\d+\.\d+$/.test(text) ? text.replace('.', ',') : text;
 }
 
-export function SourceReference({ cell, archivedSources = [] }) {
+// Адреса ячеек Excel в подписях не показываем: технологу нужна ссылка на документ, а не координаты.
+export const plainLabel = (label) => String(label).replace(/\s*\([A-Z]+\d+\s*→\s*[A-Z]+\d+\)/u, '');
+
+export function SourceReference({ cell, label, archivedSources = [] }) {
   if (!cell) return 'Не указан';
   const address = cell.match(/^(?:Лист1!)?([A-Z]+[1-9]\d*)$/u)?.[1];
   const page = cell.match(/^PDF, с\.\s*(\d+)$/u)?.[1];
@@ -39,11 +42,11 @@ export function SourceReference({ cell, archivedSources = [] }) {
     const params = new URLSearchParams({ cell: address });
     const archived = archivedSources.find(({ type }) => type === 'xlsx');
     if (archived) params.set('workbook', archived.sha256);
-    return <a className="source-link" href={`#excel?${params}`} title="Показать ячейку в расчётной книге"><FileSpreadsheet size={13} aria-hidden="true" />Книга, {address}</a>;
+    return <a className="source-link" href={`#excel?${params}`} title="Показать ячейку в расчётной книге"><FileSpreadsheet size={13} aria-hidden="true" />{label || 'Расчётная книга'}</a>;
   }
   if (page) {
     const pdf = archivedSources.find(({ type, role }) => type === 'pdf' && role !== 'drawing')?.url ?? pdfDocument;
-    return <a className="source-link" href={`${pdf}#page=${page}`} target="_blank" rel="noreferrer" title="Открыть страницу комплекта технологии"><FileText size={13} aria-hidden="true" />Комплект, с. {page}</a>;
+    return <a className="source-link" href={`${pdf}#page=${page}`} target="_blank" rel="noreferrer" title="Открыть страницу комплекта технологии"><FileText size={13} aria-hidden="true" />{label || 'Комплект карт'}, с. {page}</a>;
   }
   return cell;
 }
@@ -132,14 +135,14 @@ export function SourceTable({ rows, caption, empty, instructionLinks, control = 
             const edit = working?.[parameterKey(row)];
             return (
             <tr key={`${label}-${cell}-${index}`}>
-              <th scope="row" id={rowAnchor && `${rowAnchor}-${index}`} tabIndex={rowAnchor ? -1 : undefined}>{label}</th>
+              <th scope="row" id={rowAnchor && `${rowAnchor}-${index}`} tabIndex={rowAnchor ? -1 : undefined}>{plainLabel(label)}</th>
               <td>
                 {formatValue(edit?.value ?? value, cell ? 'Нет значения в источнике' : 'Нет данных')}
                 {edit && <small> · {edit.origin === 'manual' ? 'черновая правка' : 'по формуле черновика'} · исходное {formatValue(value, 'не указано')}</small>}
                 <ApplicabilityNote decision={applicability?.[applicabilityKey]} />
               </td>
               <td>{unit || row.instructionUnit || '—'}</td>
-              <td className="source-ref">{row.instructionCell ? <>ТИ наладки · <SourceReference cell={row.instructionCell} archivedSources={archivedSources}/></>
+              <td className="source-ref">{row.instructionCell ? <SourceReference cell={row.instructionCell} label="ТИ наладки" archivedSources={archivedSources}/>
                 : instructionLinks?.length && /^[A-Z]+[0-9]+$/.test(cell) ? <>
                   {instructionLinks.map(link => <div key={link.url}><a href={link.url} target="_blank" rel="noreferrer">{link.label} · с. {link.url.split('#page=')[1]}</a></div>)}
                   <SourceReference cell={cell} archivedSources={archivedSources}/>
@@ -161,7 +164,7 @@ function RouteOperationParameters({ operation, variant }) {
       <dl className="trace">
         {values.map(({ label, value, unit, cell, applicabilityKey }, index) => (
           <div key={`${label}-${index}`}>
-            <dt>{label}</dt>
+            <dt>{plainLabel(label)}</dt>
             <dd>
               {formatValue(value, cell ? 'Нет значения в источнике' : 'Нет данных')}{value != null && unit && ` ${unit}`}
               <ApplicabilityNote decision={operation.draft?.applicability?.[applicabilityKey]} />

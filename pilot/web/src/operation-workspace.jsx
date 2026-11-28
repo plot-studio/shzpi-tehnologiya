@@ -4,7 +4,7 @@ import { DocumentWorkspace } from './workbench-documents';
 import { operationParameters, parameterKey } from './operation-parameters';
 import { applicabilityFieldKey, conditionFields, controlFields, normFields, setupFields } from './draft-fields';
 import {
-  ApplicabilityNote, DraftValue, formatValue, isStatic, OperationSourceChain, QualityGroups, requestJson, RouteMap, SourceLinks, SourceReference, SourceTable,
+  ApplicabilityNote, DraftValue, formatValue, isStatic, plainLabel, OperationSourceChain, QualityGroups, requestJson, RouteMap, SourceLinks, SourceReference, SourceTable,
 } from './workbench-data';
 
 const sections = [
@@ -350,13 +350,13 @@ function ParameterSheet({ operation, revision, draft, onChange, onSave, isDirty,
         <thead><tr><th>Параметр</th><th>В источнике</th><th>Рабочее значение</th><th>Ед.</th><th>Источник</th></tr></thead>
         <tbody>{operationParameters(operation).map(row => {
           const key = parameterKey(row), working = operation.working?.[key];
-          return <tr key={key}><th scope="row">{row.label}</th><td>{formatValue(row.value, 'Не указано')}</td>
+          return <tr key={key}><th scope="row">{plainLabel(row.label)}</th><td>{formatValue(row.value, 'Не указано')}</td>
             <td>{editing && !row.label.startsWith('Припуск по диаметру') ? <input aria-label={row.label}
               value={values[key] ?? ''} placeholder={formatValue(working?.value ?? row.value, 'Введите значение')}
               maxLength={240} onChange={event => change(key, event.target.value)} /> : formatValue(working?.value ?? row.value, 'Не указано')}
               {working && <small className="small"> · {working.origin === 'manual' ? 'введено технологом' : 'по формуле'}</small>}
             </td><td>{row.unit || row.instructionUnit || '—'}</td><td className="source-ref"><SourceReference cell={row.cell} />
-              {row.instructionCell && <div>ТИ наладки · <SourceReference cell={row.instructionCell} /></div>}</td></tr>;
+              {row.instructionCell && <SourceReference cell={row.instructionCell} label="ТИ наладки" />}</td></tr>;
         })}</tbody>
       </table></div>
       {editing && <p className="small">Пустое поле возвращает значение из источника или формулы. Пересчёт выполняется при сохранении для выбранного типоразмера.</p>}
