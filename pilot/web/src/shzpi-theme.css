@@ -217,6 +217,12 @@
   .cad-blank p { margin: 0; max-width: 430px; font-size: 13.5px; color: #46515e; }
   .cad-blank .button { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 8px 18px; }
 
+  /* Лента собрана слева: группы по ширине своих кнопок, вплотную друг к другу */
+  .cad-group { flex: 0 0 auto; }
+  .cad-group:last-child { border-right: 1px solid var(--shzpi-steel-3); }
+  .cad-group > div { justify-content: flex-start; padding: 6px 10px 2px; }
+  .cad-group > small { background: transparent; border-top: 0; padding: 0 10px 4px; color: #6b7684; }
+
   @media (max-width: 780px) {
     .cad-main { grid-template-columns: clamp(170px,26vw,220px) minmax(0,1fr); }
     .cad-appname { display: block; }
