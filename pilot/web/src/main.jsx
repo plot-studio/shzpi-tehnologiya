@@ -5,7 +5,6 @@ import { MotionConfig } from 'framer-motion';
 import '../vendor/amicro-tokens.css';
 import { OperationWorkspace } from './operation-workspace';
 import { CadFrame, CadMenu, ProductCard, VariantDocuments, CadRouteTable, CommonOperation, cadRows } from './cad-workbench';
-import { EngineeringView } from './engineering-view';
 import { CatalogPreview } from './catalog-preview';
 import { DrawingReference, formatNominal, isStatic, requestJson, variantTitle } from './workbench-data';
 import { installStaticApi } from './static-api';
@@ -228,8 +227,6 @@ function VariantWorkbench({ selected, defaultVariant, catalog, view, onViewChang
         {step && current?.step !== step && <p role="alert">Этап {step} отсутствует у выбранного типоразмера.</p>}
         {view.row && !rows.some(r => r.code === view.row) && <p role="alert">Операция {view.row} отсутствует в маршруте.</p>}
         {showProduct && <VariantDocuments key={selected.id} route={route} workbook={catalog.documents.xlsx}/>}
-        {showProduct && <details className="cad-common"><summary>Объёмный вид и размерная схема</summary>
-          <EngineeringView variant={selected} route={route}/></details>}
         {(section === 'sizes' || (section === 'route' && !row)) && <CadRouteTable route={route} variant={selected} rows={rows} row={row} onRow={changeRow} sizes={section === 'sizes'}/>}
         {row && !row.op && ['route','setup','control'].includes(section) && <CommonOperation row={row} variant={route.variant} section={section}/>}
         {!row && rows.length > 0 && ['setup','control'].includes(section) &&
