@@ -196,6 +196,13 @@
   .workbook-found strong { color: #1c2733; }
   .workbook-box { border-top: 0; }
 
+  /* Кнопки ленты одного размера: значки на одной линии, подписи начинаются на одной высоте, не больше двух строк */
+  .cad-frame .cad-ribbon button, .cad-group a { justify-content: flex-start; width: 88px; height: 64px; min-height: 0; padding: 8px 4px 4px; gap: 6px; }
+  .cad-frame .cad-ribbon button.cad-add-ball { width: 88px; }
+  .cad-group > div { gap: 4px; padding: 6px 14px; }
+  /* Название программы рядом с эмблемой */
+  .cad-product { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: .2px; white-space: nowrap; }
+
   @media (max-width: 780px) {
     .cad-main { grid-template-columns: clamp(170px,26vw,220px) minmax(0,1fr); }
     .cad-appname { display: block; }

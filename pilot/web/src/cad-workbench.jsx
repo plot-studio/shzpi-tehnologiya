@@ -14,7 +14,7 @@ function BallIcon({ size = 15 }) {
 }
 
 const views = [
-  ['route', 'Маршрут', ListTree], ['sizes', 'Размеры по операциям', Ruler],
+  ['route', 'Маршрут', ListTree], ['sizes', 'Размеры', Ruler],
   ['documents', 'Печатные формы', Files],
 ];
 const operationViews = [['operation', 'Параметры', Settings2], ['setup', 'Наладка', SlidersHorizontal], ['control', 'Контроль', ClipboardCheck]];
@@ -50,6 +50,7 @@ export function CadMenu({ pages, active, workplace, grist, documents }) {
         <summary>Файл</summary><div className="cad-pop">{file.map(([label, href]) => <a key={label} href={href} onClick={jump}
           download={href === documents?.xlsx || undefined} target={href === grist ? '_blank' : undefined} rel="noreferrer">{label}</a>)}</div>
       </details>}
+      <span className="cad-product">ШЗПИ · Технология</span>
       <span className="cad-appname"><strong>ОАО «Шумихинский завод подшипниковых иглороликов»</strong></span>
     </div>
     <nav className="cad-doc-tabs" aria-label="Рабочие вкладки"><a href={workplace} aria-current={active === 'work' ? 'page' : undefined}><Home size={14}/>Техпроцесс</a>
@@ -194,7 +195,7 @@ export function CadFrame({ variant, variants, route, rows, row, section, propert
         <Cmd icon={ArrowRight} disabled={index + 1 >= rows.length} onClick={() => onRow(rows[index+1])}>Следующая</Cmd>
       </Group>
       <Group title="Первоисточники" end>
-        <a href={documents?.pdf ? '#pdf?page=1' : undefined} aria-disabled={!documents?.pdf}><BookOpen size={15}/>Комплект технологии</a>
+        <a href={documents?.pdf ? '#pdf?page=1' : undefined} aria-disabled={!documents?.pdf}><BookOpen size={15}/>Комплект карт</a>
         <a href={route?.sketchUrl || undefined} aria-disabled={!route?.sketchUrl} target="_blank" rel="noreferrer"><Layers size={15}/>Карта эскизов</a>
         {row?.op?.sourceCell
           ? <a href={'#excel?cell=' + row.op.sourceCell}><FileSpreadsheet size={15}/>Расчётная книга</a>
